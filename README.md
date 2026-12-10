@@ -1,0 +1,29 @@
+# Saecula Core (`com.saecula.core`)
+
+The Unity package shared by **Ancient Empires** and **Subura**, so the two games improve each other: on-foot movement and melee, characters, crowds, Roman city art, lighting, saves and tools. Unity 6 (same editor version as both games: 6000.6.5f1).
+
+**Private.** Some content is licensed for Gabriel's own games only and must never be published raw: see `THIRD_PARTY.md`.
+
+## How the games use it
+
+Each game pins one commit (or, later, a tag) in `Packages/manifest.json`:
+
+```json
+"com.saecula.core": "git+https://github.com/gabiilie95/saecula-core.git#<commit or tag>"
+```
+
+The machine that opens the project needs git access to this private repository (the same GitHub login as the games).
+
+While a system is being moved, a project on the ROG can point at a local checkout instead (`"file:../../saecula-core"`), so the change is tested in both games before the pin moves. Never commit a `file:` pin.
+
+## Rules
+
+- **Extract on demand.** A system moves here when Subura needs it, and Ancient Empires switches to this copy in the same job (behind its usual off switch, through its runner). No copy-paste forks.
+- **No reference back to either game.** Nothing here names `Ancient.*` or `Subura.*`.
+- **Bumping a game's pin is a normal job in that game** (Ancient Empires: feature branch, compile, smoke sections, runner lands it).
+- **Render pipelines:** Ancient Empires is on the Built-in pipeline, Subura on URP. Shared shaders carry both until Ancient Empires moves.
+- Never push to `main`; no force pushes; no deleted remote branches.
+
+## What moves, in order
+
+See `docs/EXTRACTION.md`.
