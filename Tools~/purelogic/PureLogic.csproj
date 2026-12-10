@@ -1,0 +1,19 @@
+<Project Sdk="Microsoft.NET.Sdk">
+  <!-- Saecula Core's pure-logic suite: the package's engine-free files (Runtime/**/Pure/**) plus Checks/*.cs, built with plain dotnet.
+       C# 9 like Unity. Run: tools/purelogic/run.sh -->
+  <PropertyGroup>
+    <OutputType>Exe</OutputType>
+    <TargetFramework>net8.0</TargetFramework>
+    <LangVersion>9.0</LangVersion>
+    <Nullable>disable</Nullable>
+    <ImplicitUsings>disable</ImplicitUsings>
+    <EnableDefaultCompileItems>false</EnableDefaultCompileItems>
+    <UseAppHost>false</UseAppHost>
+    <AssemblyName>PureLogic</AssemblyName>
+    <DefineConstants>HARNESS</DefineConstants>
+  </PropertyGroup>
+  <ItemGroup>
+    <Compile Include="$(MSBuildThisFileDirectory)Program.cs;$(MSBuildThisFileDirectory)Checks/*.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/**/Pure/**/*.cs" />
+  </ItemGroup>
+</Project>

@@ -1,0 +1,4235 @@
+{
+ "people": "Rome",
+ "ground": "rome",
+ "groundEra": "republic",
+ "title": "The Forum Romanum, Republican",
+ "era": "218 to 201 BC, the Second Punic War: the old Curia Hostilia, the Rostra with the prows of Antium, shops (tabernae) where the basilicas of later years stand",
+ "note": "The Career's variant of capital_slice.json (CapitalLayout.Load(people, \"republic\")): same frame, posts, hub houses and the arena; the Aemilia and Julia (179 and 54 BC) are not built yet, so rows of the kit's shops stand there, the Curia is the Hostilia (older, smaller).",
+ "startX": 115,
+ "startZ": 77,
+ "startYaw": 270,
+ "bounds": [
+  -138,
+  142,
+  5,
+  226
+ ],
+ "roads": [
+  {
+   "width": 50,
+   "paved": true,
+   "xz": [
+    -90,
+    87,
+    40,
+    87
+   ]
+  },
+  {
+   "width": 11,
+   "paved": true,
+   "xz": [
+    125,
+    77,
+    85,
+    77,
+    70,
+    69,
+    48,
+    77,
+    40,
+    87
+   ]
+  },
+  {
+   "width": 6,
+   "paved": true,
+   "xz": [
+    -58.5,
+    112,
+    -58.5,
+    150,
+    -10,
+    150,
+    -10,
+    160,
+    -10,
+    174
+   ]
+  },
+  {
+   "width": 11,
+   "paved": true,
+   "xz": [
+    125,
+    77,
+    140,
+    77
+   ]
+  },
+  {
+   "width": 5,
+   "paved": false,
+   "xz": [
+    75,
+    77,
+    75,
+    10,
+    60,
+    5
+   ]
+  },
+  {
+   "width": 5,
+   "paved": true,
+   "xz": [
+    62.0,
+    118.0,
+    100.0,
+    118.0
+   ]
+  },
+  {
+   "width": 2.6,
+   "paved": true,
+   "xz": [
+    -52,
+    131.2,
+    5.5,
+    131.2
+   ],
+   "name": "the alley behind the Tabernae Veteres"
+  },
+  {
+   "width": 4,
+   "paved": true,
+   "xz": [
+    78,
+    84.5,
+    138,
+    84.5
+   ],
+   "dress": true
+  },
+  {
+   "width": 7.0,
+   "paved": true,
+   "xz": [
+    -65.0,
+    24.0,
+    40.0,
+    24.0
+   ],
+   "quarter": true,
+   "name": "Vicus A2"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    40.0,
+    23.0,
+    45.0,
+    23.0
+   ],
+   "quarter": true,
+   "name": "Vicus A2"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    45.0,
+    23.0,
+    45.0,
+    33.0
+   ],
+   "quarter": true,
+   "name": "Vicus N1"
+  },
+  {
+   "width": 7.0,
+   "paved": true,
+   "xz": [
+    45.0,
+    33.0,
+    45.0,
+    78.0
+   ],
+   "quarter": true,
+   "name": "Vicus N1"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    -65.0,
+    23.0,
+    -65.0,
+    64.0
+   ],
+   "quarter": true,
+   "name": "Vicus N2"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    -110.0,
+    108.0,
+    -86.0,
+    108.0
+   ],
+   "quarter": true,
+   "name": "Vicus W0"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    -110.0,
+    68.0,
+    -86.0,
+    68.0
+   ],
+   "quarter": true,
+   "name": "Vicus W1"
+  },
+  {
+   "width": 7.0,
+   "paved": true,
+   "xz": [
+    -110.0,
+    68.0,
+    -110.0,
+    223.0
+   ],
+   "quarter": true,
+   "name": "Vicus W"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    -110.0,
+    143.0,
+    -58.0,
+    143.0
+   ],
+   "quarter": true,
+   "name": "Vicus W2"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    -110.0,
+    173.0,
+    -56.0,
+    173.0
+   ],
+   "quarter": true,
+   "name": "Vicus W3"
+  },
+  {
+   "width": 7.0,
+   "paved": true,
+   "xz": [
+    -110.0,
+    203.0,
+    -56.0,
+    203.0
+   ],
+   "quarter": true,
+   "name": "Vicus W4"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    62.0,
+    118.0,
+    62.0,
+    123.0,
+    45.0,
+    123.0,
+    45.0,
+    108.0,
+    38.0,
+    108.0
+   ],
+   "quarter": true,
+   "name": "Vicus C"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    60.0,
+    118.0,
+    60.0,
+    223.0
+   ],
+   "quarter": true,
+   "name": "Vicus E"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    40.5,
+    143.0,
+    136.0,
+    143.0
+   ],
+   "quarter": true,
+   "name": "Vicus E1"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    38.0,
+    173.0,
+    136.0,
+    173.0
+   ],
+   "quarter": true,
+   "name": "Vicus E2"
+  },
+  {
+   "width": 7.0,
+   "paved": true,
+   "xz": [
+    38.0,
+    202.0,
+    133.0,
+    202.0
+   ],
+   "quarter": true,
+   "name": "Vicus E3"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    133.0,
+    203.0,
+    136.0,
+    203.0
+   ],
+   "quarter": true,
+   "name": "Vicus E3"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    105.0,
+    143.0,
+    105.0,
+    223.0
+   ],
+   "quarter": true,
+   "name": "Vicus E4"
+  },
+  {
+   "width": 7.0,
+   "paved": true,
+   "xz": [
+    110.0,
+    23.0,
+    110.0,
+    76.0
+   ],
+   "quarter": true,
+   "name": "Vicus S"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    105.0,
+    53.0,
+    138.0,
+    53.0
+   ],
+   "quarter": true,
+   "name": "Vicus S1"
+  },
+  {
+   "width": 5.0,
+   "paved": true,
+   "xz": [
+    105.0,
+    23.0,
+    138.0,
+    23.0
+   ],
+   "quarter": true,
+   "name": "Vicus S2"
+  },
+  {
+   "width": 11.0,
+   "paved": true,
+   "xz": [
+    -30.0,
+    23.0,
+    -30.0,
+    23.1
+   ],
+   "quarter": true,
+   "name": "Piazza"
+  },
+  {
+   "width": 11.0,
+   "paved": true,
+   "xz": [
+    5.0,
+    23.0,
+    5.0,
+    23.1
+   ],
+   "quarter": true,
+   "name": "Piazza"
+  },
+  {
+   "width": 11.0,
+   "paved": true,
+   "xz": [
+    60.0,
+    173.0,
+    60.0,
+    173.1
+   ],
+   "quarter": true,
+   "name": "Piazza"
+  },
+  {
+   "width": 11.0,
+   "paved": true,
+   "xz": [
+    -110.0,
+    143.0,
+    -110.0,
+    143.1
+   ],
+   "quarter": true,
+   "name": "Piazza"
+  },
+  {
+   "width": 11.0,
+   "paved": true,
+   "xz": [
+    110.0,
+    53.0,
+    110.0,
+    53.1
+   ],
+   "quarter": true,
+   "name": "Piazza"
+  },
+  {
+   "width": 11.0,
+   "paved": true,
+   "xz": [
+    -65.0,
+    23.0,
+    -65.0,
+    23.1
+   ],
+   "quarter": true,
+   "name": "Piazza"
+  },
+  {
+   "width": 3.7,
+   "paved": true,
+   "xz": [
+    -50,
+    118.45,
+    40,
+    118.45
+   ],
+   "polish": true,
+   "name": "the walk before the Tabernae Veteres"
+  },
+  {
+   "width": 4,
+   "paved": true,
+   "xz": [
+    -33,
+    111.5,
+    -33,
+    118.4
+   ],
+   "polish": true,
+   "name": "a way from the plaza to the old shops"
+  },
+  {
+   "width": 4,
+   "paved": true,
+   "xz": [
+    -11,
+    111.5,
+    -11,
+    118.4
+   ],
+   "polish": true,
+   "name": "a way from the plaza to the old shops"
+  },
+  {
+   "width": 4,
+   "paved": true,
+   "xz": [
+    11,
+    111.5,
+    11,
+    118.4
+   ],
+   "polish": true,
+   "name": "a way from the plaza to the old shops"
+  },
+  {
+   "width": 4,
+   "paved": true,
+   "xz": [
+    31,
+    111.5,
+    31,
+    118.4
+   ],
+   "polish": true,
+   "name": "a way from the plaza to the old shops"
+  },
+  {
+   "width": 17,
+   "paved": true,
+   "xz": [
+    65,
+    87,
+    65,
+    87.1
+   ],
+   "polish": true,
+   "name": "Vesta's precinct"
+  },
+  {
+   "width": 4,
+   "paved": true,
+   "xz": [
+    -100.49,
+    68.34,
+    -82.88,
+    53.56,
+    -78.0,
+    62.5
+   ],
+   "rooms3": true,
+   "name": "Clivus Capitolinus"
+  }
+ ],
+ "pieces": [
+  {
+   "kind": "building",
+   "key": "tabernaeveteres",
+   "name": "Tabernae Veteres I",
+   "x": 28.75,
+   "z": 125.699,
+   "yaw": 180,
+   "enter": true,
+   "rooms": true,
+   "basis": "The old shops (tabernae veteres) along the north side of the Forum. As blocks of five shops, each with its back room and the pergula over it (ATTESTED the kind at Pompeii and Herculaneum; 4.5 x 6.5 m a shop ASSUMED)."
+  },
+  {
+   "kind": "building",
+   "key": "tabernaeveteres",
+   "name": "Tabernae Veteres II",
+   "x": 6.25,
+   "z": 125.699,
+   "yaw": 180,
+   "enter": true,
+   "rooms": true,
+   "basis": "The old shops (tabernae veteres) along the north side of the Forum. As blocks of five shops, each with its back room and the pergula over it (ATTESTED the kind at Pompeii and Herculaneum; 4.5 x 6.5 m a shop ASSUMED)."
+  },
+  {
+   "kind": "building",
+   "key": "tabernaeveteres",
+   "name": "Tabernae Veteres III",
+   "x": -16.25,
+   "z": 125.699,
+   "yaw": 180,
+   "enter": true,
+   "rooms": true,
+   "basis": "The old shops (tabernae veteres) along the north side of the Forum. As blocks of five shops, each with its back room and the pergula over it (ATTESTED the kind at Pompeii and Herculaneum; 4.5 x 6.5 m a shop ASSUMED)."
+  },
+  {
+   "kind": "building",
+   "key": "tabernaeveteres",
+   "name": "Tabernae Veteres IV",
+   "x": -38.75,
+   "z": 125.699,
+   "yaw": 180,
+   "enter": true,
+   "rooms": true,
+   "basis": "The old shops (tabernae veteres) along the north side of the Forum. As blocks of five shops, each with its back room and the pergula over it (ATTESTED the kind at Pompeii and Herculaneum; 4.5 x 6.5 m a shop ASSUMED)."
+  },
+  {
+   "kind": "building",
+   "key": "tabernaenovae",
+   "name": "Tabernae Novae I",
+   "x": -47.75,
+   "z": 56.611,
+   "yaw": 0,
+   "enter": true,
+   "rooms": true,
+   "basis": "The new shops (tabernae novae) along the south side of the Forum. As blocks of five shops, each with its back room and the pergula over it (ATTESTED the kind at Pompeii and Herculaneum; 4.5 x 6.5 m a shop ASSUMED)."
+  },
+  {
+   "kind": "building",
+   "key": "tabernaenovae",
+   "name": "Tabernae Novae II",
+   "x": -25.25,
+   "z": 56.611,
+   "yaw": 0,
+   "enter": true,
+   "rooms": true,
+   "basis": "The new shops (tabernae novae) along the south side of the Forum. As blocks of five shops, each with its back room and the pergula over it (ATTESTED the kind at Pompeii and Herculaneum; 4.5 x 6.5 m a shop ASSUMED)."
+  },
+  {
+   "kind": "building",
+   "key": "tabernaenovae",
+   "name": "Tabernae Novae III",
+   "x": -2.75,
+   "z": 56.611,
+   "yaw": 0,
+   "enter": true,
+   "rooms": true,
+   "basis": "The new shops (tabernae novae) along the south side of the Forum. As blocks of five shops, each with its back room and the pergula over it (ATTESTED the kind at Pompeii and Herculaneum; 4.5 x 6.5 m a shop ASSUMED)."
+  },
+  {
+   "kind": "building",
+   "key": "tabernaenovae",
+   "name": "Tabernae Novae IV",
+   "x": 19.75,
+   "z": 56.611,
+   "yaw": 0,
+   "enter": true,
+   "rooms": true,
+   "basis": "The new shops (tabernae novae) along the south side of the Forum. As blocks of five shops, each with its back room and the pergula over it (ATTESTED the kind at Pompeii and Herculaneum; 4.5 x 6.5 m a shop ASSUMED)."
+  },
+  {
+   "kind": "podium",
+   "name": "Rostra, the prows of Antium",
+   "x": -93,
+   "z": 87,
+   "yaw": 90,
+   "w": 28.8,
+   "d": 10,
+   "h": 3.4,
+   "basis": "ATTESTED: the prows (rostra) of the ships taken at Antium in 338 BC; the platform's size is the Augustan one, as the plan gives no earlier",
+   "key": "prow"
+  },
+  {
+   "kind": "building",
+   "key": "towncenter",
+   "name": "Curia Julia",
+   "x": -75,
+   "z": 124,
+   "yaw": 180,
+   "basis": "The old Curia Hostilia in this era. The piece keeps the name 'Curia Julia' because the story's on-foot missions address the room by it (rome-06-senate.json)",
+   "enter": true
+  },
+  {
+   "kind": "building",
+   "key": "market",
+   "name": "Macellum (market hall)",
+   "x": 22.1,
+   "z": 142.4,
+   "yaw": 90,
+   "basis": "ATTESTED north of the Forum behind the shops (Livy 27.11); shops round a court with a tholos, 25 x 30.8 m: RECONSTRUCTED from the later macella; the gate to the east: ASSUMED",
+   "model": true,
+   "near": true,
+   "w": 25.0,
+   "d": 30.8
+  },
+  {
+   "kind": "building",
+   "name": "Temple of Saturn",
+   "x": -105.839,
+   "z": 40.192,
+   "yaw": 40.0,
+   "w": 40,
+   "d": 22.5,
+   "h": 4,
+   "cols": 6,
+   "colH": 11,
+   "basis": "ATTESTED podium 22.5 x 40 m (the standing temple's; taken for the temple of 497 BC it incases: RECONSTRUCTED); Tuscan, six columns across: ASSUMED order, RECONSTRUCTED plan; the treasury (aerarium) in the podium: ATTESTED, its door in the front of the east wing RECONSTRUCTED",
+   "key": "aerarium",
+   "enter": true,
+   "rooms": true
+  },
+  {
+   "kind": "tholos",
+   "name": "Temple of Vesta",
+   "x": 65,
+   "z": 87,
+   "d": 15,
+   "h": 1.8,
+   "cols": 20,
+   "colH": 6.5,
+   "basis": "ATTESTED plan about 15 m across, 20 columns; the elevation is a reconstruction"
+  },
+  {
+   "kind": "podium",
+   "name": "Regia",
+   "x": 55,
+   "z": 107,
+   "yaw": 270,
+   "w": 20,
+   "d": 12,
+   "h": 5,
+   "basis": "ASSUMED size (the plan gives none): a plain trapezoid in the game as a box",
+   "key": "plain"
+  },
+  {
+   "kind": "building",
+   "key": "insula",
+   "name": "Insula, Vicus Tuscus",
+   "x": 64.5,
+   "z": 46,
+   "yaw": 90,
+   "basis": "kit insula, true height; the plan is the game's plot",
+   "level": 2
+  },
+  {
+   "kind": "building",
+   "key": "insula",
+   "name": "Insula, Vicus Tuscus",
+   "x": 64.5,
+   "z": 25,
+   "yaw": 90,
+   "basis": "kit insula",
+   "level": 2
+  },
+  {
+   "kind": "building",
+   "key": "insula",
+   "name": "Insula I, Vicus Tuscus",
+   "x": 90.55,
+   "z": 46,
+   "yaw": 270,
+   "basis": "kit insula, across the Vicus Tuscus from the first two",
+   "enter": true,
+   "rooms": true
+  },
+  {
+   "kind": "building",
+   "key": "insula",
+   "name": "Insula II, Vicus Tuscus",
+   "x": 90.55,
+   "z": 25,
+   "yaw": 270,
+   "basis": "kit insula, across the Vicus Tuscus from the first two",
+   "enter": true,
+   "rooms": true
+  },
+  {
+   "kind": "gateway",
+   "key": "gate2",
+   "name": "The way home (Milliarium Aureum)",
+   "x": 85,
+   "z": 77,
+   "yaw": 90,
+   "basis": "the double gate: twin arches between two towers (Porta Palatina, Porta Nigra: ATTESTED types; the Augustan gate's own plan is RECONSTRUCTED)"
+  },
+  {
+   "kind": "plinth",
+   "name": "Statue plinth",
+   "x": -80,
+   "z": 66,
+   "w": 2.2,
+   "d": 2.2,
+   "h": 1.4,
+   "basis": "placeholder, real art later"
+  },
+  {
+   "kind": "plinth",
+   "name": "Statue plinth",
+   "x": -55,
+   "z": 66,
+   "w": 2.2,
+   "d": 2.2,
+   "h": 1.4,
+   "basis": "placeholder, real art later"
+  },
+  {
+   "kind": "plinth",
+   "name": "Statue plinth",
+   "x": -30,
+   "z": 66,
+   "w": 2.2,
+   "d": 2.2,
+   "h": 1.4,
+   "basis": "placeholder, real art later"
+  },
+  {
+   "kind": "plinth",
+   "name": "Statue plinth",
+   "x": -5,
+   "z": 66,
+   "w": 2.2,
+   "d": 2.2,
+   "h": 1.4,
+   "basis": "placeholder, real art later"
+  },
+  {
+   "kind": "building",
+   "key": "amphitheatrum",
+   "name": "The arena",
+   "x": -10,
+   "z": 188,
+   "yaw": 180,
+   "basis": "the kit's amphitheatre (48 x 40 m); a later job runs the fights"
+  },
+  {
+   "kind": "run",
+   "key": "servian",
+   "name": "Ludus wall",
+   "x": -50,
+   "z": 158,
+   "x2": -16,
+   "z2": 158
+  },
+  {
+   "kind": "run",
+   "key": "servian",
+   "name": "Ludus wall",
+   "x": -4,
+   "z": 158,
+   "x2": 30,
+   "z2": 158
+  },
+  {
+   "kind": "run",
+   "key": "servian",
+   "name": "Ludus wall",
+   "x": 30,
+   "z": 158,
+   "x2": 30,
+   "z2": 218
+  },
+  {
+   "kind": "run",
+   "key": "servian",
+   "name": "Ludus wall",
+   "x": 30,
+   "z": 218,
+   "x2": -50,
+   "z2": 218
+  },
+  {
+   "kind": "run",
+   "key": "servian",
+   "name": "Ludus wall",
+   "x": -50,
+   "z": 218,
+   "x2": -50,
+   "z2": 158
+  },
+  {
+   "kind": "gateway",
+   "key": "gate",
+   "name": "Ludus gate",
+   "x": -10,
+   "z": 158,
+   "yaw": 0
+  },
+  {
+   "kind": "building",
+   "key": "academy",
+   "name": "Collegium",
+   "x": 82,
+   "z": 100,
+   "yaw": 180,
+   "enter": true,
+   "basis": "the game's modelled Collegium (16 x 20 m) and its room; the plan places no scholars' house, a stand-in"
+  },
+  {
+   "kind": "building",
+   "key": "armory",
+   "name": "Armamentarium",
+   "x": 105,
+   "z": 98,
+   "yaw": 180,
+   "enter": true,
+   "basis": "the game's modelled Armamentarium (17 x 20 m) and its forge room; a smithy on the Via Sacra edge (ASSUMED place)"
+  },
+  {
+   "kind": "building",
+   "key": "tavern",
+   "name": "Caupona",
+   "x": 126,
+   "z": 98,
+   "yaw": 180,
+   "enter": true,
+   "basis": "the game's modelled Caupona and its room; an inn at the road's end (ASSUMED place)"
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "House of Gnaeus Opsius",
+   "x": 84,
+   "z": 130,
+   "yaw": 180,
+   "enter": true,
+   "basis": "INVENTED: the senator's town house in the story (mission 18), the kit's house with its room, behind the Collegium; a Republican domus is an atrium house, which the kit's house stands for"
+  },
+  {
+   "kind": "building",
+   "key": "tabernaevici",
+   "name": "Tabernae, Vicus Tuscus",
+   "x": 52.75,
+   "z": 25.0,
+   "yaw": 270,
+   "enter": true,
+   "rooms": true,
+   "basis": "INVENTED place, ATTESTED kind: two shops built against the back of the insula, their balcony over the pavement of the vicus; the merchant's."
+  },
+  {
+   "kind": "building",
+   "key": "ludusoffice",
+   "name": "Tabularium of the lanista",
+   "x": -21.0,
+   "z": 162.8,
+   "yaw": 90,
+   "enter": true,
+   "rooms": true,
+   "basis": "ASSUMED: the lanista's office inside the gate of his school, its door to the way in; the palus and the wooden swords outside it (ATTESTED things)."
+  },
+  {
+   "kind": "building",
+   "key": "shrine",
+   "name": "Compitum 1",
+   "x": -30.0,
+   "z": 14.2,
+   "yaw": 0,
+   "fill": true,
+   "quarter": true,
+   "basis": "a compitum, the crossroads shrine of a vicus (ATTESTED: the compitalia); the kit's shrine; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 5.0,
+   "d": 6.0
+  },
+  {
+   "kind": "building",
+   "key": "tavern",
+   "name": "Popina 1",
+   "x": -54.45,
+   "z": 34.0,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "a popina (a street bar, as the Caupona), the kit's tavern; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 9.1,
+   "d": 11.8
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 1",
+   "x": -43.05,
+   "z": 36.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "insula",
+   "name": "Insula 1",
+   "x": -14.7,
+   "z": 40.1,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "kit insula (the modelled tenement, shops at its foot): the housing of the Republic's crowded quarters; placement INVENTED, the type ATTESTED",
+   "model": true,
+   "near": true,
+   "w": 19.0,
+   "d": 24.0,
+   "level": 1
+  },
+  {
+   "kind": "building",
+   "key": "bakery",
+   "name": "Pistrinum 1",
+   "x": 15.45,
+   "z": 35.65,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "a pistrinum, the kit's bakery: Rome's bakers (pistores) are attested from the 2nd century BC; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 15.1
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 2",
+   "x": 27.45,
+   "z": 36.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "tavern",
+   "name": "Popina 2",
+   "x": -54.45,
+   "z": 14.0,
+   "yaw": 0,
+   "fill": true,
+   "quarter": true,
+   "basis": "a popina (a street bar, as the Caupona), the kit's tavern; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 9.1,
+   "d": 11.8
+  },
+  {
+   "kind": "building",
+   "key": "tavern",
+   "name": "Popina 3",
+   "x": -44.85,
+   "z": 14.0,
+   "yaw": 0,
+   "fill": true,
+   "quarter": true,
+   "basis": "a popina (a street bar, as the Caupona), the kit's tavern; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 9.1,
+   "d": 11.8
+  },
+  {
+   "kind": "building",
+   "key": "tavern",
+   "name": "Popina 4",
+   "x": -20.25,
+   "z": 14.0,
+   "yaw": 0,
+   "fill": true,
+   "quarter": true,
+   "basis": "a popina (a street bar, as the Caupona), the kit's tavern; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 9.1,
+   "d": 11.8
+  },
+  {
+   "kind": "building",
+   "key": "tavern",
+   "name": "Popina 5",
+   "x": -10.65,
+   "z": 14.0,
+   "yaw": 0,
+   "fill": true,
+   "quarter": true,
+   "basis": "a popina (a street bar, as the Caupona), the kit's tavern; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 9.1,
+   "d": 11.8
+  },
+  {
+   "kind": "building",
+   "key": "tavern",
+   "name": "Popina 6",
+   "x": 14.95,
+   "z": 14.0,
+   "yaw": 0,
+   "fill": true,
+   "quarter": true,
+   "basis": "a popina (a street bar, as the Caupona), the kit's tavern; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 9.1,
+   "d": 11.8
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 3",
+   "x": -97.65,
+   "z": 154.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 4",
+   "x": -84.45,
+   "z": 154.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 5",
+   "x": -71.25,
+   "z": 154.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "shrine",
+   "name": "Compitum 2",
+   "x": -76.5,
+   "z": 166.9,
+   "yaw": 0,
+   "fill": true,
+   "quarter": true,
+   "basis": "a compitum, the crossroads shrine of a vicus (ATTESTED: the compitalia); the kit's shrine; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 5.0,
+   "d": 6.0
+  },
+  {
+   "kind": "building",
+   "key": "shrine",
+   "name": "Compitum 3",
+   "x": -71.0,
+   "z": 166.9,
+   "yaw": 0,
+   "fill": true,
+   "quarter": true,
+   "basis": "a compitum, the crossroads shrine of a vicus (ATTESTED: the compitalia); the kit's shrine; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 5.0,
+   "d": 6.0
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 6",
+   "x": -72.65,
+   "z": 184.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 7",
+   "x": -59.45,
+   "z": 184.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "bakery",
+   "name": "Pistrinum 2",
+   "x": -67.85,
+   "z": 214.65,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "a pistrinum, the kit's bakery: Rome's bakers (pistores) are attested from the 2nd century BC; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 15.1
+  },
+  {
+   "kind": "building",
+   "key": "bakery",
+   "name": "Pistrinum 3",
+   "x": -57.05,
+   "z": 214.65,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "a pistrinum, the kit's bakery: Rome's bakers (pistores) are attested from the 2nd century BC; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 15.1
+  },
+  {
+   "kind": "building",
+   "key": "toolsmith",
+   "name": "Fabrica 1",
+   "x": -120.35,
+   "z": 74.15,
+   "yaw": 90,
+   "fill": true,
+   "quarter": true,
+   "basis": "a smith's shop (fabrica) on the street, the kit's toolsmith; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 12.5
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 8",
+   "x": -122.55,
+   "z": 86.15,
+   "yaw": 90,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "storehouse",
+   "name": "Horreum 1",
+   "x": -121.15,
+   "z": 99.55,
+   "yaw": 90,
+   "fill": true,
+   "quarter": true,
+   "basis": "a horreum, the kit's storehouse; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 13.1,
+   "d": 14.1
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 9",
+   "x": -122.55,
+   "z": 112.95,
+   "yaw": 90,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 10",
+   "x": -122.55,
+   "z": 126.15,
+   "yaw": 90,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "bakery",
+   "name": "Pistrinum 4",
+   "x": -121.65,
+   "z": 154.15,
+   "yaw": 90,
+   "fill": true,
+   "quarter": true,
+   "basis": "a pistrinum, the kit's bakery: Rome's bakers (pistores) are attested from the 2nd century BC; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 15.1
+  },
+  {
+   "kind": "building",
+   "key": "weaver",
+   "name": "Fullonica 1",
+   "x": -99.65,
+   "z": 116.3,
+   "yaw": 270,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's weaver stands for a fullonica (the fullers' and weavers' workshop); placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 12.5
+  },
+  {
+   "kind": "building",
+   "key": "storehouse",
+   "name": "Horreum 2",
+   "x": -98.85,
+   "z": 128.85,
+   "yaw": 270,
+   "fill": true,
+   "quarter": true,
+   "basis": "a horreum, the kit's storehouse; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 13.1,
+   "d": 14.1
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 11",
+   "x": 45.35,
+   "z": 154.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 12",
+   "x": 68.65,
+   "z": 154.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "insula",
+   "name": "Insula 2",
+   "x": 85.9,
+   "z": 158.1,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "kit insula (the modelled tenement, shops at its foot): the housing of the Republic's crowded quarters; placement INVENTED, the type ATTESTED",
+   "model": true,
+   "near": true,
+   "w": 19.0,
+   "d": 24.0,
+   "level": 1
+  },
+  {
+   "kind": "building",
+   "key": "bakery",
+   "name": "Pistrinum 5",
+   "x": 113.05,
+   "z": 153.65,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "a pistrinum, the kit's bakery: Rome's bakers (pistores) are attested from the 2nd century BC; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 15.1
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 13",
+   "x": 125.05,
+   "z": 154.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 14",
+   "x": 45.35,
+   "z": 184.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 15",
+   "x": 114.55,
+   "z": 184.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 16",
+   "x": 127.75,
+   "z": 184.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 17",
+   "x": 45.35,
+   "z": 214.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 18",
+   "x": 69.55,
+   "z": 214.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 19",
+   "x": 82.75,
+   "z": 214.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 20",
+   "x": 114.95,
+   "z": 214.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 21",
+   "x": 128.15,
+   "z": 214.55,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "toolsmith",
+   "name": "Fabrica 2",
+   "x": 69.35,
+   "z": 131.15,
+   "yaw": 270,
+   "fill": true,
+   "quarter": true,
+   "basis": "a smith's shop (fabrica) on the street, the kit's toolsmith; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 12.5
+  },
+  {
+   "kind": "building",
+   "key": "storehouse",
+   "name": "Horreum 3",
+   "x": 70.15,
+   "z": 185.35,
+   "yaw": 270,
+   "fill": true,
+   "quarter": true,
+   "basis": "a horreum, the kit's storehouse; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 13.1,
+   "d": 14.1
+  },
+  {
+   "kind": "building",
+   "key": "weaver",
+   "name": "Fullonica 2",
+   "x": 50.65,
+   "z": 131.85,
+   "yaw": 90,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's weaver stands for a fullonica (the fullers' and weavers' workshop); placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 12.5
+  },
+  {
+   "kind": "building",
+   "key": "insula",
+   "name": "Insula 3",
+   "x": 125.5,
+   "z": 37.9,
+   "yaw": 0,
+   "fill": true,
+   "quarter": true,
+   "basis": "kit insula (the modelled tenement, shops at its foot): the housing of the Republic's crowded quarters; placement INVENTED, the type ATTESTED",
+   "model": true,
+   "near": true,
+   "w": 19.0,
+   "d": 24.0,
+   "level": 2
+  },
+  {
+   "kind": "building",
+   "key": "house",
+   "name": "Casa 22",
+   "x": -76.55,
+   "z": 35.35,
+   "yaw": 90,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's house stands for a casa, the small house of a craftsman or freedman; placement INVENTED",
+   "level": 2,
+   "model": true,
+   "near": true,
+   "w": 12.7,
+   "d": 16.9
+  },
+  {
+   "kind": "building",
+   "key": "toolsmith",
+   "name": "Fabrica 3",
+   "x": -74.35,
+   "z": 47.35,
+   "yaw": 90,
+   "fill": true,
+   "quarter": true,
+   "basis": "a smith's shop (fabrica) on the street, the kit's toolsmith; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 12.5
+  },
+  {
+   "kind": "building",
+   "key": "weaver",
+   "name": "Fullonica 3",
+   "x": -45.85,
+   "z": 139.35,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's weaver stands for a fullonica (the fullers' and weavers' workshop); placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 12.5
+  },
+  {
+   "kind": "building",
+   "key": "weaver",
+   "name": "Fullonica 4",
+   "x": -34.1,
+   "z": 139.35,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's weaver stands for a fullonica (the fullers' and weavers' workshop); placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 12.5
+  },
+  {
+   "kind": "building",
+   "key": "toolsmith",
+   "name": "Fabrica 4",
+   "x": -22.8,
+   "z": 139.35,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "a smith's shop (fabrica) on the street, the kit's toolsmith; placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 12.5
+  },
+  {
+   "kind": "building",
+   "key": "weaver",
+   "name": "Fullonica 5",
+   "x": -11.5,
+   "z": 139.35,
+   "yaw": 180,
+   "fill": true,
+   "quarter": true,
+   "basis": "the kit's weaver stands for a fullonica (the fullers' and weavers' workshop); placement INVENTED",
+   "model": true,
+   "near": true,
+   "w": 10.3,
+   "d": 12.5
+  }
+ ],
+ "posts": [
+  {
+   "role": "herald",
+   "name": "Praeco",
+   "prompt": "Speak with the Herald",
+   "line": "Citizens of Rome, hear the record.",
+   "x": -95,
+   "z": 87,
+   "yaw": 90,
+   "lift": 3.4,
+   "door": "Rostra, the prows of Antium"
+  },
+  {
+   "role": "scholar",
+   "name": "Lector",
+   "prompt": "Speak with the Scholar",
+   "line": "The Collegium keeps the learning of the city.",
+   "x": 82,
+   "z": 100,
+   "yaw": 180,
+   "door": "Collegium",
+   "inside": true
+  },
+  {
+   "role": "quartermaster",
+   "name": "Quaestor",
+   "prompt": "Speak with the Quartermaster",
+   "line": "The treasury of Saturn supplies the legions.",
+   "x": -85.65,
+   "z": 51.97,
+   "yaw": 220.0,
+   "door": "Temple of Saturn",
+   "inside": true,
+   "at": "Work_Desk"
+  },
+  {
+   "role": "priest",
+   "name": "Vestal attendant",
+   "prompt": "Speak with the Priest",
+   "line": "The fire of Vesta must not fail.",
+   "x": 55,
+   "z": 87,
+   "yaw": 270,
+   "door": "Temple of Vesta"
+  },
+  {
+   "role": "smith",
+   "name": "Faber",
+   "prompt": "Speak with the Smith",
+   "line": "Good iron is the legion's strength.",
+   "x": 105,
+   "z": 98,
+   "yaw": 270,
+   "door": "Armamentarium",
+   "inside": true,
+   "at": "Work_Anvil"
+  },
+  {
+   "role": "merchant",
+   "name": "Mercator",
+   "prompt": "Speak with the Merchant",
+   "line": "Wares from the whole sea, citizen.",
+   "x": 53,
+   "z": 18,
+   "yaw": 270,
+   "door": "Tabernae, Vicus Tuscus",
+   "inside": true,
+   "at": "Work_Counter",
+   "cell": 0
+  },
+  {
+   "role": "lanista",
+   "name": "Lanista",
+   "prompt": "Speak with the Lanista",
+   "line": "The sand is hungry. Come back when the games open.",
+   "x": -10,
+   "z": 165,
+   "yaw": 180,
+   "door": "Tabularium of the lanista",
+   "inside": true,
+   "at": "Work_Desk"
+  },
+  {
+   "role": "patron",
+   "name": "Fabius",
+   "prompt": "Speak with Fabius",
+   "line": "Quintus Fabius Maximus keeps his own counsel on the Curia Hostilia's steps.",
+   "x": -75,
+   "z": 110,
+   "yaw": 180,
+   "door": "Curia Julia",
+   "career": true,
+   "inside": true,
+   "at": "Work_Desk"
+  },
+  {
+   "role": "board",
+   "name": "The contract board",
+   "prompt": "Read the contract board",
+   "line": "Notices of the Aediles, the Quaestor and the tribunes: work for a steady citizen.",
+   "x": -42,
+   "z": 100,
+   "yaw": 0,
+   "career": true
+  },
+  {
+   "role": "band",
+   "name": "The band's quarters",
+   "prompt": "See to the band",
+   "line": "Bunks and a chest at the back of the Caupona.",
+   "x": 126,
+   "z": 98,
+   "yaw": 180,
+   "door": "Caupona",
+   "inside": true,
+   "career": true,
+   "at": "Post_Band"
+  },
+  {
+   "role": "memorial",
+   "name": "The memorial",
+   "prompt": "Read the tablet",
+   "line": "A tablet for the band's dead.",
+   "x": 126,
+   "z": 98,
+   "yaw": 180,
+   "door": "Caupona",
+   "inside": true,
+   "career": true,
+   "at": "Post_Memorial"
+  },
+  {
+   "role": "innkeeper",
+   "name": "Caupo",
+   "prompt": "Speak with the Innkeeper",
+   "line": "Wine, bread and a bed, citizen.",
+   "x": 126,
+   "z": 98,
+   "yaw": 180,
+   "door": "Caupona",
+   "inside": true,
+   "at": "Work_Bar"
+  }
+ ],
+ "placeholders": [
+  {
+   "kind": "Tree_fig",
+   "x": -70,
+   "z": 60,
+   "height": 6
+  },
+  {
+   "kind": "Tree_olive",
+   "x": 39.5,
+   "z": 60,
+   "height": 5
+  },
+  {
+   "kind": "Tree_pine",
+   "x": 68,
+   "z": 112,
+   "height": 14
+  },
+  {
+   "kind": "Tree_pine",
+   "x": 104,
+   "z": 114,
+   "height": 14
+  },
+  {
+   "kind": "Tree_cypress",
+   "x": 95,
+   "z": 60,
+   "height": 12
+  },
+  {
+   "kind": "Tree_olive",
+   "x": 104,
+   "z": 40,
+   "height": 5
+  },
+  {
+   "kind": "Tree_olive",
+   "x": -44,
+   "z": 117.5,
+   "yaw": 0,
+   "height": 5,
+   "dress": true
+  },
+  {
+   "kind": "Tree_olive",
+   "x": -22,
+   "z": 117.5,
+   "yaw": 0,
+   "height": 5,
+   "dress": true
+  },
+  {
+   "kind": "Tree_olive",
+   "x": 0,
+   "z": 117.5,
+   "yaw": 0,
+   "height": 5,
+   "dress": true
+  },
+  {
+   "kind": "Tree_olive",
+   "x": 22,
+   "z": 117.5,
+   "yaw": 0,
+   "height": 5,
+   "dress": true
+  },
+  {
+   "kind": "Tree_olive",
+   "x": 40,
+   "z": 117.5,
+   "yaw": 0,
+   "height": 5,
+   "dress": true
+  },
+  {
+   "kind": "Tree_cypress",
+   "x": 92,
+   "z": 62,
+   "yaw": 0,
+   "height": 11,
+   "dress": true
+  },
+  {
+   "kind": "Tree_cypress",
+   "x": 118,
+   "z": 66,
+   "yaw": 0,
+   "height": 11,
+   "dress": true
+  },
+  {
+   "kind": "Tree_cypress",
+   "x": 140,
+   "z": 90,
+   "yaw": 0,
+   "height": 11,
+   "dress": true
+  },
+  {
+   "kind": "Tree_olive",
+   "x": 117.5,
+   "z": 60.5,
+   "yaw": 0,
+   "height": 5,
+   "quarter": true
+  }
+ ],
+ "loops": [],
+ "props": [
+  {
+   "kind": "comitium",
+   "x": -70,
+   "z": 99,
+   "yaw": 0,
+   "r": 9
+  },
+  {
+   "kind": "lacus",
+   "x": -8,
+   "z": 90,
+   "yaw": 0
+  },
+  {
+   "kind": "statue",
+   "x": -60,
+   "z": 74,
+   "yaw": 0
+  },
+  {
+   "kind": "statue",
+   "x": -24,
+   "z": 106,
+   "yaw": 180
+  },
+  {
+   "kind": "statue",
+   "x": 14,
+   "z": 74,
+   "yaw": 0
+  },
+  {
+   "kind": "statue",
+   "x": 24,
+   "z": 104,
+   "yaw": 180
+  },
+  {
+   "kind": "statue",
+   "x": -96,
+   "z": 70,
+   "yaw": 0
+  },
+  {
+   "kind": "statue",
+   "x": -98,
+   "z": 104,
+   "yaw": 90
+  },
+  {
+   "kind": "fountain",
+   "x": 36,
+   "z": 68,
+   "yaw": 0
+  },
+  {
+   "kind": "fountain",
+   "x": 81,
+   "z": 64,
+   "yaw": 0
+  },
+  {
+   "kind": "well",
+   "x": 136,
+   "z": 89,
+   "yaw": 0
+  },
+  {
+   "kind": "stall",
+   "x": -24,
+   "z": 70.5,
+   "yaw": 0,
+   "n": 0
+  },
+  {
+   "kind": "stall",
+   "x": -18,
+   "z": 70.5,
+   "yaw": 0,
+   "n": 1
+  },
+  {
+   "kind": "stall",
+   "x": -12,
+   "z": 70.5,
+   "yaw": 0,
+   "n": 2
+  },
+  {
+   "kind": "stall",
+   "x": -6,
+   "z": 70.5,
+   "yaw": 0,
+   "n": 3
+  },
+  {
+   "kind": "stall",
+   "x": 0,
+   "z": 70.5,
+   "yaw": 0,
+   "n": 4
+  },
+  {
+   "kind": "stall",
+   "x": 6,
+   "z": 70.5,
+   "yaw": 0,
+   "n": 5
+  },
+  {
+   "kind": "stall",
+   "x": 12,
+   "z": 70.5,
+   "yaw": 0,
+   "n": 6
+  },
+  {
+   "kind": "stall",
+   "x": 18,
+   "z": 70.5,
+   "yaw": 0,
+   "n": 7
+  },
+  {
+   "kind": "stall",
+   "x": 24,
+   "z": 70.5,
+   "yaw": 0,
+   "n": 8
+  },
+  {
+   "kind": "stall",
+   "x": 30,
+   "z": 70.5,
+   "yaw": 0,
+   "n": 9
+  },
+  {
+   "kind": "stall",
+   "x": -21,
+   "z": 108.5,
+   "yaw": 180,
+   "n": 1
+  },
+  {
+   "kind": "stall",
+   "x": -15,
+   "z": 108.5,
+   "yaw": 180,
+   "n": 2
+  },
+  {
+   "kind": "stall",
+   "x": -9,
+   "z": 108.5,
+   "yaw": 180,
+   "n": 3
+  },
+  {
+   "kind": "stall",
+   "x": -3,
+   "z": 108.5,
+   "yaw": 180,
+   "n": 4
+  },
+  {
+   "kind": "stall",
+   "x": 3,
+   "z": 108.5,
+   "yaw": 180,
+   "n": 5
+  },
+  {
+   "kind": "stall",
+   "x": 9,
+   "z": 108.5,
+   "yaw": 180,
+   "n": 6
+  },
+  {
+   "kind": "stall",
+   "x": 15,
+   "z": 108.5,
+   "yaw": 180,
+   "n": 7
+  },
+  {
+   "kind": "stall",
+   "x": 21,
+   "z": 108.5,
+   "yaw": 180,
+   "n": 8
+  },
+  {
+   "kind": "stall",
+   "x": 27,
+   "z": 108.5,
+   "yaw": 180,
+   "n": 9
+  },
+  {
+   "kind": "stall",
+   "x": 33,
+   "z": 108.5,
+   "yaw": 180,
+   "n": 10
+  },
+  {
+   "kind": "cart",
+   "x": -34,
+   "z": 84,
+   "yaw": 25,
+   "n": 0
+  },
+  {
+   "kind": "cart",
+   "x": 20,
+   "z": 96,
+   "yaw": 160,
+   "n": 1
+  },
+  {
+   "kind": "cart",
+   "x": 38,
+   "z": 82,
+   "yaw": 80,
+   "n": 2
+  },
+  {
+   "kind": "cart",
+   "x": 112,
+   "z": 66,
+   "yaw": 0,
+   "n": 3
+  },
+  {
+   "kind": "stores",
+   "x": -47,
+   "z": 62.3,
+   "yaw": 0,
+   "n": 0
+  },
+  {
+   "kind": "stores",
+   "x": -35,
+   "z": 62.3,
+   "yaw": 0,
+   "n": 1
+  },
+  {
+   "kind": "stores",
+   "x": -23,
+   "z": 62.3,
+   "yaw": 0,
+   "n": 0
+  },
+  {
+   "kind": "stores",
+   "x": -11,
+   "z": 62.3,
+   "yaw": 0,
+   "n": 1
+  },
+  {
+   "kind": "stores",
+   "x": 1,
+   "z": 62.3,
+   "yaw": 0,
+   "n": 0
+  },
+  {
+   "kind": "stores",
+   "x": 13,
+   "z": 62.3,
+   "yaw": 0,
+   "n": 1
+  },
+  {
+   "kind": "stores",
+   "x": 25,
+   "z": 62.3,
+   "yaw": 0,
+   "n": 0
+  },
+  {
+   "kind": "stores",
+   "x": -44,
+   "z": 120.0,
+   "yaw": 180,
+   "n": 1
+  },
+  {
+   "kind": "stores",
+   "x": -32,
+   "z": 120.0,
+   "yaw": 180,
+   "n": 0
+  },
+  {
+   "kind": "stores",
+   "x": -20,
+   "z": 120.0,
+   "yaw": 180,
+   "n": 1
+  },
+  {
+   "kind": "stores",
+   "x": -8,
+   "z": 120.0,
+   "yaw": 180,
+   "n": 0
+  },
+  {
+   "kind": "stores",
+   "x": 4,
+   "z": 120.0,
+   "yaw": 180,
+   "n": 1
+  },
+  {
+   "kind": "stores",
+   "x": 16,
+   "z": 120.0,
+   "yaw": 180,
+   "n": 0
+  },
+  {
+   "kind": "stores",
+   "x": 28,
+   "z": 120.0,
+   "yaw": 180,
+   "n": 1
+  },
+  {
+   "kind": "lamp",
+   "x": -84,
+   "z": 64.2,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -84,
+   "z": 110.4,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -64,
+   "z": 64.2,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -64,
+   "z": 110.4,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -44,
+   "z": 64.2,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -44,
+   "z": 110.4,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -24,
+   "z": 64.2,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -24,
+   "z": 110.4,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -4,
+   "z": 64.2,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -4,
+   "z": 110.4,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 16,
+   "z": 64.2,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 16,
+   "z": 110.4,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 36,
+   "z": 64.2,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 36,
+   "z": 110.4,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 96,
+   "z": 71,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 96,
+   "z": 83,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 108,
+   "z": 71,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 108,
+   "z": 83,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -17,
+   "z": 154,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -3,
+   "z": 154,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -17,
+   "z": 170,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": -3,
+   "z": 170,
+   "yaw": 0
+  },
+  {
+   "kind": "brazier",
+   "x": -47,
+   "z": 100,
+   "yaw": 0
+  },
+  {
+   "kind": "brazier",
+   "x": -37,
+   "z": 100,
+   "yaw": 0
+  },
+  {
+   "kind": "brazier",
+   "x": -16.6,
+   "z": 167.4,
+   "yaw": 0
+  },
+  {
+   "kind": "brazier",
+   "x": -4,
+   "z": 163,
+   "yaw": 0
+  },
+  {
+   "kind": "standard",
+   "x": 100,
+   "z": 72,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "standard",
+   "x": 100,
+   "z": 82,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "standard",
+   "x": 112,
+   "z": 72,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "standard",
+   "x": 112,
+   "z": 82,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "standard",
+   "x": -84,
+   "z": 108,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "standard",
+   "x": -66,
+   "z": 108,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "standard",
+   "x": -30,
+   "z": 70,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "standard",
+   "x": -30,
+   "z": 108,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "standard",
+   "x": 6,
+   "z": 66.8,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "standard",
+   "x": 6,
+   "z": 112,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "standard",
+   "x": -60,
+   "z": 148,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "standard",
+   "x": -8,
+   "z": 148,
+   "yaw": 0,
+   "h": 5.2
+  },
+  {
+   "kind": "fountain",
+   "x": 93,
+   "z": 91,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 106,
+   "z": 82.3,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 118,
+   "z": 82.3,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 130,
+   "z": 82.3,
+   "yaw": 0
+  },
+  {
+   "kind": "stores",
+   "x": 93.5,
+   "z": 86.0,
+   "yaw": 180,
+   "n": 1
+  },
+  {
+   "kind": "stores",
+   "x": 116.5,
+   "z": 89.6,
+   "yaw": 180,
+   "n": 0
+  },
+  {
+   "kind": "brazier",
+   "x": 131.5,
+   "z": 89.4,
+   "yaw": 0
+  },
+  {
+   "kind": "stores",
+   "x": 73.0,
+   "z": 32,
+   "yaw": 90,
+   "n": 1
+  },
+  {
+   "kind": "stores",
+   "x": 73.0,
+   "z": 52,
+   "yaw": 90,
+   "n": 0
+  },
+  {
+   "kind": "stores",
+   "x": 76.6,
+   "z": 38,
+   "yaw": 270,
+   "n": 1
+  },
+  {
+   "kind": "stores",
+   "x": 76.6,
+   "z": 18,
+   "yaw": 270,
+   "n": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 72.4,
+   "z": 30,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 76.6,
+   "z": 36,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 72.4,
+   "z": 44,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 76.6,
+   "z": 50,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 72.4,
+   "z": 58,
+   "yaw": 0
+  },
+  {
+   "kind": "lamp",
+   "x": 77.6,
+   "z": 64,
+   "yaw": 0
+  },
+  {
+   "kind": "fountain",
+   "x": -30.0,
+   "z": 23.0,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "fountain",
+   "x": 5.0,
+   "z": 23.0,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "fountain",
+   "x": 60,
+   "z": 173,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "fountain",
+   "x": -110,
+   "z": 143,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "fountain",
+   "x": 110,
+   "z": 53,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "well",
+   "x": -65.0,
+   "z": 25.0,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -31.0,
+   "z": 19.9,
+   "yaw": 180,
+   "quarter": true,
+   "who": "worshipper",
+   "n": 2
+  },
+  {
+   "kind": "person",
+   "x": -57.05,
+   "z": 27.45,
+   "yaw": 180,
+   "quarter": true,
+   "who": "sitter",
+   "n": 6
+  },
+  {
+   "kind": "person",
+   "x": -53.45,
+   "z": 26.3,
+   "yaw": 360,
+   "quarter": true,
+   "who": "musician",
+   "n": 10
+  },
+  {
+   "kind": "person",
+   "x": -42.05,
+   "z": 27.1,
+   "yaw": 360,
+   "quarter": true,
+   "who": "woman",
+   "n": 1
+  },
+  {
+   "kind": "person",
+   "x": -18.2,
+   "z": 25.1,
+   "yaw": 360,
+   "quarter": true,
+   "who": "vendor",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": 16.65,
+   "z": 27.0,
+   "yaw": 360,
+   "quarter": true,
+   "who": "baker",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": -51.85,
+   "z": 20.55,
+   "yaw": 0,
+   "quarter": true,
+   "who": "sitter",
+   "n": 6
+  },
+  {
+   "kind": "person",
+   "x": -55.45,
+   "z": 21.7,
+   "yaw": 180,
+   "quarter": true,
+   "who": "musician",
+   "n": 10
+  },
+  {
+   "kind": "person",
+   "x": -45.85,
+   "z": 21.7,
+   "yaw": 180,
+   "quarter": true,
+   "who": "musician",
+   "n": 10
+  },
+  {
+   "kind": "person",
+   "x": -17.65,
+   "z": 20.55,
+   "yaw": 0,
+   "quarter": true,
+   "who": "sitter",
+   "n": 6
+  },
+  {
+   "kind": "person",
+   "x": -8.05,
+   "z": 20.55,
+   "yaw": 0,
+   "quarter": true,
+   "who": "sitter",
+   "n": 6
+  },
+  {
+   "kind": "person",
+   "x": 17.55,
+   "z": 20.55,
+   "yaw": 0,
+   "quarter": true,
+   "who": "sitter",
+   "n": 6
+  },
+  {
+   "kind": "person",
+   "x": 13.95,
+   "z": 21.7,
+   "yaw": 180,
+   "quarter": true,
+   "who": "musician",
+   "n": 10
+  },
+  {
+   "kind": "person",
+   "x": -76.5,
+   "z": 172.1,
+   "yaw": 180,
+   "quarter": true,
+   "who": "worshipper",
+   "n": 2
+  },
+  {
+   "kind": "person",
+   "x": -71.0,
+   "z": 172.1,
+   "yaw": 180,
+   "quarter": true,
+   "who": "worshipper",
+   "n": 2
+  },
+  {
+   "kind": "person",
+   "x": -66.65,
+   "z": 206.0,
+   "yaw": 360,
+   "quarter": true,
+   "who": "baker",
+   "n": 15
+  },
+  {
+   "kind": "anvil",
+   "x": -112.8,
+   "z": 71.75,
+   "yaw": 90,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -112.0,
+   "z": 71.75,
+   "yaw": 270,
+   "quarter": true,
+   "who": "smith",
+   "n": 0,
+   "work": "Hammer"
+  },
+  {
+   "kind": "tub",
+   "x": -107.3,
+   "z": 113.15,
+   "yaw": 270,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": 82.4,
+   "z": 145.1,
+   "yaw": 360,
+   "quarter": true,
+   "who": "vendor",
+   "n": 15
+  },
+  {
+   "kind": "anvil",
+   "x": 61.8,
+   "z": 133.55,
+   "yaw": 270,
+   "quarter": true
+  },
+  {
+   "kind": "tub",
+   "x": 58.3,
+   "z": 134.15,
+   "yaw": 90,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": 59.3,
+   "z": 134.15,
+   "yaw": 270,
+   "quarter": true,
+   "who": "woman",
+   "n": 14
+  },
+  {
+   "kind": "person",
+   "x": 129.0,
+   "z": 50.9,
+   "yaw": 180,
+   "quarter": true,
+   "who": "vendor",
+   "n": 15
+  },
+  {
+   "kind": "anvil",
+   "x": -66.8,
+   "z": 44.95,
+   "yaw": 90,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -66.0,
+   "z": 44.95,
+   "yaw": 270,
+   "quarter": true,
+   "who": "smith",
+   "n": 0,
+   "work": "Hammer"
+  },
+  {
+   "kind": "tub",
+   "x": -42.85,
+   "z": 131.7,
+   "yaw": 180,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -42.85,
+   "z": 130.7,
+   "yaw": 360,
+   "quarter": true,
+   "who": "woman",
+   "n": 14
+  },
+  {
+   "kind": "tub",
+   "x": -32.05,
+   "z": 131.7,
+   "yaw": 180,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -32.05,
+   "z": 130.7,
+   "yaw": 360,
+   "quarter": true,
+   "who": "woman",
+   "n": 14
+  },
+  {
+   "kind": "anvil",
+   "x": -26.65,
+   "z": 131.8,
+   "yaw": 180,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -26.65,
+   "z": 131.0,
+   "yaw": 360,
+   "quarter": true,
+   "who": "smith",
+   "n": 0,
+   "work": "Hammer"
+  },
+  {
+   "kind": "tub",
+   "x": -10.45,
+   "z": 131.7,
+   "yaw": 180,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -28.2,
+   "z": 26.12,
+   "yaw": 210,
+   "quarter": true,
+   "who": "woman",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": -28.2,
+   "z": 19.88,
+   "yaw": 330,
+   "quarter": true,
+   "who": "woman",
+   "n": 14
+  },
+  {
+   "kind": "person",
+   "x": -33.59,
+   "z": 23.31,
+   "yaw": 455,
+   "quarter": true,
+   "who": "child",
+   "n": 12
+  },
+  {
+   "kind": "bench",
+   "x": -31.57,
+   "z": 18.68,
+   "yaw": 290,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -31.57,
+   "z": 18.68,
+   "yaw": 380,
+   "quarter": true,
+   "who": "sitter",
+   "n": 16
+  },
+  {
+   "kind": "pots",
+   "x": -25.08,
+   "z": 23.87,
+   "yaw": 0,
+   "quarter": true,
+   "n": 0
+  },
+  {
+   "kind": "pots",
+   "x": -32.5,
+   "z": 29.33,
+   "yaw": 0,
+   "quarter": true,
+   "n": 2
+  },
+  {
+   "kind": "lamp",
+   "x": -26.04,
+   "z": 26.96,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "lamp",
+   "x": -33.96,
+   "z": 19.04,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": 6.8,
+   "z": 28.12,
+   "yaw": 210,
+   "quarter": true,
+   "who": "woman",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": 6.8,
+   "z": 19.88,
+   "yaw": 330,
+   "quarter": true,
+   "who": "woman",
+   "n": 14
+  },
+  {
+   "kind": "person",
+   "x": 1.41,
+   "z": 23.31,
+   "yaw": 455,
+   "quarter": true,
+   "who": "child",
+   "n": 12
+  },
+  {
+   "kind": "bench",
+   "x": 3.43,
+   "z": 18.68,
+   "yaw": 290,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": 3.43,
+   "z": 18.68,
+   "yaw": 380,
+   "quarter": true,
+   "who": "sitter",
+   "n": 16
+  },
+  {
+   "kind": "pots",
+   "x": 9.92,
+   "z": 23.87,
+   "yaw": 0,
+   "quarter": true,
+   "n": 0
+  },
+  {
+   "kind": "pots",
+   "x": 2.5,
+   "z": 27.33,
+   "yaw": 0,
+   "quarter": true,
+   "n": 2
+  },
+  {
+   "kind": "lamp",
+   "x": 8.96,
+   "z": 28.96,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "lamp",
+   "x": 1.04,
+   "z": 19.04,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": 61.8,
+   "z": 176.12,
+   "yaw": 210,
+   "quarter": true,
+   "who": "woman",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": 61.8,
+   "z": 169.88,
+   "yaw": 330,
+   "quarter": true,
+   "who": "woman",
+   "n": 14
+  },
+  {
+   "kind": "person",
+   "x": 56.41,
+   "z": 173.31,
+   "yaw": 455,
+   "quarter": true,
+   "who": "child",
+   "n": 12
+  },
+  {
+   "kind": "bench",
+   "x": 58.43,
+   "z": 168.68,
+   "yaw": 290,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": 58.43,
+   "z": 168.68,
+   "yaw": 380,
+   "quarter": true,
+   "who": "sitter",
+   "n": 16
+  },
+  {
+   "kind": "pots",
+   "x": 64.92,
+   "z": 173.87,
+   "yaw": 0,
+   "quarter": true,
+   "n": 0
+  },
+  {
+   "kind": "pots",
+   "x": 57.5,
+   "z": 177.33,
+   "yaw": 0,
+   "quarter": true,
+   "n": 2
+  },
+  {
+   "kind": "lamp",
+   "x": 63.96,
+   "z": 176.96,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "lamp",
+   "x": 56.04,
+   "z": 169.04,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -108.2,
+   "z": 146.12,
+   "yaw": 210,
+   "quarter": true,
+   "who": "woman",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": -107.2,
+   "z": 139.88,
+   "yaw": 330,
+   "quarter": true,
+   "who": "woman",
+   "n": 14
+  },
+  {
+   "kind": "person",
+   "x": -114.59,
+   "z": 143.31,
+   "yaw": 455,
+   "quarter": true,
+   "who": "child",
+   "n": 12
+  },
+  {
+   "kind": "bench",
+   "x": -111.57,
+   "z": 138.68,
+   "yaw": 290,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -111.57,
+   "z": 138.68,
+   "yaw": 380,
+   "quarter": true,
+   "who": "sitter",
+   "n": 16
+  },
+  {
+   "kind": "pots",
+   "x": -105.08,
+   "z": 143.87,
+   "yaw": 0,
+   "quarter": true,
+   "n": 0
+  },
+  {
+   "kind": "pots",
+   "x": -113.5,
+   "z": 147.33,
+   "yaw": 0,
+   "quarter": true,
+   "n": 2
+  },
+  {
+   "kind": "lamp",
+   "x": -106.04,
+   "z": 146.96,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "lamp",
+   "x": -113.96,
+   "z": 139.04,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": 111.8,
+   "z": 56.12,
+   "yaw": 210,
+   "quarter": true,
+   "who": "woman",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": 111.8,
+   "z": 49.88,
+   "yaw": 330,
+   "quarter": true,
+   "who": "woman",
+   "n": 14
+  },
+  {
+   "kind": "person",
+   "x": 106.41,
+   "z": 53.31,
+   "yaw": 455,
+   "quarter": true,
+   "who": "child",
+   "n": 12
+  },
+  {
+   "kind": "bench",
+   "x": 108.43,
+   "z": 48.68,
+   "yaw": 290,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": 108.43,
+   "z": 48.68,
+   "yaw": 380,
+   "quarter": true,
+   "who": "sitter",
+   "n": 16
+  },
+  {
+   "kind": "pots",
+   "x": 114.92,
+   "z": 53.87,
+   "yaw": 0,
+   "quarter": true,
+   "n": 0
+  },
+  {
+   "kind": "pots",
+   "x": 107.5,
+   "z": 57.33,
+   "yaw": 0,
+   "quarter": true,
+   "n": 2
+  },
+  {
+   "kind": "lamp",
+   "x": 113.96,
+   "z": 56.96,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "lamp",
+   "x": 106.04,
+   "z": 49.04,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -63.2,
+   "z": 28.12,
+   "yaw": 210,
+   "quarter": true,
+   "who": "woman",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": -63.2,
+   "z": 19.88,
+   "yaw": 330,
+   "quarter": true,
+   "who": "woman",
+   "n": 14
+  },
+  {
+   "kind": "person",
+   "x": -68.59,
+   "z": 23.31,
+   "yaw": 455,
+   "quarter": true,
+   "who": "child",
+   "n": 12
+  },
+  {
+   "kind": "bench",
+   "x": -66.57,
+   "z": 18.68,
+   "yaw": 290,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -66.57,
+   "z": 18.68,
+   "yaw": 380,
+   "quarter": true,
+   "who": "sitter",
+   "n": 16
+  },
+  {
+   "kind": "pots",
+   "x": -60.08,
+   "z": 25.87,
+   "yaw": 0,
+   "quarter": true,
+   "n": 0
+  },
+  {
+   "kind": "pots",
+   "x": -67.5,
+   "z": 27.33,
+   "yaw": 0,
+   "quarter": true,
+   "n": 2
+  },
+  {
+   "kind": "lamp",
+   "x": -61.04,
+   "z": 28.96,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "lamp",
+   "x": -68.96,
+   "z": 19.04,
+   "yaw": 0,
+   "quarter": true
+  },
+  {
+   "kind": "person",
+   "x": -24.0,
+   "z": 69.25,
+   "yaw": 0,
+   "quarter": true,
+   "who": "vendor",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": 0.0,
+   "z": 69.25,
+   "yaw": 0,
+   "quarter": true,
+   "who": "vendor",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": 24.0,
+   "z": 69.25,
+   "yaw": 0,
+   "quarter": true,
+   "who": "vendor",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": -3.0,
+   "z": 109.75,
+   "yaw": 180,
+   "quarter": true,
+   "who": "vendor",
+   "n": 15
+  },
+  {
+   "kind": "person",
+   "x": 21.0,
+   "z": 109.75,
+   "yaw": 180,
+   "quarter": true,
+   "who": "vendor",
+   "n": 15
+  },
+  {
+   "kind": "animal",
+   "x": -46.05,
+   "z": 26.5,
+   "yaw": 63,
+   "quarter": true,
+   "who": "Hound"
+  },
+  {
+   "kind": "animal",
+   "x": -100.65,
+   "z": 144.5,
+   "yaw": 51,
+   "quarter": true,
+   "who": "Hen"
+  },
+  {
+   "kind": "animal",
+   "x": -70.85,
+   "z": 205.5,
+   "yaw": 90,
+   "quarter": true,
+   "who": "Hen"
+  },
+  {
+   "kind": "animal",
+   "x": -112.5,
+   "z": 83.15,
+   "yaw": 177,
+   "quarter": true,
+   "who": "Hound"
+  },
+  {
+   "kind": "animal",
+   "x": 42.35,
+   "z": 144.5,
+   "yaw": 15,
+   "quarter": true,
+   "who": "Hen"
+  },
+  {
+   "kind": "animal",
+   "x": 122.05,
+   "z": 144.5,
+   "yaw": 93,
+   "quarter": true,
+   "who": "Hen"
+  },
+  {
+   "kind": "animal",
+   "x": 42.35,
+   "z": 174.5,
+   "yaw": 183,
+   "quarter": true,
+   "who": "Hound"
+  },
+  {
+   "kind": "animal",
+   "x": 124.75,
+   "z": 174.5,
+   "yaw": 39,
+   "quarter": true,
+   "who": "Hen"
+  },
+  {
+   "kind": "animal",
+   "x": 42.35,
+   "z": 204.5,
+   "yaw": 135,
+   "quarter": true,
+   "who": "Hen"
+  },
+  {
+   "kind": "animal",
+   "x": 66.55,
+   "z": 204.5,
+   "yaw": 147,
+   "quarter": true,
+   "who": "Hound"
+  },
+  {
+   "kind": "art",
+   "x": -81.5,
+   "z": 111.5,
+   "yaw": 180,
+   "who": "Sign_Patron",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -86.5,
+   "z": 75.5,
+   "yaw": 90,
+   "who": "Sign_Herald",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -83.71,
+   "z": 50.52,
+   "yaw": 40,
+   "who": "Sign_Treasury",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -54.6,
+   "z": 116.0,
+   "yaw": 180,
+   "who": "Sign_Arena",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -14.6,
+   "z": 152.2,
+   "yaw": 180,
+   "who": "Sign_Arena",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 50.5,
+   "z": 91.0,
+   "yaw": 270,
+   "who": "Sign_Vesta",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 48.2,
+   "z": 70.0,
+   "yaw": 270,
+   "who": "Sign_Merchant",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 47.9,
+   "z": 19.6,
+   "yaw": 0,
+   "who": "Sign_Merchant",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 76.5,
+   "z": 83.6,
+   "yaw": 270,
+   "who": "Sign_Road",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 92.0,
+   "z": 70.4,
+   "yaw": 90,
+   "who": "Sign_Road",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 90.6,
+   "z": 87.2,
+   "yaw": 180,
+   "who": "Sign_Scholar",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 99.2,
+   "z": 85.6,
+   "yaw": 180,
+   "who": "Sign_Smith",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 120.4,
+   "z": 89.2,
+   "yaw": 180,
+   "who": "Sign_Inn",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 131.6,
+   "z": 86.9,
+   "yaw": 180,
+   "who": "Sign_Band",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 126.0,
+   "z": 88.6,
+   "yaw": 180,
+   "who": "Pergola_Vine",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": 124.9,
+   "z": 88.3,
+   "yaw": 90,
+   "who": "sitter",
+   "n": 17,
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": 127.2,
+   "z": 88.7,
+   "yaw": 270,
+   "who": "sitter",
+   "n": 6,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 134.6,
+   "z": 86.2,
+   "yaw": 180,
+   "who": "Gaming_Table",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": 134.6,
+   "z": 87.5,
+   "yaw": 180,
+   "who": "citizen",
+   "n": 9,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -41,
+   "z": 63.0,
+   "yaw": 0,
+   "who": "Bench_Stone",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -17,
+   "z": 63.0,
+   "yaw": 0,
+   "who": "Bench_Stone",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 7,
+   "z": 63.0,
+   "yaw": 0,
+   "who": "Bench_Stone",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 31,
+   "z": 63.0,
+   "yaw": 0,
+   "who": "Bench_Stone",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -41.4,
+   "z": 63.9,
+   "yaw": 0,
+   "who": "sitter",
+   "n": 16,
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": 7.4,
+   "z": 63.9,
+   "yaw": 0,
+   "who": "sitter",
+   "n": 16,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -62.0,
+   "z": 67.6,
+   "yaw": 0,
+   "who": "Gaming_Table",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -62.0,
+   "z": 66.3,
+   "yaw": 0,
+   "who": "citizen",
+   "n": 9,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -37.0,
+   "z": 72.6,
+   "yaw": 0,
+   "who": "Goods_Bronze",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -37.0,
+   "z": 71.2,
+   "yaw": 0,
+   "who": "vendor",
+   "n": 15,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -43.5,
+   "z": 72.4,
+   "yaw": 0,
+   "who": "Goods_Oil",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -43.5,
+   "z": 71.0,
+   "yaw": 0,
+   "who": "vendor",
+   "n": 15,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -30.0,
+   "z": 104.2,
+   "yaw": 180,
+   "who": "Goods_Bread",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -30.0,
+   "z": 105.6,
+   "yaw": 180,
+   "who": "baker",
+   "n": 15,
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -30.6,
+   "z": 102.4,
+   "yaw": 0,
+   "who": "woman",
+   "n": 13,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -36.5,
+   "z": 104.4,
+   "yaw": 180,
+   "who": "Goods_Oil",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -36.5,
+   "z": 105.8,
+   "yaw": 180,
+   "who": "vendor",
+   "n": 15,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -70.0,
+   "z": 76.0,
+   "yaw": 330,
+   "who": "Handcart",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -52.0,
+   "z": 104.6,
+   "yaw": 180,
+   "who": "Amphorae_Rome",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -50.0,
+   "z": 72.0,
+   "yaw": 0,
+   "who": "Baskets",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -51.55,
+   "z": 62.9,
+   "yaw": 180,
+   "who": "citizen",
+   "n": 1,
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -30.45,
+   "z": 120.2,
+   "yaw": 0,
+   "who": "citizen",
+   "n": 1,
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -6.55,
+   "z": 62.9,
+   "yaw": 180,
+   "who": "woman",
+   "n": 13,
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": 14.55,
+   "z": 120.2,
+   "yaw": 0,
+   "who": "woman",
+   "n": 13,
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -42.6,
+   "z": 95.4,
+   "yaw": 0,
+   "who": "citizen",
+   "n": 1,
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -41.0,
+   "z": 95.2,
+   "yaw": 350,
+   "who": "citizen",
+   "n": 9,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -40.0,
+   "z": 155.8,
+   "yaw": 180,
+   "who": "Amphora_Rack",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -31.0,
+   "z": 156.3,
+   "yaw": 180,
+   "who": "Bench_Stone",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -23.2,
+   "z": 155.5,
+   "yaw": 180,
+   "who": "Dolia_Row",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 5.0,
+   "z": 156.3,
+   "yaw": 180,
+   "who": "Bench_Stone",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 40.6,
+   "z": 136.6,
+   "yaw": 0,
+   "who": "Plaustrum",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 38.7,
+   "z": 139.2,
+   "yaw": 270,
+   "who": "Sacks",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 38.7,
+   "z": 145.6,
+   "yaw": 270,
+   "who": "Crates",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -31.0,
+   "z": 155.6,
+   "yaw": 180,
+   "who": "sitter",
+   "n": 16,
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": 4.0,
+   "z": 154.6,
+   "yaw": 100,
+   "who": "citizen",
+   "n": 1,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 48.3,
+   "z": 15.2,
+   "yaw": 0,
+   "who": "Sacks",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -30.0,
+   "z": 18.4,
+   "yaw": 0,
+   "who": "Altar_Compitum",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -30.0,
+   "z": 19.7,
+   "yaw": 180,
+   "who": "worshipper",
+   "n": 2,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -72.5,
+   "z": 170.4,
+   "yaw": 0,
+   "who": "Altar_Compitum",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": -72.5,
+   "z": 171.7,
+   "yaw": 180,
+   "who": "worshipper",
+   "n": 8,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 122.6,
+   "z": 89.5,
+   "yaw": 180,
+   "who": "Counter_Wine",
+   "polish": true
+  },
+  {
+   "kind": "person",
+   "x": 122.4,
+   "z": 87.8,
+   "yaw": 0,
+   "who": "citizen",
+   "n": 5,
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -37.0,
+   "z": 72.3,
+   "yaw": 0,
+   "who": "Awning_Stripe",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -43.5,
+   "z": 72.1,
+   "yaw": 0,
+   "who": "Awning_Ochre",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -30.0,
+   "z": 104.5,
+   "yaw": 180,
+   "who": "Awning_Red",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -36.5,
+   "z": 104.7,
+   "yaw": 180,
+   "who": "Awning_Stripe",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -58.5,
+   "z": 25.6,
+   "yaw": 90,
+   "who": "Sign_Cup",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 20.1,
+   "z": 25.6,
+   "yaw": 270,
+   "who": "Sign_Bread",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -48.9,
+   "z": 20.4,
+   "yaw": 90,
+   "who": "Sign_Cup",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -16.2,
+   "z": 20.4,
+   "yaw": 270,
+   "who": "Sign_Cup",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 19.0,
+   "z": 20.4,
+   "yaw": 270,
+   "who": "Sign_Cup",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -63.2,
+   "z": 205.6,
+   "yaw": 270,
+   "who": "Sign_Bread",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -112.6,
+   "z": 158.8,
+   "yaw": 180,
+   "who": "Sign_Bread",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -107.4,
+   "z": 120.8,
+   "yaw": 180,
+   "who": "Sign_Fuller",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 57.4,
+   "z": 126.5,
+   "yaw": 0,
+   "who": "Sign_Fuller",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -41.2,
+   "z": 132.6,
+   "yaw": 270,
+   "who": "Sign_Fuller",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -8.8,
+   "z": 132.6,
+   "yaw": 270,
+   "who": "Sign_Fuller",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 75.0,
+   "z": 64.0,
+   "yaw": 0,
+   "who": "Roads/SteppingStones",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 45.0,
+   "z": 73.0,
+   "yaw": 0,
+   "who": "Roads/SteppingStones",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -20.0,
+   "z": 23.0,
+   "yaw": 90,
+   "who": "Roads/SteppingStones",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 60.0,
+   "z": 127.0,
+   "yaw": 0,
+   "who": "Roads/SteppingStones",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": -110.0,
+   "z": 112.0,
+   "yaw": 0,
+   "who": "Roads/SteppingStones",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 84.0,
+   "z": 143.0,
+   "yaw": 90,
+   "who": "Roads/SteppingStones",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 72.0,
+   "z": 63.0,
+   "yaw": 0,
+   "who": "Guard_Stone",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 78.4,
+   "z": 63.0,
+   "yaw": 0,
+   "who": "Guard_Stone",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 42.2,
+   "z": 79.4,
+   "yaw": 0,
+   "who": "Guard_Stone",
+   "polish": true
+  },
+  {
+   "kind": "art",
+   "x": 47.9,
+   "z": 79.6,
+   "yaw": 0,
+   "who": "Guard_Stone",
+   "polish": true
+  }
+ ]
+}

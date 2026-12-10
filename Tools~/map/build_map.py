@@ -1,0 +1,126 @@
+#!/usr/bin/env python3
+"""build_map.py [hub_json] [out_json]: writes the shared Rome map (Runtime/Resources/SaeculaMap/rome_map.json).
+
+Two sources:
+  1. Ancient Empires' Republican hub (capital_slice_republic.json, a copy in Tools~/map/fixtures): imported whole, every record kept
+     under "src" so the hub's cut gives the file back unchanged (LayerExport, checked by the pure suite, area 'hubroundtrip').
+  2. The districts authored here, in the hub's frame, compressed between districts (Gabriel, 2026-12-10: true street and building
+     sizes, gaps about a third of the real ones): the Subura with the slice block, and the route from the Forum past the Palatine to
+     the Porta Capena (the hub's cut, Gabriel 2026-12-10). The other core districts are planned as regions only.
+
+Frame: x along the Forum's axis (Capitoline west, Velia east), z toward the Subura (the Palatine at -z), y up; metres. Years BC negative.
+Re-run after editing; commit both this script and the JSON.
+"""
+import json, os, sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+HUB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(HERE, "fixtures", "capital_slice_republic.json")
+OUT = sys.argv[2] if len(sys.argv) > 2 else os.path.join(HERE, "..", "..", "Runtime", "Resources", "SaeculaMap", "rome_map.json")
+
+HUB_FROM, HUB_TO = -218, -201          # the hub's dress: the Second Punic War (its "era" line)
+LATE = (-100, -44)                       # Subura's time: the late Republic
+ALWAYS = (-500, -44)                     # streets and old landmarks standing through the Republic
+
+streets, things, regions = [], [], []
+
+
+def street(id, name, district, xz, y=None, width=5.0, fill=False, paved=True, years=ALWAYS):
+    s = {"id": id, "name": name, "district": district, "width": width, "paved": paved, "fill": fill, "xz": xz, "from": years[0], "to": years[1]}
+    if y is not None:
+        assert len(y) * 2 == len(xz), id
+        s["y"] = y
+    streets.append(s)
+
+
+def thing(id, layer, kind, name, district, x, z, yaw=0, w=0, d=0, h=0, basis=None, years=ALWAYS, storeys=0):
+    t = {"id": id, "layer": layer, "kind": kind, "name": name, "district": district, "x": x, "z": z, "yaw": yaw, "w": w, "d": d, "h": h,
+         "from": years[0], "to": years[1]}
+    if basis: t["basis"] = basis
+    if storeys: t["storeys"] = storeys
+    things.append(t)
+
+
+def region(id, name, bounds, year, src=None):
+    r = {"id": id, "name": name, "bounds": bounds, "year": year}
+    if src: r["src"] = src
+    regions.append(r)
+
+
+# 1. The hub, imported whole -------------------------------------------------------------------------------------------------
+hub = json.load(open(HUB))
+meta = {k: v for k, v in hub.items() if k not in ("roads", "pieces", "posts", "placeholders", "props")}
+for i, r in enumerate(hub["roads"]):
+    streets.append({"id": "hub-road-%d" % i, "name": r.get("name", ""), "district": "forum", "width": r["width"], "paved": r.get("paved", True),
+                    "fill": False, "xz": r["xz"], "from": HUB_FROM, "to": HUB_TO, "src": r})
+for layer, key in (("piece", "pieces"), ("post", "posts"), ("spot", "placeholders"), ("prop", "props")):
+    for i, p in enumerate(hub[key]):
+        t = {"id": "hub-%s-%d" % (layer, i), "layer": layer, "kind": p.get("kind", p.get("role", "")), "name": p.get("name", ""), "district": "forum",
+             "x": p["x"], "z": p["z"], "yaw": p.get("yaw", 0), "w": p.get("w", 0), "d": p.get("d", 0), "h": p.get("h", p.get("height", 0)),
+             "from": HUB_FROM, "to": HUB_TO, "src": p}
+        if layer == "spot": t["w"] = t["d"] = 0          # trees and stand-ins do not block plots
+        if layer in ("post", "prop"): t["w"] = t["d"] = 0
+        things.append(t)
+region("hub-republic", "Ancient Empires' Republican hub (the Forum, as today)", hub["bounds"], -210, meta)
+
+# 2. The Subura --------------------------------------------------------------------------------------------------------------
+# The Argiletum leaves the Forum's north side by the Curia and climbs into the Subura; at the fork the Clivus Suburanus runs
+# east up to the Porta Esquilina, the Vicus Patricius north to the Porta Viminalis.
+street("argiletum", "Argiletum", "subura", [-58, 203, -58, 226, -45, 300], [0, 0, 2], width=5, fill=True)
+# The Clivus Suburanus: its straight stretch x 20..270 is the slice block's main street (it climbs 8 m along the block).
+def clivus_y(x):
+    return 4 + 8 * (x - 20) / 250.0
+street("clivus-suburanus", "Clivus Suburanus", "subura", [-45, 300, 20, 330, 270, 330, 420, 400, 470, 420], [2, 4, 12, 20, 24], width=6, fill=True)
+street("vicus-patricius", "Vicus Patricius", "subura", [-45, 300, -60, 420, -80, 560], [2, 10, 18], width=5, fill=True)
+# The slice's alleys and the crossroads square (compitum) where the west alley meets the clivus.
+for ax in (100, 190):
+    y = round(clivus_y(ax), 2)
+    street("alley-%d-s" % ax, "alley", "subura", [ax, 232, ax, 330], [y - 1.5, y], width=3.2, fill=True)
+    north0 = 357 if ax == 100 else 330
+    street("alley-%d-n" % ax, "alley", "subura", [ax, north0, ax, 428], [y, y + 1.5], width=3.2, fill=True)
+thing("compitum-square", "landmark", "square", "The crossroads (compitum)", "subura", 100, 345, 0, 24, 24, 0,
+      "a small open place where two streets cross, with its shrine of the Lares Compitales: ATTESTED type")
+thing("compitum-lacus", "landmark", "fountain", "Fountain (lacus)", "subura", 100, 345, 0, 3, 3, 0.9, "a street basin fed by the aqueduct: ATTESTED type")
+thing("compitum-shrine", "landmark", "shrine", "Shrine of the Lares Compitales", "subura", 109, 354.5, 180, 2.4, 1.6, 2.8,
+      "the crossroads shrine, base of the neighbourhood collegium: ATTESTED type, this one invented")
+thing("popina-crossroads", "plot", "popina", "The popina at the crossroads", "subura", 120, 342.3, 180, 16, 18, 10.4,
+      "the slice's business: a street bar-kitchen with a masonry counter; invented", years=(-100, -44), storeys=3)
+thing("turris-mamilia", "landmark", "tower", "Turris Mamilia", "subura", 322, 371, 25, 8, 8, 20,
+      "ATTESTED in the Subura (the October Horse's head was fought over and nailed to it); place and form are guesses", years=(-300, -44))
+thing("porta-esquilina", "landmark", "gateway", "Porta Esquilina", "subura", 470, 420, 70, 14, 10, 12, "Servian wall gate: ATTESTED; compressed position")
+thing("porta-viminalis", "landmark", "gateway", "Porta Viminalis", "subura", -80, 560, 350, 14, 10, 12, "Servian wall gate: ATTESTED; compressed position")
+region("subura-slice", "Subura: the slice's block", [20, 270, 232, 428], -58)
+region("subura", "Subura", [-170, 480, 226, 620], -58)
+
+# 3. The Forum to the Porta Capena (the hub's new cut) ----------------------------------------------------------------------
+# From the Forum's east end past the Velia, then south down the valley between the Palatine (west) and the Caelian (east) to the
+# Porta Capena, where the Via Appia begins. Real walk about 900 m; compressed to about 340 m.
+street("via-sacra-east", "Via Sacra", "forum", [140, 77, 190, 60], [0, 1], width=8, years=ALWAYS)
+street("capena-road", "The road to the Porta Capena", "caelian", [190, 60, 215, 0, 225, -150, 235, -250], [1, 0, -1, -1], width=8, fill=True)
+street("via-appia", "Via Appia", "caelian", [235, -250, 245, -300], [-1, -1], width=8, years=(-312, -44))
+thing("palatine-east-slope", "landmark", "slope", "The Palatine's east slope", "palatine", 165, -110, 0, 40, 250, 18,
+      "the hill rises west of the road; a stand-in until the hill is modelled")
+thing("porta-capena", "landmark", "gateway", "Porta Capena", "caelian", 235, -250, 175, 14, 10, 12,
+      "Servian wall gate where the Via Appia begins: ATTESTED; compressed position")
+thing("temple-honos", "landmark", "temple", "Temple of Honos", "caelian", 255, -225, 270, 12, 18, 9,
+      "by the Porta Capena: ATTESTED (Fabius Maximus, 234 BC); size ASSUMED", years=(-234, -44))
+thing("temple-honos-virtus", "landmark", "temple", "Temple of Honos and Virtus", "caelian", 255, -200, 270, 12, 18, 9,
+      "Marcellus' double temple beside it: ATTESTED (dedicated 205 BC); size ASSUMED", years=(-205, -44))
+thing("camenae-spring", "landmark", "fountain", "Spring of the Camenae", "caelian", 262, -265, 0, 4, 4, 1,
+      "the grove and spring outside the Porta Capena whose water the Vestals drew: ATTESTED; place compressed")
+region("hub-capena", "Ancient Empires' hub: the Forum to the Porta Capena", [-138, 280, -280, 226], -210, meta)
+
+# 4. The other core districts, planned only (Gabriel 2026-12-10: core Rome first) -------------------------------------------
+region("palatine", "Palatine", [0, 200, -260, 0], -58)
+region("velabrum", "Velabrum", [-140, 0, -140, 5], -58)
+region("forum-boarium", "Forum Boarium", [-270, -120, -260, -100], -58)
+region("docks", "Tiber docks", [-380, -250, -320, 20], -58)
+region("circus", "Circus Maximus valley", [-120, 240, -330, -260], -58)
+
+out = {"frame": "Saecula hub frame: metres, x along the Forum's axis (Capitoline west), z toward the Subura (Palatine at -z), y up; "
+                "compressed between districts; years BC negative (built by Tools~/map/build_map.py)",
+       "streets": streets, "things": things, "regions": regions}
+os.makedirs(os.path.dirname(OUT), exist_ok=True)
+with open(OUT, "w") as f:
+    json.dump(out, f, indent=1, ensure_ascii=False)
+    f.write("\n")
+print("wrote", OUT, len(streets), "streets,", len(things), "things,", len(regions), "regions")

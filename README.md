@@ -26,4 +26,10 @@ While a system is being moved, a project on the ROG can point at a local checkou
 
 ## What moves, in order
 
-See `docs/EXTRACTION.md`.
+See `Documentation~/EXTRACTION.md`.
+
+## Inside
+
+- `Runtime/Map`: the shared Rome map and its engine-free code (`Documentation~/ROME_MAP.md`).
+- `Tools~/purelogic/run.sh`: the pure-logic suite (plain dotnet, no Unity); put its `PURELOGIC:` line in every report.
+- `Tools~/map`: the map's build script, the hub fixture and the plan picture tool.
