@@ -6,3 +6,4 @@ Every imported asset is listed here with its author, licence and source, as in e
 
 | Asset | Author | Licence | Source | Where | Private only |
 |---|---|---|---|---|---|
+| Head fixtures `Tools~/purelogic/fixtures/head_male.txt`, `head_female.txt`, `head_child7.txt`: the head vertices, weights and faces of `Superhero_Male_FullBody`, `Superhero_Female_FullBody` and `Child_Male_7` as plain numbers (for the pure-logic suite; not imported by Unity) | Quaternius (Universal Base Characters; the child reshaped in Ancient Empires) | CC0 1.0 | https://quaternius.com/packs/universalbasecharacters.html | `Tools~/purelogic/fixtures` | No |

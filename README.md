@@ -30,6 +30,8 @@ See `Documentation~/EXTRACTION.md`.
 
 ## Inside
 
+- `Runtime/Voice`: spoken lines' clips by key, and talking mouths on bodies with no face rig (`Documentation~/VOICES.md`).
+- `Tools~/voices/voice_gen.py`: Kokoro placeholder voices for any game's lines.
 - `Runtime/Map`: the shared Rome map and its engine-free code (`Documentation~/ROME_MAP.md`).
 - `Tools~/purelogic/run.sh`: the pure-logic suite (plain dotnet, no Unity); put its `PURELOGIC:` line in every report.
 - `Tools~/map`: the map's build script, the hub fixture and the plan picture tool.
