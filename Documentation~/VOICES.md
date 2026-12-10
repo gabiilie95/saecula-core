@@ -1,4 +1,4 @@
-# Voices and talking mouths (0.3.0, 2026-12-10)
+# Voices and talking mouths (0.4.0, 2026-12-10)
 
 Gabriel (2026-12-10): Subura's people should have the AI voices Ancient Empires uses "until we figure out a better way", and the
 mouth animation should be in both games.

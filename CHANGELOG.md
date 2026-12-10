@@ -1,10 +1,15 @@
 # Changelog
 
-## 0.3.0 (2026-12-10)
+## 0.4.0 (2026-12-10)
 
 - Voices and talking mouths (`Documentation~/VOICES.md`), for both games: `VoiceKey` (the clip name of a spoken line, the same as Ancient Empires' story clips), `VoiceBank` (finds a line's clip under Resources), `LipSignal` (mouth weights from the playing sound: loudness and crossing rate), `MouthShape` (finds the lips in a head with no face rig and makes Open, Wide and Round shapes, parting the lips where they touch, and the dark strip of the open mouth), `MouthRig` (puts those shapes on a skinned body as blend shapes on a shared copy of its mesh) and `LipSync` (drives a rig from an AudioSource).
 - `Tools~/voices/voice_gen.py`: voices any game's lines file with Kokoro into clips named by the key.
 - Pure areas `voicekey`, `lipsignal`, `mouthshape` (the male, female and child heads in `Tools~/purelogic/fixtures`).
+
+## 0.3.0 (2026-12-10)
+
+- Includes 0.2.1 (the road to the Porta Capena on the real valley, shortened).
+- Characters, first piece (extraction step 3): `KitPack` reads the baked kit packs (EQK1) of Ancient Empires' Blender pipeline without Unity; `KitMeshes` builds their meshes and wears a skinned part on a body. Pure area `kitpack` against `rome_clothes2`. Ancient Empires keeps its own reader until it switches.
 
 ## 0.2.0 (2026-12-10)
 
