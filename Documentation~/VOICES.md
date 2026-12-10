@@ -41,3 +41,9 @@ pictures). Each game has its own smoke section with a real body.
 - Phoneme-timed visemes baked when a clip is made (Kokoro knows its phonemes): better than the sound's shape alone.
 - A real face rig (jaw bone and shapes in Blender) when the character bodies move here (extraction step 3).
 - uLipSync (MIT, free) or NVIDIA Audio2Face (offline bake) if the sound-driven mouth is not enough: each needs Gabriel's yes.
+
+## A game that swaps body meshes itself
+
+`MouthRig` puts its copy on the renderer whenever it drives the mouth. A game that also sets `sharedMesh` (Ancient Empires' `ClothesSkin`
+cuts the skin under clothes) must read through `MouthRig.SourceOf(cur)` and leave the renderer alone when the mesh it wants is the
+mouthed copy's source; otherwise each would replace the other's mesh every frame.

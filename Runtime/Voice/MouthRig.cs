@@ -22,6 +22,12 @@ namespace Saecula.Core.Voice
         sealed class Made { public Mesh mesh; public MouthShape.Fit fit; public string problem = ""; public int open = -1, wide = -1, round = -1; }
         static readonly Dictionary<Mesh, Made> bySource = new Dictionary<Mesh, Made>();
         static readonly HashSet<Mesh> ours = new HashSet<Mesh>();
+        static readonly Dictionary<Mesh, Mesh> sourceOf = new Dictionary<Mesh, Mesh>();
+
+        // The mesh a mouthed copy was made from (the mesh itself when it is not one of ours): a game that swaps a body's mesh itself
+        // (Ancient Empires cuts the skin under clothes) reads through the copy, so the two never fight over the renderer.
+        public static Mesh SourceOf(Mesh m) => m != null && sourceOf.TryGetValue(m, out var s) ? s : m;
+        public static bool IsMouthed(Mesh m) => m != null && ours.Contains(m);
 
         Made made;
         Transform strip; Mesh stripMesh; V3[] stripPts; Vector3[] stripVerts; Matrix4x4 meshToHead;
@@ -53,7 +59,7 @@ namespace Saecula.Core.Voice
             if (cur == null) { Problem = "no mesh"; return false; }
             if (made != null && made.mesh == cur) return true;
             if (ours.Contains(cur)) { foreach (var kv in bySource) if (kv.Value.mesh == cur) { Adopt(kv.Value); return true; } }
-            if (!bySource.TryGetValue(cur, out var m)) { m = Build(cur); bySource[cur] = m; if (m.mesh != null) { ours.Add(m.mesh); Built++; } }
+            if (!bySource.TryGetValue(cur, out var m)) { m = Build(cur); bySource[cur] = m; if (m.mesh != null) { ours.Add(m.mesh); sourceOf[m.mesh] = cur; Built++; } }
             else Reused++;
             if (m.mesh == null) { Problem = m.problem; return false; }
             Skin.sharedMesh = m.mesh;

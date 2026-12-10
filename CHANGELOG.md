@@ -2,7 +2,7 @@
 
 ## 0.4.0 (2026-12-10)
 
-- Voices and talking mouths (`Documentation~/VOICES.md`), for both games: `VoiceKey` (the clip name of a spoken line, the same as Ancient Empires' story clips), `VoiceBank` (finds a line's clip under Resources), `LipSignal` (mouth weights from the playing sound: loudness and crossing rate), `MouthShape` (finds the lips in a head with no face rig and makes Open, Wide and Round shapes, parting the lips where they touch, and the dark strip of the open mouth), `MouthRig` (puts those shapes on a skinned body as blend shapes on a shared copy of its mesh) and `LipSync` (drives a rig from an AudioSource).
+- Voices and talking mouths (`Documentation~/VOICES.md`), for both games: `VoiceKey` (the clip name of a spoken line, the same as Ancient Empires' story clips), `VoiceBank` (finds a line's clip under Resources), `LipSignal` (mouth weights from the playing sound: loudness and crossing rate), `MouthShape` (finds the lips in a head with no face rig and makes Open, Wide and Round shapes, parting the lips where they touch, and the dark strip of the open mouth), `MouthRig` (puts those shapes on a skinned body as blend shapes on a shared copy of its mesh) and `LipSync` (drives a rig from an AudioSource). `MouthRig.SourceOf` gives the mesh a mouthed copy was made from, for a game that swaps body meshes itself.
 - `Tools~/voices/voice_gen.py`: voices any game's lines file with Kokoro into clips named by the key.
 - Pure areas `voicekey`, `lipsignal`, `mouthshape` (the male, female and child heads in `Tools~/purelogic/fixtures`).
 
