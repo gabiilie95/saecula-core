@@ -6,3 +6,4 @@ Every imported asset is listed here with its author, licence and source, as in e
 
 | Asset | Author | Licence | Source | Where | Private only |
 |---|---|---|---|---|---|
+| `Tools~/purelogic/fixtures/rome_clothes2.bytes` (test fixture) | Saecula Games (Ancient Empires clothes kit, own Blender pipeline) | own work | Ancient-Empires `Assets/_Project/Resources/Equipment` | Tools~ (not imported) | yes |

@@ -6,7 +6,7 @@ Each step is one job: move the system here, switch Ancient Empires to it (its ow
 | --- | --- | --- | --- |
 | 1 | Switches and dev menu backbone (`Env`, `DebugSettings`, `DebugSetting`, `Log`) | `Scripts/Core` | `Env` reads `DebugSettings` (menu overrides, the online host's values): the online part stays in the game behind an interface. Switch prefixes stay per game (`ANCIENT_*`, `SUBURA_*`). |
 | 2 | The on-foot stack, whole: `HumanoidBody` (102 partials, about 11,300 lines), the on-foot leader controller and melee feel, clip table and response table, reaction springs, cloth sway, elbow fix | `Rts/HumanoidBody*.cs`, `CommanderController*`, `Combat/MeleeFeel`, `Core/ClipLib.cs`, `Rts/Cloth*.cs` | Waits for Ancient Empires' animation rework (one clip table, one blend-time table, one body state machine) to land in `dev`. One direct reference to `Match` to cut. |
-| 3 | Characters: bodies, hair, townsfolk variety, tunics, Roman kit, character creator | Quaternius bodies, townsfolk and kit code, UITK creator | |
+| 3 | Characters (started 0.3.0: `KitPack`, `KitMeshes`): bodies, hair, townsfolk variety, tunics, Roman kit, character creator | Quaternius bodies, townsfolk and kit code, UITK creator | |
 | 4 | Crowds | `Rts/CityCrowds*.cs`, `CityCrowdRules.cs` | |
 | 5 | Roman city art and its Blender build scripts | `Art`, `tools/blender`, `MedKit` | Licences per piece in `THIRD_PARTY.md`. |
 | 6 | Hours lighting, atmosphere, fire and smoke | lighting code, `PackFx` | URP versions of the shaders. |
