@@ -1368,18 +1368,33 @@
    "district": "forum",
    "width": 8,
    "paved": true,
-   "fill": false,
+   "fill": true,
    "xz": [
     140,
     77,
-    190,
-    60
+    260,
+    76,
+    295,
+    110,
+    425,
+    110,
+    450,
+    85,
+    450,
+    35,
+    470,
+    15
    ],
    "from": -500,
    "to": -44,
    "y": [
-    0,
-    1
+    1.0,
+    6.2,
+    13.3,
+    18.2,
+    12.3,
+    9.0,
+    6.8
    ]
   },
   {
@@ -1390,22 +1405,25 @@
    "paved": true,
    "fill": true,
    "xz": [
-    190,
-    60,
-    215,
-    0,
-    225,
-    -150,
-    235,
+    470,
+    15,
+    520,
+    -20,
+    540,
+    -100,
+    545,
+    -180,
+    545,
     -250
    ],
    "from": -500,
    "to": -44,
    "y": [
-    1,
-    0,
-    -1,
-    -1
+    6.8,
+    3.5,
+    8.5,
+    6.6,
+    7.1
    ]
   },
   {
@@ -1416,16 +1434,16 @@
    "paved": true,
    "fill": false,
    "xz": [
-    235,
+    545,
     -250,
-    245,
-    -300
+    548,
+    -330
    ],
    "from": -312,
    "to": -44,
    "y": [
-    -1,
-    -1
+    7.1,
+    6.3
    ]
   }
  ],
@@ -11424,15 +11442,15 @@
    "kind": "slope",
    "name": "The Palatine's east slope",
    "district": "palatine",
-   "x": 165,
-   "z": -110,
+   "x": 440,
+   "z": -150,
    "yaw": 0,
    "w": 40,
-   "d": 250,
+   "d": 260,
    "h": 18,
    "from": -500,
    "to": -44,
-   "basis": "the hill rises west of the road; a stand-in until the hill is modelled"
+   "basis": "the hill rises west of the road (the real ground carries it in Ancient Empires); a stand-in until the hill is modelled"
   },
   {
    "id": "porta-capena",
@@ -11440,15 +11458,15 @@
    "kind": "gateway",
    "name": "Porta Capena",
    "district": "caelian",
-   "x": 235,
+   "x": 545,
    "z": -250,
-   "yaw": 175,
+   "yaw": 0,
    "w": 14,
    "d": 10,
    "h": 12,
    "from": -500,
    "to": -44,
-   "basis": "Servian wall gate where the Via Appia begins: ATTESTED; compressed position"
+   "basis": "Servian wall gate where the Via Appia begins: ATTESTED; set about 330 m north of its real place (the valley shortened)"
   },
   {
    "id": "temple-honos",
@@ -11456,15 +11474,15 @@
    "kind": "temple",
    "name": "Temple of Honos",
    "district": "caelian",
-   "x": 255,
-   "z": -225,
+   "x": 566,
+   "z": -290,
    "yaw": 270,
    "w": 12,
    "d": 18,
    "h": 9,
    "from": -234,
    "to": -44,
-   "basis": "by the Porta Capena: ATTESTED (Fabius Maximus, 234 BC); size ASSUMED"
+   "basis": "outside the Porta Capena on the Via Appia: ATTESTED (Fabius Maximus, 234 BC); size ASSUMED"
   },
   {
    "id": "temple-honos-virtus",
@@ -11472,8 +11490,8 @@
    "kind": "temple",
    "name": "Temple of Honos and Virtus",
    "district": "caelian",
-   "x": 255,
-   "z": -200,
+   "x": 566,
+   "z": -312,
    "yaw": 270,
    "w": 12,
    "d": 18,
@@ -11488,15 +11506,15 @@
    "kind": "fountain",
    "name": "Spring of the Camenae",
    "district": "caelian",
-   "x": 262,
-   "z": -265,
+   "x": 528,
+   "z": -298,
    "yaw": 0,
    "w": 4,
    "d": 4,
    "h": 1,
    "from": -500,
    "to": -44,
-   "basis": "the grove and spring outside the Porta Capena whose water the Vestals drew: ATTESTED; place compressed"
+   "basis": "the grove and spring outside the Porta Capena whose water the Vestals drew: ATTESTED; place ASSUMED west of the road"
   }
  ],
  "regions": [
@@ -11556,8 +11574,8 @@
    "name": "Ancient Empires' hub: the Forum to the Porta Capena",
    "bounds": [
     -138,
-    280,
-    -280,
+    600,
+    -340,
     226
    ],
    "year": -210,

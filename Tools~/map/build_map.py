@@ -92,22 +92,26 @@ region("subura-slice", "Subura: the slice's block", [20, 270, 232, 428], -58)
 region("subura", "Subura", [-170, 480, 226, 620], -58)
 
 # 3. The Forum to the Porta Capena (the hub's new cut) ----------------------------------------------------------------------
-# From the Forum's east end past the Velia, then south down the valley between the Palatine (west) and the Caelian (east) to the
-# Porta Capena, where the Via Appia begins. Real walk about 900 m; compressed to about 340 m.
-street("via-sacra-east", "Via Sacra", "forum", [140, 77, 190, 60], [0, 1], width=8, years=ALWAYS)
-street("capena-road", "The road to the Porta Capena", "caelian", [190, 60, 215, 0, 225, -150, 235, -250], [1, 0, -1, -1], width=8, fill=True)
-street("via-appia", "Via Appia", "caelian", [235, -250, 245, -300], [-1, -1], width=8, years=(-312, -44))
-thing("palatine-east-slope", "landmark", "slope", "The Palatine's east slope", "palatine", 165, -110, 0, 40, 250, 18,
-      "the hill rises west of the road; a stand-in until the hill is modelled")
-thing("porta-capena", "landmark", "gateway", "Porta Capena", "caelian", 235, -250, 175, 14, 10, 12,
-      "Servian wall gate where the Via Appia begins: ATTESTED; compressed position")
-thing("temple-honos", "landmark", "temple", "Temple of Honos", "caelian", 255, -225, 270, 12, 18, 9,
-      "by the Porta Capena: ATTESTED (Fabius Maximus, 234 BC); size ASSUMED", years=(-234, -44))
-thing("temple-honos-virtus", "landmark", "temple", "Temple of Honos and Virtus", "caelian", 255, -200, 270, 12, 18, 9,
+# Owner decided 2026-12-10 ("Real valley, shortened"): the road lies on Rome's REAL ground as Ancient Empires' hub has it
+# (Resources/Ground/rome, tools/terrain): out of the Forum's east end, over the Velia's northern shoulder (the line of least grade, at most
+# about 21 percent, found on the ground's heights), down into the valley of the later Colosseum, then south down the valley between the
+# Palatine (west) and the Caelian (east). The gate stands about 330 m short of its real place (the valley shortened), so the walk is about
+# 700 m, not 1.1 km. Unlike the Subura, this district is NOT compressed sideways: the hills stand where the real ground has them. Heights `y`
+# are the ground's (metres above the hub's datum).
+street("via-sacra-east", "Via Sacra", "forum", [140, 77, 260, 76, 295, 110, 425, 110, 450, 85, 450, 35, 470, 15], [1.0, 6.2, 13.3, 18.2, 12.3, 9.0, 6.8], width=8, fill=True, years=ALWAYS)
+street("capena-road", "The road to the Porta Capena", "caelian", [470, 15, 520, -20, 540, -100, 545, -180, 545, -250], [6.8, 3.5, 8.5, 6.6, 7.1], width=8, fill=True)
+street("via-appia", "Via Appia", "caelian", [545, -250, 548, -330], [7.1, 6.3], width=8, years=(-312, -44))
+thing("palatine-east-slope", "landmark", "slope", "The Palatine's east slope", "palatine", 440, -150, 0, 40, 260, 18,
+      "the hill rises west of the road (the real ground carries it in Ancient Empires); a stand-in until the hill is modelled")
+thing("porta-capena", "landmark", "gateway", "Porta Capena", "caelian", 545, -250, 0, 14, 10, 12,
+      "Servian wall gate where the Via Appia begins: ATTESTED; set about 330 m north of its real place (the valley shortened)")
+thing("temple-honos", "landmark", "temple", "Temple of Honos", "caelian", 566, -290, 270, 12, 18, 9,
+      "outside the Porta Capena on the Via Appia: ATTESTED (Fabius Maximus, 234 BC); size ASSUMED", years=(-234, -44))
+thing("temple-honos-virtus", "landmark", "temple", "Temple of Honos and Virtus", "caelian", 566, -312, 270, 12, 18, 9,
       "Marcellus' double temple beside it: ATTESTED (dedicated 205 BC); size ASSUMED", years=(-205, -44))
-thing("camenae-spring", "landmark", "fountain", "Spring of the Camenae", "caelian", 262, -265, 0, 4, 4, 1,
-      "the grove and spring outside the Porta Capena whose water the Vestals drew: ATTESTED; place compressed")
-region("hub-capena", "Ancient Empires' hub: the Forum to the Porta Capena", [-138, 280, -280, 226], -210, meta)
+thing("camenae-spring", "landmark", "fountain", "Spring of the Camenae", "caelian", 528, -298, 0, 4, 4, 1,
+      "the grove and spring outside the Porta Capena whose water the Vestals drew: ATTESTED; place ASSUMED west of the road")
+region("hub-capena", "Ancient Empires' hub: the Forum to the Porta Capena", [-138, 600, -340, 226], -210, meta)
 
 # 4. The other core districts, planned only (Gabriel 2026-12-10: core Rome first) -------------------------------------------
 region("palatine", "Palatine", [0, 200, -260, 0], -58)
