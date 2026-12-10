@@ -6,6 +6,7 @@ Gabriel, 2026-12-10: build the Subura's city map and use a part of it as Ancient
 
 - **Scale: compressed.** Streets, buildings and landmarks at true size and shape; the distances between districts about a third of the real ones.
 - **The hub's cut: the Forum to the Porta Capena along the real route** (past the Velia, down the valley between the Palatine and the Caelian to the gate where the Via Appia begins).
+- **The road to the Porta Capena lies on Rome's real ground, the valley shortened** (owner decided 2026-12-10, "Real valley, shortened"): Ancient Empires' hub stands on the real heights of Rome (its `Resources/Ground/rome`), on which the first compressed line ran 30 to 38 m up on the Palatine. The road now leaves the Forum's east end, crosses the Velia's northern shoulder on the line of least grade (at most about 21 %), drops into the valley of the later Colosseum and runs south between the Palatine and the Caelian; the gate stands about 330 m short of its real place, so the walk is about 700 m. That district is not compressed sideways (the hills stand where they are); the Subura still is.
 - **Extent: core Rome first:** the Subura, the Argiletum, the Forum, the Palatine, the Velabrum and Forum Boarium, the Tiber docks, the Circus valley to the Porta Capena. The Aventine, the Campus Martius and Ostia later.
 
 ## How it is built
@@ -23,7 +24,7 @@ Gabriel, 2026-12-10: build the Subura's city map and use a part of it as Ancient
 | Region | Year | What |
 | --- | --- | --- |
 | `hub-republic` | 210 BC | Ancient Empires' hub exactly as today (`capital_slice_republic.json`) |
-| `hub-capena` | 210 BC | The hub plus the route to the Porta Capena (Gabriel's choice) |
+| `hub-capena` | 210 BC | The hub plus the road to the Porta Capena on the real valley (x to 600, z to -340) |
 | `subura-slice` | 58 BC | Subura's vertical slice block (250 x 196 m on the Clivus Suburanus, the crossroads square, the popina) |
 | `subura` | 58 BC | The whole Subura: Argiletum, Clivus Suburanus to the Porta Esquilina, Vicus Patricius to the Porta Viminalis |
 | `palatine`, `velabrum`, `forum-boarium`, `docks`, `circus` | 58 BC | Planned only |

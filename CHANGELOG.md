@@ -2,6 +2,7 @@
 
 ## 0.3.0 (2026-12-10)
 
+- Includes 0.2.1 (the road to the Porta Capena on the real valley, shortened).
 - Characters, first piece (extraction step 3): `KitPack` reads the baked kit packs (EQK1) of Ancient Empires' Blender pipeline without Unity; `KitMeshes` builds their meshes and wears a skinned part on a body. Pure area `kitpack` against `rome_clothes2`. Ancient Empires keeps its own reader until it switches.
 
 ## 0.2.0 (2026-12-10)
