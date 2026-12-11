@@ -13,6 +13,7 @@ namespace Ancient.Rts
         public static void Spec(Material m, float spec, float smooth)
         {
             if (m == null || !PeopleDull.On) return;
+            if (UnityEngine.Rendering.GraphicsSettings.currentRenderPipeline != null) return;          // (a scriptable pipeline, URP in Subura: the Standard shaders draw magenta there; the pipeline's own Lit material stays)
             if (specShader == null) specShader = Shader.Find(PeopleDull.ShaderName);
             if (specShader == null) return;
             m.shader = specShader;

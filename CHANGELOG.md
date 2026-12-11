@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.1 (2026-12-11)
+
+- The body's skin, brows and hair no longer draw magenta under a scriptable pipeline (Subura, URP): the "people matte" step that moves a material onto the Built-in Standard (Specular setup) shader now only runs on the Built-in pipeline; under URP the material stays on the pipeline's own Lit shader. Ancient Empires (Built-in) is unchanged.
+
 ## 0.5.0 (2026-12-11)
 
 - The on-foot body (extraction step 2, `Documentation~/BODY.md`): Ancient Empires' `HumanoidBody` with every rule, clip table, response table, body state machine, reaction spring and helper it needs (233 files, about 21,000 lines) in a new assembly `Saecula.Core.Body` (`Runtime/Body`). The files keep their GUIDs, so the game's prefabs and scenes still find the body. The body reaches its game only through `OnFootHost` (the land, the leader on foot, the first-person eyes, sounds, the online lock), which each game fills at start-up.
