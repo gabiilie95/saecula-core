@@ -179,6 +179,7 @@ namespace Ancient.Rts
         static void SetSmooth(Material m, float v)
         {
             if (m.HasProperty("_Glossiness")) m.SetFloat("_Glossiness", v);
+            if (m.HasProperty("_Smoothness")) m.SetFloat("_Smoothness", v);          // (URP's Lit, Subura)
             if (m.HasProperty("_Metallic")) m.SetFloat("_Metallic", 0f);
         }
 

@@ -11,11 +11,16 @@ namespace Ancient.Core
         static Shader triplanar;
         static readonly Dictionary<string, Material> surfaceMaterials = new Dictionary<string, Material>();
 
+        // The game's own lit material to copy, when it has one (Subura, URP: a primitive's material in a player build is the Built-in default, which URP cannot
+        // draw); unset, the pipeline's default lit material is borrowed once from a throwaway primitive, as Ancient Empires always did.
+        public static System.Func<Material> BaseLit;
+
         // The pipeline's default lit material, borrowed once from a throwaway primitive.
         static Material BaseMaterial
         {
             get
             {
+                if (baseMaterial == null && BaseLit != null) baseMaterial = BaseLit();
                 if (baseMaterial == null)
                 {
                     var probe = GameObject.CreatePrimitive(PrimitiveType.Cube);

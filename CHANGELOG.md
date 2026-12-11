@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.5.2 (2026-12-11)
+
+- `Prims.BaseLit`: a game can hand the body its own lit material to copy. In a URP player build a primitive's material is the Built-in default, which drew the body's skin, eyes, brows and hair with the error shader (magenta) in Subura; Subura now passes its URP Lit material. Unset (Ancient Empires) nothing changes. The body's smoothness is also written to URP's `_Smoothness`.
+
 ## 0.5.1 (2026-12-11)
 
 - The body's skin, brows and hair no longer draw magenta under a scriptable pipeline (Subura, URP): the "people matte" step that moves a material onto the Built-in Standard (Specular setup) shader now only runs on the Built-in pipeline; under URP the material stays on the pipeline's own Lit shader. Ancient Empires (Built-in) is unchanged.
