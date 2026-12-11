@@ -69,7 +69,7 @@ namespace Saecula.Core.Controls
             if (LeaderInertia.On)
             {
                 float share = CutRule.Plant(Velocity, dir, Velocity.magnitude, walkSpeed, sprintSpeed, now, ref bumpAt);
-                if (share > 0f) { Plants++; Bump = CutRule.Bump(share); }
+                if (share >= 0f) { Plants++; Bump = CutRule.Bump(share); }
                 float cm = Velocity.magnitude, walk = walkSpeed * gearSpeedMult;
                 bool letGo = dir.sqrMagnitude < 0.0001f;
                 speed *= Land.Mult(now);

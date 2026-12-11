@@ -114,11 +114,11 @@ namespace Saecula.Core.Controls
     // A hard cut (the keys swing round more than CutBumpAngle at a pace over CutBumpFrom) plants him: a bump of the camera, at most once a quarter second.
     public static class CutRule
     {
-        // `walk` his normal pace (it scales CutBumpFrom with LeaderPaces), `sprint` his top pace. Returns the bump's share (0: no plant) and stamps `bumpAt`.
+        // `walk` his normal pace (it scales CutBumpFrom with LeaderPaces), `sprint` his top pace. Returns the bump's share (0 to 1), or -1 for no plant, and stamps `bumpAt` on a plant.
         public static float Plant(Vector3 vel, Vector3 dir, float pace, float walk, float sprint, float now, ref float bumpAt)
         {
-            if (LeaderInertia.Legacy || LeaderInertia.CutScale <= 0f || dir.sqrMagnitude < 0.0001f || pace < LeaderInertia.CutBumpFrom * (LeaderPaces.On ? walk / LeaderPaces.OldWalk : 1f) || now < bumpAt + 0.25f) return 0f;
-            if (Vector3.Angle(vel, dir) < LeaderInertia.CutBumpAngle) return 0f;
+            if (LeaderInertia.Legacy || LeaderInertia.CutScale <= 0f || dir.sqrMagnitude < 0.0001f || pace < LeaderInertia.CutBumpFrom * (LeaderPaces.On ? walk / LeaderPaces.OldWalk : 1f) || now < bumpAt + 0.25f) return -1f;
+            if (Vector3.Angle(vel, dir) < LeaderInertia.CutBumpAngle) return -1f;
             bumpAt = now;
             return Mathf.Clamp01(pace / Mathf.Max(0.1f, sprint));
         }
