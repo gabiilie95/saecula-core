@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.6.1 (2026-12-11)
+
+- `SpineLean.Step` takes the landing's stagger and sums its bow in one expression, as Ancient Empires' controller did: in Unity's Mono a bow rounded first differed in the last bit (the game's `onfootcontrols` check caught it; the pure suite cannot, plain dotnet keeps floats as floats).
+
 ## 0.6.0 (2026-12-11)
 
 - The shared on-foot controls (`Documentation~/CONTROLS.md`), a new assembly `Saecula.Core.Controls` (`Runtime/Controls`), so both games walk alike:

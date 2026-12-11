@@ -95,7 +95,7 @@ namespace Saecula.Core.Controls
             else if (v < LeaderInertia.LegsMinSpeed) Legs = 0f;
             else Legs = LegsRule.Turn(Forward, Velocity, ref LegsBack, out _);
 
-            Lean.Step(LeaderInertia.On, busy, Velocity, Forward, Right, Land.Bow(now, 1f), dt);
+            Lean.Step(LeaderInertia.On, busy, Velocity, Forward, Right, Land, 1f, now, dt);
         }
 
         // He landed after a fall of `fell` metres a second (positive): the stagger, the lost pace, a bump. Returns the landing's strength (0: too soft).

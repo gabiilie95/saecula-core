@@ -66,9 +66,11 @@ namespace Saecula.Core.Controls
 
         public static SpineLean Fresh => new SpineLean { reset = true };
 
-        // One frame. `on`: LeaderInertia.On; `busy`: dead, climbing, rolling (no lean wanted); `v` the flat velocity; `fwd`, `right` his facing; `bow` extra forward degrees (a landing). Returns false when
-        // there is nothing to do (off and already upright): the caller leaves the body alone then.
-        public bool Step(bool on, bool busy, Vector3 v, Vector3 fwd, Vector3 right, float bow, float dt)
+        // One frame. `on`: LeaderInertia.On; `busy`: dead, climbing, rolling (no lean wanted); `v` the flat velocity; `fwd`, `right` his facing; `land` the landing's stagger, whose bow (times `bowMult`)
+        // adds to the forward lean while it lasts. Returns false when there is nothing to do (off and already upright): the caller leaves the body alone then.
+        // (The bow is summed here in one expression, exactly as Ancient Empires' TickLean did: Unity's Mono keeps a float expression's middle steps wider than a float, so a bow rounded to a float
+        // first and added after differs in the last bit.)
+        public bool Step(bool on, bool busy, Vector3 v, Vector3 fwd, Vector3 right, in LandStagger land, float bowMult, float now, float dt)
         {
             if (!on && forward == 0f && side == 0f) return false;
             float tf = 0f, ts = 0f;
@@ -81,7 +83,8 @@ namespace Saecula.Core.Controls
                 float s = Mathf.Clamp(Vector3.Dot(acc, right) / LeaderInertia.LeanRef, -1f, 1f);
                 tf = (f >= 0f ? f * LeaderInertia.LeanForwardMax : f * LeaderInertia.LeanBackMax) * LeaderInertia.LeanScale;
                 ts = s * LeaderInertia.LeanSideMax * LeaderInertia.LeanScale;
-                if (bow != 0f) tf += bow;
+                float left = land.until - now;
+                if (left > 0f) tf += land.dip * bowMult * LeaderInertia.LeanScale * Mathf.Clamp01(left / land.dur);
             }
             else acc = Vector3.zero;
             reset = false;

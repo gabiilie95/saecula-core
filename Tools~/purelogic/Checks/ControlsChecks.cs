@@ -89,7 +89,7 @@ namespace Saecula.PureChecks
                 Check.That(p.Lean.forward < 0f, $"stopping leans him back ({p.Lean.forward:F2})");
                 LeaderInertia.On = false;
                 var o = new SpineLean();
-                Check.That(!o.Step(false, false, Vector3.forward, Vector3.forward, Vector3.right, 0f, 0.016f), "off and upright: the lean has nothing to do");
+                Check.That(!o.Step(false, false, Vector3.forward, Vector3.forward, Vector3.right, LandStagger.Fresh, 1f, 0f, 0.016f), "off and upright: the lean has nothing to do");
 
                 // the sprint ramp with the MoCap set builds up from his pace
                 var r = SprintRamp.Fresh;
