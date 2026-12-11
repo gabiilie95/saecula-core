@@ -31,6 +31,7 @@ See `Documentation~/EXTRACTION.md`.
 ## Inside
 
 - `Runtime/Body` (assembly `Saecula.Core.Body`): the on-foot body, its rules and clip tables, and `OnFootHost`, the hooks a game fills (`Documentation~/BODY.md`).
+- `Runtime/Controls` (assembly `Saecula.Core.Controls`): the on-foot controls: the intent, the input contract, the motor's weight, skid, landing, lean and legs, and a whole motor for a game without its own controller (`Documentation~/CONTROLS.md`).
 - `Runtime/Settings/Pure`: `Switches`, `CoreWatch`, `CoreMarks`, the services shared code asks its game for.
 
 - `Runtime/Voice`: spoken lines' clips by key, and talking mouths on bodies with no face rig (`Documentation~/VOICES.md`).

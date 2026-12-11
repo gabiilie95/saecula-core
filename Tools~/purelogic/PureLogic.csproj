@@ -15,5 +15,7 @@
   <ItemGroup>
     <Compile Include="$(MSBuildThisFileDirectory)Program.cs;$(MSBuildThisFileDirectory)Checks/*.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/**/Pure/**/*.cs" />
+    <!-- the shared on-foot controls (engine types from UnityStubs.cs, Unity's own sums) and the two body files they read -->
+    <Compile Include="$(MSBuildThisFileDirectory)UnityStubs.cs;$(MSBuildThisFileDirectory)../../Runtime/Controls/**/*.cs;$(MSBuildThisFileDirectory)../../Runtime/Body/Combat/LeaderPaces.cs;$(MSBuildThisFileDirectory)../../Runtime/Body/Data/GearKinds.cs" />
   </ItemGroup>
 </Project>

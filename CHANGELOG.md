@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.6.0 (2026-12-11)
+
+- The shared on-foot controls (`Documentation~/CONTROLS.md`), a new assembly `Saecula.Core.Controls` (`Runtime/Controls`), so both games walk alike:
+  - the intent a body reads (`FounderButtons`, `FounderIntent`, moved from Ancient Empires with their names and bits unchanged) and `IOnFootInput`, the source contract with no game type in it (a game's keys, a script, a recording);
+  - the leader's weight and quick-cancel rules (`LeaderInertia`, `CancelRules`, moved with their GUIDs);
+  - the motor's small states, moved out of Ancient Empires' controller with the same sums in the same order: `LandStagger` (a landing's slowed pace and bow), `SkidState` (a sprint let go), `SpineLean` (the lean into a push or a turn), `LegsRule` (legs follow the way he moves), `CutRule` (a hard cut plants him), `SprintRamp` (the sprint's burst, or the MoCap set's build-up);
+  - `OnFootMotor`, the whole walk for a game with no controller of its own yet (Subura): intent in, velocity, facing, legs and lean out, at Ancient Empires' paces and weight.
+- The pure suite runs the controls (area `controls`) on a copy of Ancient Empires' engine stubs; the stubs gain Unity's `SmoothDamp`, `MoveTowardsAngle` and `Vector3.SignedAngle`.
+
 ## 0.5.2 (2026-12-11)
 
 - `Prims.BaseLit`: a game can hand the body its own lit material to copy. In a URP player build a primitive's material is the Built-in default, which drew the body's skin, eyes, brows and hair with the error shader (magenta) in Subura; Subura now passes its URP Lit material. Unset (Ancient Empires) nothing changes. The body's smoothness is also written to URP's `_Smoothness`.

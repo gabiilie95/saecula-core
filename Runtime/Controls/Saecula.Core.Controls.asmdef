@@ -1,0 +1,14 @@
+{
+    "name": "Saecula.Core.Controls",
+    "rootNamespace": "",
+    "references": ["Saecula.Core", "Saecula.Core.Body"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
