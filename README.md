@@ -19,7 +19,7 @@ While a system is being moved, a project on the ROG can point at a local checkou
 ## Rules
 
 - **Extract on demand.** A system moves here when Subura needs it, and Ancient Empires switches to this copy in the same job (behind its usual off switch, through its runner). No copy-paste forks.
-- **No reference back to either game.** Nothing here names `Ancient.*` or `Subura.*`.
+- **No reference back to either game.** Nothing here uses either game's code (the package compiles alone: `Documentation~/BODY.md` says how to check). The on-foot body still sits in its old `Ancient.*` namespaces until a rename step; new code uses `Saecula.Core.*`.
 - **Bumping a game's pin is a normal job in that game** (Ancient Empires: feature branch, compile, smoke sections, runner lands it).
 - **Render pipelines:** Ancient Empires is on the Built-in pipeline, Subura on URP. Shared shaders carry both until Ancient Empires moves.
 - Never push to `main`; no force pushes; no deleted remote branches.
@@ -29,6 +29,9 @@ While a system is being moved, a project on the ROG can point at a local checkou
 See `Documentation~/EXTRACTION.md`.
 
 ## Inside
+
+- `Runtime/Body` (assembly `Saecula.Core.Body`): the on-foot body, its rules and clip tables, and `OnFootHost`, the hooks a game fills (`Documentation~/BODY.md`).
+- `Runtime/Settings/Pure`: `Switches`, `CoreWatch`, `CoreMarks`, the services shared code asks its game for.
 
 - `Runtime/Voice`: spoken lines' clips by key, and talking mouths on bodies with no face rig (`Documentation~/VOICES.md`).
 - `Tools~/voices/voice_gen.py`: Kokoro placeholder voices for any game's lines.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0 (2026-12-11)
+
+- The on-foot body (extraction step 2, `Documentation~/BODY.md`): Ancient Empires' `HumanoidBody` with every rule, clip table, response table, body state machine, reaction spring and helper it needs (233 files, about 21,000 lines) in a new assembly `Saecula.Core.Body` (`Runtime/Body`). The files keep their GUIDs, so the game's prefabs and scenes still find the body. The body reaches its game only through `OnFootHost` (the land, the leader on foot, the first-person eyes, sounds, the online lock), which each game fills at start-up.
+- `Runtime/Settings/Pure`: `Switches` (where shared code reads its switches; the game plugs in its own table), `CoreWatch` (slow steps to the game's start-up watcher) and `CoreMarks` (profiler scopes the game fills with its own markers). Engine-free.
+- For now the moved files keep their `Ancient.*` namespaces, so Ancient Empires switches with no edit to its hundreds of callers; a later step renames them. The assembly lets the games' test assemblies (`Ancient.Game`, `Ancient.Dev`, `Subura.Game`) see its internal test hooks.
+
 ## 0.4.0 (2026-12-10)
 
 - Voices and talking mouths (`Documentation~/VOICES.md`), for both games: `VoiceKey` (the clip name of a spoken line, the same as Ancient Empires' story clips), `VoiceBank` (finds a line's clip under Resources), `LipSignal` (mouth weights from the playing sound: loudness and crossing rate), `MouthShape` (finds the lips in a head with no face rig and makes Open, Wide and Round shapes, parting the lips where they touch, and the dark strip of the open mouth), `MouthRig` (puts those shapes on a skinned body as blend shapes on a shared copy of its mesh) and `LipSync` (drives a rig from an AudioSource). `MouthRig.SourceOf` gives the mesh a mouthed copy was made from, for a game that swaps body meshes itself.
