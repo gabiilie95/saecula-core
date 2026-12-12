@@ -101,12 +101,12 @@ import random
 rng = random.Random(58)
 street("via-labicana", "Via Labicana", "esquiline", [470, 420, 560, 408, 660, 385, 760, 360, 840, 335], [24, 25, 26.5, 28, 29.5], width=7)
 street("via-praenestina", "Via Praenestina", "esquiline", [500, 428, 590, 462, 690, 500, 800, 535, 860, 555], [24.5, 26, 28, 30, 31], width=6)
-thing("agger-south", "landmark", "agger", "Servian Agger (south of the gate)", "esquiline", 466, 365, 0, 28, 100, 9,
-      "the wall here is an earthen rampart about 10 m high and 30 m thick: ATTESTED (Livy, Strabo); the length stood in is compressed", years=(-500, -44))
-thing("agger-north", "landmark", "agger", "Servian Agger (north of the gate)", "esquiline", 466, 505, 0, 28, 160, 9,
+thing("agger-south", "landmark", "agger", "Servian Agger (south of the gate)", "esquiline", 468, 361.5, 0, 14, 93, 9,
+      "the wall here is an earthen rampart about 10 m high and 30 m thick: ATTESTED (Livy, Strabo); stood in at 14 m thick, with a 24 m slot at the gate", years=(-500, -44))
+thing("agger-north", "landmark", "agger", "Servian Agger (north of the gate)", "esquiline", 468, 512, 0, 14, 160, 9,
       "the same rampart running north to the Porta Viminalis side", years=(-500, -44))
-thing("fossa-south", "landmark", "fossa", "Fossa before the Agger", "esquiline", 485, 365, 0, 9, 100, 0.12, "the ditch in front of the rampart: ATTESTED (Dionysius)", years=(-500, -44))
-thing("fossa-north", "landmark", "fossa", "Fossa before the Agger", "esquiline", 485, 505, 0, 9, 160, 0.12, "", years=(-500, -44))
+thing("fossa-south", "landmark", "fossa", "Fossa before the Agger", "esquiline", 482, 361.5, 0, 8, 93, 0.12, "the ditch in front of the rampart: ATTESTED (Dionysius)", years=(-500, -44))
+thing("fossa-north", "landmark", "fossa", "Fossa before the Agger", "esquiline", 482, 512, 0, 8, 160, 0.12, "", years=(-500, -44))
 thing("puticuli", "landmark", "graveyard", "The puticuli (common graves)", "esquiline", 640, 440, 0, 170, 56, 0.2,
       "the pits where paupers and slaves were thrown, walled off with boundary stones: ATTESTED (Varro, Horace Sat. 1.8); shortened", years=(-300, -35))
 for i, (cx, cz) in enumerate(((555, 412), (725, 412), (555, 468), (725, 468))):
