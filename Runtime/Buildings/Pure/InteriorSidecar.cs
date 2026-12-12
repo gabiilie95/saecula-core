@@ -86,6 +86,28 @@ namespace Saecula.Core.Buildings
             return s;
         }
 
+        /// <summary>The boxes to open in the shell's wall at the room's windows (every `windows` row: the room's own wall has a hole there
+        /// and the model paints a dark inset over it), across the wall only, so the room is seen from the street and daylight falls in.</summary>
+        public List<BBox> WindowCuts(float into = 0.3f, float outOf = 0.35f)
+        {
+            var cuts = new List<BBox>();
+            foreach (var w in Windows)
+            {
+                float y0 = w.Box.MinY + 0.02f, y1 = w.Box.MaxY;
+                if (w.RunsAlongX)
+                {
+                    bool front = w.Box.Cz >= 0;
+                    cuts.Add(BBox.MinMax(w.Box.MinX, y0, front ? w.Box.Cz - into : w.Box.Cz - outOf, w.Box.MaxX, y1, front ? w.Box.Cz + outOf : w.Box.Cz + into));
+                }
+                else
+                {
+                    bool east = w.Box.Cx >= 0;
+                    cuts.Add(BBox.MinMax(east ? w.Box.Cx - into : w.Box.Cx - outOf, y0, w.Box.MinZ, east ? w.Box.Cx + outOf : w.Box.Cx + into, y1, w.Box.MaxZ));
+                }
+            }
+            return cuts;
+        }
+
         /// <summary>The boxes to open in the shell's wall so its doorways are real: each doorway flagged `exterior` or named in
         /// `cut_doors`, 0.6 m into the building and 0.35 m out of it across the wall, from a finger under the floor to the doorway's head.</summary>
         public List<BBox> ShellCuts(float into = 0.6f, float outOf = 0.35f)

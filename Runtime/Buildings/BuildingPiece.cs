@@ -16,6 +16,10 @@ namespace Saecula.Core.Buildings
         public bool Colliders = true;
         public bool Lamps = true;               // the sidecar's lamps and hearths as point lights (the daylight hints are left to the game)
         public int MaxLamps = 4;
+        public float LampScale = 1f;            // on every lamp's brightness (the sidecars' numbers suit the Built-in pipeline's capped falloff: a URP game passes about 0.3)
+        public float LampReach = 1f;            // on every lamp's range
+        public bool Windows = true;             // the room's windows are cut through the model's wall too (not where the model's openings are real)
+        public bool ShellShadows = true;        // the shell shades its room from the sun: its faces cast shadows from both sides, the room's own meshes cast none
         public bool Occlusion = true;           // the broad occlusion map, when the base material's shader has one (`_OcclusionMap`)
         public int Layer = 0;
     }
@@ -27,6 +31,7 @@ namespace Saecula.Core.Buildings
         public BuildingManifest Manifest;       // may be null
         public InteriorSidecar Sidecar;         // null when no room was built
         public bool DoorCut;                    // the model's wall was opened at its doorways
+        public int WindowsCut;                  // and at this many of the room's windows
         public Bounds LocalBounds;
         public readonly List<Light> Lamps = new List<Light>();
 
@@ -73,12 +78,14 @@ namespace Saecula.Core.Buildings
 
             // ---- the shell
             List<BBox> cuts = side != null && (b.Manifest == null || !b.Manifest.RealDoor) ? side.ShellCuts() : null;
+            if (cuts != null && o.Windows) { var win = side.WindowCuts(); b.WindowsCut = win.Count; cuts.AddRange(win); }
             Mesh shell = cuts != null && cuts.Count > 0 ? CutShell(id, item.model, cuts) : null;
             if (shell != null)
             {
                 var go = Child(b.Root, "Shell", o.Layer);
                 go.AddComponent<MeshFilter>().sharedMesh = shell;
-                go.AddComponent<MeshRenderer>().sharedMaterial = mat;
+                var mr = go.AddComponent<MeshRenderer>(); mr.sharedMaterial = mat;
+                if (o.ShellShadows && side != null) mr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.TwoSided;
                 b.DoorCut = true;
                 b.LocalBounds = shell.bounds;
             }
@@ -91,6 +98,7 @@ namespace Saecula.Core.Buildings
                 foreach (var r in inst.GetComponentsInChildren<Renderer>(true))
                 {
                     r.sharedMaterial = mat; r.gameObject.layer = o.Layer;
+                    if (o.ShellShadows && side != null) r.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.TwoSided;
                     var lb = LocalOf(b.Root.transform, r.bounds);
                     if (first) { b.LocalBounds = lb; first = false; } else b.LocalBounds.Encapsulate(lb);
                 }
@@ -139,7 +147,8 @@ namespace Saecula.Core.Buildings
                 var baked = Bake(m, turn * toRoot * mf.transform.localToWorldMatrix, mf.name);
                 var go = Child(root, mf.name, o.Layer);
                 go.AddComponent<MeshFilter>().sharedMesh = baked;
-                go.AddComponent<MeshRenderer>().sharedMaterial = mat;
+                var imr = go.AddComponent<MeshRenderer>(); imr.sharedMaterial = mat;
+                if (o.ShellShadows) imr.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off;
                 string n = mf.name;
                 bool walked = n.StartsWith("Stair_", StringComparison.Ordinal) || n.StartsWith("UpperFloor", StringComparison.Ordinal) || n.StartsWith("Landing", StringComparison.Ordinal) || n.StartsWith("Rail_", StringComparison.Ordinal);
                 if (o.Colliders && walked) go.AddComponent<MeshCollider>().sharedMesh = baked;
@@ -162,7 +171,7 @@ namespace Saecula.Core.Buildings
                 {
                     if (l.Daylight || n >= o.MaxLamps) continue;
                     var lg = Child(lamps, l.Name ?? "Lamp", o.Layer).AddComponent<Light>();
-                    lg.type = LightType.Point; lg.range = l.Range; lg.intensity = l.Intensity; lg.color = new Color(l.R, l.G, l.B); lg.shadows = LightShadows.None;
+                    lg.type = LightType.Point; lg.range = l.Range * o.LampReach; lg.intensity = l.Intensity * o.LampScale; lg.color = new Color(l.R, l.G, l.B); lg.shadows = LightShadows.None;
                     lg.transform.localPosition = new Vector3(l.X, l.Y, l.Z);
                     b.Lamps.Add(lg); n++;
                 }

@@ -45,3 +45,9 @@ Its own loader, table and room code are unchanged; the moved files keep their GU
 - New Roman city models for Subura (popina with its counter, the crossroads shrine, the collegium's hall, late-Republic tenements) are generated in Ancient Empires' Blender pipeline and committed to the art package.
 - Windows cut through for daylight (`windows` in the sidecar), people at the room's places, door leaves.
 - The Blender pipeline itself moves last (extraction step 5).
+
+## 0.18.0: rooms in the light, windows cut
+
+- `BuildOptions.LampScale` / `LampReach`: the sidecars' lamp numbers suit the Built-in pipeline (its falloff is capped at the lamp's own brightness). Under URP a lamp a hand from a wall burns it white: a URP game passes about 0.3.
+- `BuildOptions.ShellShadows` (on): where a room stands, the shell's faces cast shadows from both sides and the room's own meshes cast none, so the sun (when the game's sun casts shadows) reaches the room only through its real openings.
+- `BuildOptions.Windows` (on): the room's `windows` rows are cut through the shell like its doorways (`InteriorSidecar.WindowCuts`, the wall's thickness only), unless the manifest says the model's openings are real (`game.room.real`). `BuiltBuilding.WindowsCut` counts them.

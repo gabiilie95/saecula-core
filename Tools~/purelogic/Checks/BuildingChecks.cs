@@ -54,6 +54,18 @@ namespace Saecula.PureChecks
                 Check.That(Near(c.MinY, 0.13f) && Near(c.MaxY, 2.75f), "from a finger under the floor to the doorway's head");
                 Check.That(Near(c.MinZ, 4.2f) && Near(c.MaxZ, 5.15f), "0.6 m into the building and 0.35 m out of it across the front wall");
             }
+            var wins = s.WindowCuts();
+            Check.That(wins.Count == s.Windows.Count, "one cut for every window of the room");
+            bool thin = true, onWall = true;
+            for (int i = 0; i < wins.Count; i++)
+            {
+                var w = s.Windows[i]; var c = wins[i];
+                float across = w.RunsAlongX ? c.MaxZ - c.MinZ : c.MaxX - c.MinX;
+                if (!Near(across, 0.65f)) thin = false;
+                if (c.MinY < w.Box.MinY || !Near(c.MaxY, w.Box.MaxY) || (w.RunsAlongX ? !Near(c.MinX, w.Box.MinX) || !Near(c.MaxX, w.Box.MaxX) : !Near(c.MinZ, w.Box.MinZ) || !Near(c.MaxZ, w.Box.MaxZ))) onWall = false;
+            }
+            Check.That(thin, "a window's cut goes 0.3 m into the building and 0.35 m out of it, no deeper");
+            Check.That(onWall, "a window's cut is the window's own width and height, from just over its sill");
         }
 
         static MeshCut.Vert V(float x, float y, float z, float u, float v) => new MeshCut.Vert { Px = x, Py = y, Pz = z, Nz = 1, U = u, V = v };
