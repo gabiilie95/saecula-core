@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0 (2026-12-12)
+
+- The shared stealth rules (`Documentation~/STEALTH.md`), a new assembly `Saecula.Core.Stealth` (`Runtime/Stealth`), moved from Ancient Empires with GUIDs and names kept (`Ancient.Rts`): the detection meter and levels (`Stealth`, `StealthTable`, `Sense`, `StealthOrder`, the enums) and the watcher's memory with the guard's moods (`WatcherBrain`). The crouch numbers join `StealthTable` (Ancient Empires' `TraversalRules` aliases them).
+- `StealthDistract`: the stone's and the whistle's numbers and `Landing` (the keys stay in the game).
+- `StealthEye` and `StealthHooks` (`Saecula.Core.Sight`): a `Sense` from positions, the game's wall test and hour asked through hooks; for Subura's guards.
+- Pure suite areas `stealth` (the moved checks) and `stealtheye`.
+
 ## 0.8.0 (2026-12-12)
 
 - The shared items (`Documentation~/ITEMS.md`), a new assembly `Saecula.Core.Items` (`Runtime/Items`), moved from Ancient Empires with GUIDs and names kept: the item row (`ItemDef`) and the price (`CostBundle`), the bag and what is worn (`Inventory`, its item bar, `ItemBag`), giving a piece by key (`ItemGrant`), the effect rows and their book (`ItemEffect`, `ItemUse`, `ItemTuning`, `EffectBook`) and the barter sum (`ShopBarter`).
