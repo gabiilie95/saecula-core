@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.0 (2026-12-12)
+
+- Jigsaw bag with drag and drop and weight (`Documentation~/ITEMS.md`, "The jigsaw bag"): `BagGrid` (UI Toolkit, `Runtime/UI`, game-free; hooks `OnClick`, `OnMoved`, `Label`, `Icon`, `Tip`; R/Space/wheel turns a piece, right button or Shift splits one off), `BagLayout` (regions for the body and each carried container, first-fit placement with turning, `Sync` over the unchanged cell list), `ItemShape` (`ItemDef.shapeW/shapeH/weight`, defaults by kind and slot), `BagWeight` (limit, load, walking-speed factor), `BagGridRules` (plain linear grid). `Saecula.Core.UI` now references `Saecula.Core.Items`. Pure areas `baggrid`, `jigsaw`; no save format change.
+
 ## 0.22.0 (2026-12-12)
 
 - Two threads' work merged (both had claimed 0.21.0): the compass bar below, plus the Esquiline fields on the shared Rome map (`Tools~/map/build_map.py`, region `subura-esquiline`): the slice's block, the Clivus Suburanus to the Porta Esquilina, and the playable ground outside the Servian wall in 58 BC: the Agger and its fossa, the Via Labicana and the Via Praenestina with their tombs (31, generated, deterministic), the puticuli (the paupers' common graves, shortened), the grove of Venus Libitina, the Campus Esquilinus, an inn at the gate, the aqueducts' arcade, market gardens, a farm, a lime kiln and a milestone at the end of each road. Nothing of Ancient Empires' hub changes. Pure suite area `esquiline`.
