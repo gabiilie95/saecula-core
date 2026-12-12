@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.12.0 (2026-12-12)
+
+- The shared stealth rules (`Documentation~/STEALTH.md`), a new assembly `Saecula.Core.Stealth` (`Runtime/Stealth`), moved from Ancient Empires with GUIDs and names kept (`Ancient.Rts`): the detection meter and levels (`Stealth`, `StealthTable`, `Sense`, `StealthOrder`, the enums) and the watcher's memory with the guard's moods (`WatcherBrain`). The crouch numbers join `StealthTable` (Ancient Empires' `TraversalRules` aliases them).
+- `StealthDistract`: the stone's and the whistle's numbers and `Landing` (the keys stay in the game).
+- `StealthEye` and `StealthHooks` (`Saecula.Core.Sight`): a `Sense` from positions, the game's wall test and hour asked through hooks; for Subura's guards.
+- Pure suite areas `stealth` (the moved checks) and `stealtheye`.
+
 ## 0.11.0 (2026-12-12)
 
 - The shared sound helpers (`Documentation~/AUDIO.md`), a new assembly `Saecula.Core.Audio` (`Runtime/Audio`), moved from Ancient Empires with GUIDs, names and the `Ancient.Core` namespace kept: `Shuffler`, `RateLimiter` and `MusicMath` (`AudioPackLogic`), `PackKind` / `PackKinds` (`AudioPackKinds`), `CameraSoundRules`, and the footsteps, `Footfalls`.
