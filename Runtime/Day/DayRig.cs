@@ -1,3 +1,4 @@
+using Ancient.Rts;
 using UnityEngine;
 
 namespace Saecula.Core.Day
@@ -20,7 +21,7 @@ namespace Saecula.Core.Day
             RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
             RenderSettings.ambientSkyColor = DayLight.AmbientSky(day, cloud, amb, nightLift);
             RenderSettings.ambientEquatorColor = DayLight.AmbientEquator(day, cloud, amb, nightLift);
-            RenderSettings.ambientGroundColor = DayLight.AmbientGround(day, amb, 1f);
+            RenderSettings.ambientGroundColor = DayLight.AmbientGround(day, amb, Color.white);
             if (HoursLight.On)
             {
                 RenderSettings.ambientSkyColor += HoursLight.SkyFill(night);

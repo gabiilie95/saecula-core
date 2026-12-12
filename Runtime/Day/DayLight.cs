@@ -35,8 +35,8 @@ namespace Saecula.Core.Day
         public static Color AmbientSky(float day, float cloud, float amb, float nightLift)
             => Color.Lerp(new Color(0.07f, 0.09f, 0.2f) + new Color(0.12f, 0.15f, 0.2f) * nightLift, Color.Lerp(new Color(0.5f, 0.6f, 0.76f), Gray, cloud * 0.7f) * amb, day);
 
-        // The ambient ground colour; `shade` is a game's own ground shade for this height (1 when it has none).
-        public static Color AmbientGround(float day, float amb, float shade)
+        // The ambient ground colour; `shade` is a game's own ground shade colour for this height (white when it has none).
+        public static Color AmbientGround(float day, float amb, Color shade)
             => Color.Lerp(new Color(0.03f, 0.03f, 0.05f), new Color(0.27f, 0.25f, 0.2f) * amb * shade, day);
 
         // A plain equator colour for a game with no look pass of its own (Subura): the sky's cousin, grey-warm by day.
