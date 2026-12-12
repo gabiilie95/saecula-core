@@ -33,6 +33,8 @@ See `Documentation~/EXTRACTION.md`.
 - `Runtime/Body` (assembly `Saecula.Core.Body`): the on-foot body, its rules and clip tables, and `OnFootHost`, the hooks a game fills (`Documentation~/BODY.md`).
 - `Runtime/Controls` (assembly `Saecula.Core.Controls`): the on-foot controls: the intent, the input contract, the motor's weight, skid, landing, lean and legs, and a whole motor for a game without its own controller (`Documentation~/CONTROLS.md`).
 - `Runtime/UI` (assembly `Saecula.Core.UI`) and `Runtime/Resources/Uitk`: the UI Toolkit kit (host, theme and style sheets, windows, builders, conversation plate) and `UitkHooks`, what a game answers (`Documentation~/UI.md`).
+- `Runtime/Items` (assembly `Saecula.Core.Items`): the bag, what is worn, the item bar, item effects, barter, and `ItemCatalog`, where a game hands over its items (`Documentation~/ITEMS.md`).
+- `Runtime/Skills` (assembly `Saecula.Core.Skills`): skills learned by doing over a per-game table: curve, perks, training, ledger (`Documentation~/SKILLS.md`).
 - `Runtime/Settings/Pure`: `Switches`, `CoreWatch`, `CoreMarks`, the services shared code asks its game for.
 
 - `Runtime/Voice`: spoken lines' clips by key, and talking mouths on bodies with no face rig (`Documentation~/VOICES.md`).

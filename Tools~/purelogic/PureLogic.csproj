@@ -17,5 +17,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/**/Pure/**/*.cs" />
     <!-- the shared on-foot controls (engine types from UnityStubs.cs, Unity's own sums) and the two body files they read -->
     <Compile Include="$(MSBuildThisFileDirectory)UnityStubs.cs;$(MSBuildThisFileDirectory)../../Runtime/Controls/**/*.cs;$(MSBuildThisFileDirectory)../../Runtime/Body/Combat/LeaderPaces.cs;$(MSBuildThisFileDirectory)../../Runtime/Body/Data/GearKinds.cs" />
+    <!-- the shared items (bag, catalogue, effects, barter) with the body enums they name, and the skills machinery -->
+    <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/Items/**/*.cs;$(MSBuildThisFileDirectory)../../Runtime/Skills/**/*.cs;$(MSBuildThisFileDirectory)../../Runtime/Body/Data/Enums.cs" />
   </ItemGroup>
 </Project>

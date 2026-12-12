@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.8.0 (2026-12-12)
+
+- The shared items (`Documentation~/ITEMS.md`), a new assembly `Saecula.Core.Items` (`Runtime/Items`), moved from Ancient Empires with GUIDs and names kept: the item row (`ItemDef`) and the price (`CostBundle`), the bag and what is worn (`Inventory`, its item bar, `ItemBag`), giving a piece by key (`ItemGrant`), the effect rows and their book (`ItemEffect`, `ItemUse`, `ItemTuning`, `EffectBook`) and the barter sum (`ShopBarter`).
+- `ItemCatalog`: where the shared code finds an item by key. A game points `Find` at its own table (Ancient Empires: `GameDatabase.TryItem`) or registers rows (Subura); it also makes the stand-in for a key this build does not know.
+- The shared skill machinery (`Documentation~/SKILLS.md`), a new assembly `Saecula.Core.Skills` (`Runtime/Skills`): `SkillCurve` (the leader's Round(30 x level^1.45)), `SkillTable` (a game's own list: names, pace, perks, top level, ledger sources) and `SkillSheet` (levels, experience, training, the ledger, export and import). Each game keeps its own skill list (owner decided 2026-12-12).
+- Pure suite areas `items` and `skills`.
+
 ## 0.7.0 (2026-12-12)
 
 - The shared UI Toolkit kit (`Documentation~/UI.md`), a new assembly `Saecula.Core.UI` (`Runtime/UI`), moved from Ancient Empires with GUIDs and names kept: the host (`UitkHost`: one panel scaled from 1280 x 720, chrome / windows / overlay layers, tooltip, pad driver), the people's look (`UitkTheme` and the style sheets in `Runtime/Resources/Uitk`), windows and their stack (`UitkWindow`, `UitkWindows`), the builders (`El`), changing pages (`UitkPage`), the test helper (`UitkTest`), the map pen (`MapPen`), the per-screen switches (`UitkSwitch`) and the second-monitor fixes (`UitkDisplaySync`, `UitkPointerBridge` with their engine-free rules).
