@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0 (2026-12-12)
+
+- The shared pad reader and action map (`Documentation~/INPUT.md`), a new assembly `Saecula.Core.Input` (`Runtime/Input`), moved from Ancient Empires with GUIDs and names kept (`Ancient.Combat.PadInput`, `GameInput`): the radial dead zone, the trigger rest calibration and the stuck-trigger guard, the d-pad edges, the face and shoulder buttons, the "last device used" rule, Options > Controller (Auto / On / Off), and the action map (attack, guard, jump, roll, sprint, interact, place and so on).
+- `IPadSource`: where the raw state comes from. `LegacyPadSource` (the default, the classic Input Manager: each call is the `UnityEngine.Input` call it replaced, so Ancient Empires reads the same) or a game's own, for the new Input System package (Subura). `PadSource.Now` swaps it.
+- `PadHooks`: what the reader asks its game (a menu steered by the pad, the army's ring holding the D-pad, the corrected pointer, the PlayerPrefs key of the controller option).
+
 ## 0.8.0 (2026-12-12)
 
 - The shared items (`Documentation~/ITEMS.md`), a new assembly `Saecula.Core.Items` (`Runtime/Items`), moved from Ancient Empires with GUIDs and names kept: the item row (`ItemDef`) and the price (`CostBundle`), the bag and what is worn (`Inventory`, its item bar, `ItemBag`), giving a piece by key (`ItemGrant`), the effect rows and their book (`ItemEffect`, `ItemUse`, `ItemTuning`, `EffectBook`) and the barter sum (`ShopBarter`).
