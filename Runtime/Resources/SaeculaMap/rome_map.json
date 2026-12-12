@@ -12818,7 +12818,19 @@
    "to": -44,
    "basis": "the assembly place before the Curia, a round stepped space: ATTESTED (Coarelli; the circular steps after about 200 BC); diameter about 40 m ASSUMED, held to 34 m. Caesar levelled it in 44 BC",
    "built": -600,
-   "gone": -44
+   "gone": -44,
+   "looks": [
+    {
+     "from": -600,
+     "to": -201,
+     "model": "RomanComitiumEarly"
+    },
+    {
+     "from": -200,
+     "to": -44,
+     "model": "RomanComitium"
+    }
+   ]
   },
   {
    "id": "forum-curia",
@@ -12836,7 +12848,14 @@
    "to": -53,
    "basis": "the Senate house at the Comitium's north side, enlarged by Sulla in 80 BC: ATTESTED; burnt at Clodius' funeral in 52 BC (it stands in 58). Plan ASSUMED from the Curia Julia's 18 x 27 m",
    "built": -600,
-   "gone": -53
+   "gone": -53,
+   "looks": [
+    {
+     "from": -600,
+     "to": -53,
+     "model": "RomanCuriaHostilia"
+    }
+   ]
   },
   {
    "id": "forum-rostra",
@@ -12854,7 +12873,14 @@
    "to": -45,
    "basis": "the speakers' platform at the Comitium's south edge, the bronze prows of Antium (338 BC) on its face: ATTESTED; size ASSUMED (the Republican platform is known only in outline)",
    "built": -338,
-   "gone": -45
+   "gone": -45,
+   "looks": [
+    {
+     "from": -338,
+     "to": -45,
+     "model": "RomanRostraVetera"
+    }
+   ]
   },
   {
    "id": "forum-carcer",
@@ -12890,7 +12916,19 @@
    "to": -44,
    "basis": "Opimius' rebuilding of 121 BC of Camillus' temple, at the Capitoline's foot: ATTESTED; the wide cella across the axis is the Tiberian plan's, taken for the Republican one: ASSUMED; podium height ASSUMED. Cicero met the Senate here against Catiline (63 BC)",
    "built": -367,
-   "gone": -44
+   "gone": -44,
+   "looks": [
+    {
+     "from": -367,
+     "to": -122,
+     "model": "RomanTempleConcordCamillan"
+    },
+    {
+     "from": -121,
+     "to": -44,
+     "model": "RomanTempleConcord"
+    }
+   ]
   },
   {
    "id": "forum-basilica-opimia",
@@ -12944,7 +12982,14 @@
    "to": -44,
    "basis": "the temple of 497 BC with the state treasury (aerarium) in its podium: ATTESTED; podium 22.5 x 40 m from the standing temple of 42 BC, taken for the one before it: RECONSTRUCTED; hexastyle Ionic front ASSUMED",
    "built": -497,
-   "gone": -44
+   "gone": -44,
+   "looks": [
+    {
+     "from": -497,
+     "to": -44,
+     "model": "RomanTempleSaturn"
+    }
+   ]
   },
   {
    "id": "forum-tabularium",
@@ -13054,7 +13099,19 @@
    "to": -44,
    "basis": "vowed at Lake Regillus, dedicated 484 BC, rebuilt by L. Caecilius Metellus in 117 BC on a high podium the senators spoke from: ATTESTED; plan ASSUMED from the later temple (about 30 x 40 m)",
    "built": -484,
-   "gone": -44
+   "gone": -44,
+   "looks": [
+    {
+     "from": -484,
+     "to": -118,
+     "model": "RomanTempleCastorArchaic"
+    },
+    {
+     "from": -117,
+     "to": -44,
+     "model": "RomanTempleCastor"
+    }
+   ]
   },
   {
    "id": "forum-vesta",
@@ -13072,7 +13129,19 @@
    "to": -44,
    "basis": "the round temple of the sacred hearth: ATTESTED, about 15 m across, twenty columns (the plan of the later rebuildings, taken for the Republican one)",
    "built": -700,
-   "gone": -44
+   "gone": -44,
+   "looks": [
+    {
+     "from": -700,
+     "to": -242,
+     "model": "RomanAedesVestaeHut"
+    },
+    {
+     "from": -241,
+     "to": -44,
+     "model": "RomanAedesVestae"
+    }
+   ]
   },
   {
    "id": "forum-atrium-vestae",
@@ -13108,7 +13177,19 @@
    "to": -44,
    "basis": "the old king's house, the pontifex maximus' office, with the shrines of Mars and Ops: ATTESTED (trapezoid plan about 22 x 14 m, here a rectangle)",
    "built": -600,
-   "gone": -44
+   "gone": -44,
+   "looks": [
+    {
+     "from": -600,
+     "to": -149,
+     "model": "RomanRegiaArchaic"
+    },
+    {
+     "from": -148,
+     "to": -44,
+     "model": "RomanRegia"
+    }
+   ]
   },
   {
    "id": "forum-domus-publica",

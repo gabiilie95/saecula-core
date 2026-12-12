@@ -270,6 +270,26 @@ monument("forum-marsyas", "statue", "Statue of Marsyas, and the fig, olive and v
 
 # The Forum and the Subura walked as one place (Gabriel 2026-12-12, "walk straight in"): the Forum part and the Subura with the Esquiline fields, joined along
 # z 232 where the Argiletum climbs out of the Forum. Not the bounding box: the Velia and the Carinae between them are not built.
+# Each spot's looks by period (Gabriel 2026-12-12: "build the forum in the way that you can swap pieces for different ages", "but still reuse it"):
+# one layout for both games, and on each spot the model of its time, by year (from, to, model: the shared buildings package's model). A game
+# takes the look of its own year (Subura 58 BC, Ancient Empires' ages by their years: MapThing.LookAt). Made by Ancient Empires'
+# tools/blender/buildings/roman_forum_republic.py; a spot with no look keeps its game's own drawing (Subura's ForumShapes).
+FORUM_LOOKS = {
+    "forum-castor": [(-484, -118, "RomanTempleCastorArchaic"), (-117, -44, "RomanTempleCastor")],
+    "forum-concord": [(-367, -122, "RomanTempleConcordCamillan"), (-121, -44, "RomanTempleConcord")],
+    "forum-vesta": [(-700, -242, "RomanAedesVestaeHut"), (-241, -44, "RomanAedesVestae")],
+    "forum-curia": [(-600, -53, "RomanCuriaHostilia")],
+    "forum-comitium": [(-600, -201, "RomanComitiumEarly"), (-200, -44, "RomanComitium")],
+    "forum-rostra": [(-338, -45, "RomanRostraVetera")],
+    "forum-regia": [(-600, -149, "RomanRegiaArchaic"), (-148, -44, "RomanRegia")],
+    "forum-saturn": [(-497, -44, "RomanTempleSaturn")],
+}
+for t in things:
+    if t["id"] in FORUM_LOOKS:
+        looks = FORUM_LOOKS[t["id"]]
+        assert looks[0][0] == t["built"] and looks[-1][1] == t["gone"], t["id"] + ": its looks must run from built to gone"
+        t["looks"] = [{"from": a, "to": b, "model": mdl} for (a, b, mdl) in looks]
+
 regions.append({"id": "subura-forum", "name": "The Forum, the Argiletum, the Subura and the Esquiline fields", "bounds": [-140, 870, 15, 600], "year": -58,
                 "parts": [[-140, 140, 15, 232], [-140, 870, 232, 600]]})
 

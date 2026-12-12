@@ -27,6 +27,13 @@ namespace Saecula.Core.Map
 
     /// <summary>Anything placed at a point: a plot (house, shop, popina), a landmark (temple, gate, fountain, square), or the hub's own
     /// layers (piece, post, prop, spot). Layer says which.</summary>
+    // One period's look of a spot: from and to (years, BC negative, both kept), the model's name in the shared buildings package.
+    public sealed class MapLook
+    {
+        public int From, To;
+        public string Model;
+    }
+
     public sealed class MapThing
     {
         public string Id, Layer, Kind, Name, District, Basis;
@@ -36,6 +43,13 @@ namespace Saecula.Core.Map
         public Dictionary<string, object> Src;
 
         public bool StandsIn(int year) => From <= year && year <= To;
+        // A dated monument's real years (the Forum: Documentation~/FORUM.md): built and gone, where `from` may be held later for a game that
+        // does not read them yet. Without them, From and To.
+        public int Built = MapYears.Ever, Gone = MapYears.Forever;
+        public bool BuiltBy(int year) => Built <= year && year <= Gone;
+        // The spot's looks by period (one model per period, the same plot): the model for `year`, or null (the game draws it its own way).
+        public readonly List<MapLook> Looks = new List<MapLook>();
+        public string LookAt(int year) { foreach (var l in Looks) if (l.From <= year && year <= l.To) return l.Model; return null; }
     }
 
     public sealed class MapRegion
@@ -92,7 +106,7 @@ namespace Saecula.Core.Map
             foreach (var o in MiniJson.List(root, "things"))
             {
                 var d = (Dictionary<string, object>)o;
-                m.Things.Add(new MapThing
+                var th = new MapThing
                 {
                     Id = MiniJson.Text(d, "id"), Layer = MiniJson.Text(d, "layer", "landmark"), Kind = MiniJson.Text(d, "kind"), Name = MiniJson.Text(d, "name"),
                     District = MiniJson.Text(d, "district"), Basis = MiniJson.Text(d, "basis"),
@@ -100,7 +114,14 @@ namespace Saecula.Core.Map
                     Storeys = (int)MiniJson.Num(d, "storeys"),
                     From = (int)MiniJson.Num(d, "from", MapYears.Ever), To = (int)MiniJson.Num(d, "to", MapYears.Forever),
                     Src = MiniJson.Obj(d, "src"),
-                });
+                };
+                th.Built = (int)MiniJson.Num(d, "built", th.From); th.Gone = (int)MiniJson.Num(d, "gone", th.To);
+                foreach (var lo in MiniJson.List(d, "looks"))
+                {
+                    var ld = (Dictionary<string, object>)lo;
+                    th.Looks.Add(new MapLook { From = (int)MiniJson.Num(ld, "from", MapYears.Ever), To = (int)MiniJson.Num(ld, "to", MapYears.Forever), Model = MiniJson.Text(ld, "model") });
+                }
+                m.Things.Add(th);
             }
             foreach (var o in MiniJson.List(root, "regions"))
             {

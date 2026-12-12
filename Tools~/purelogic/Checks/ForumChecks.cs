@@ -70,6 +70,34 @@ namespace Saecula.PureChecks
                 foreach (var t in mons) Check.That(!Geo.Overlap(new Geo.Rect(p.X, p.Z, p.W, p.D, p.Yaw), new Geo.Rect(t.X, t.Z, t.W, t.D, t.Yaw)), p.Id + " clear of " + t.Id);
         }
 
+        // Each spot's looks by period (one layout, the model of its time: Gabriel 2026-12-12): they run from built to gone with no gap and no overlap,
+        // and the years each game asks for get the model of their time.
+        [Area("forum")]
+        static void Looks()
+        {
+            var m = Map();
+            var looked = m.Things.Where(t => t.Looks.Count > 0).ToList();
+            Check.That(looked.Count >= 8, "at least 8 Forum spots have looks (" + looked.Count + ")");
+            foreach (var t in looked)
+            {
+                Check.That(t.Looks[0].From == t.Built && t.Looks[t.Looks.Count - 1].To == t.Gone, t.Id + ": its looks run from built " + t.Built + " to gone " + t.Gone);
+                for (int i = 0; i + 1 < t.Looks.Count; i++) Check.That(t.Looks[i + 1].From == t.Looks[i].To + 1, t.Id + ": look " + (i + 1) + " follows look " + i + " with no gap or overlap");
+                foreach (var l in t.Looks) Check.That(!string.IsNullOrEmpty(l.Model) && l.Model.StartsWith("Roman"), t.Id + ": a look names a model (" + l.Model + ")");
+                Check.That(t.LookAt(t.Built - 1) == null && t.LookAt(t.Gone + 1) == null, t.Id + ": no look before it was built or after it was gone");
+            }
+            string At(string id, int y) => m.Things.First(t => t.Id == id).LookAt(y);
+            Check.That(At("forum-vesta", -550) == "RomanAedesVestaeHut" && At("forum-vesta", -210) == "RomanAedesVestae", "Vesta: a thatched hut in the Founding years, the round temple in 210 BC");
+            Check.That(At("forum-castor", -210) == "RomanTempleCastorArchaic" && At("forum-castor", -58) == "RomanTempleCastor", "Castor: the archaic temple in 210 BC, Metellus's in 58 BC");
+            Check.That(At("forum-concord", -210) == "RomanTempleConcordCamillan" && At("forum-concord", -58) == "RomanTempleConcord", "Concord: Camillus's in 210 BC, Opimius's in 58 BC");
+            Check.That(At("forum-comitium", -210) == "RomanComitiumEarly" && At("forum-comitium", -58) == "RomanComitium", "the Comitium: the open floor in 210 BC, the round steps in 58 BC");
+            Check.That(At("forum-regia", -210) == "RomanRegiaArchaic" && At("forum-regia", -58) == "RomanRegia", "the Regia: before the fire of 148 BC, after it");
+            Check.That(At("forum-rostra", -400) == null && At("forum-rostra", -338) == "RomanRostraVetera", "the Rostra: none before the prows of Antium (338 BC)");
+            var c = m.Things.First(t => t.Id == "forum-curia");
+            Check.That(c.Built == -600 && c.Gone == -53 && c.BuiltBy(-210) && c.BuiltBy(-58) && !c.BuiltBy(-50), "the Curia's real years: built and gone read, BuiltBy");
+            var sq = m.Things.First(t => t.Id == "compitum-square");
+            Check.That(sq.Built == sq.From && sq.Gone == sq.To && sq.Looks.Count == 0, "a thing without built/gone/looks: Built = From, Gone = To, no looks");
+        }
+
         [Area("regionoutline")]
         static void Outline()
         {

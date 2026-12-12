@@ -50,3 +50,18 @@ arches of Augustus and Septimius Severus, the imperial fora. Paullus' rebuilding
 
 `subura-forum`: bounds `[-140, 870, 15, 600]`, parts `[-140, 140, 15, 232]` (the Forum and the lower Argiletum) and `[-140, 870, 232, 600]`
 (the Subura, the Clivus, the gate and the Esquiline fields). `RegionOutline.Edges` gives its outer edge, without the seam at z 232.
+
+## Looks by period (0.30.0)
+
+Gabriel (2026-12-12): "build the forum in the way that you can swap pieces for different ages in saecula", "but still reuse it". The layout is one; a spot's `looks` name the model of each period on the same plot, and each game takes the look of its year with `MapThing.LookAt(year)` (Subura 58 BC; Ancient Empires' hub at the year of its age). A spot with no look is drawn the game's own way. The list is `FORUM_LOOKS` in `Tools~/map/build_map.py`; the models are made by Ancient Empires' `tools/blender/buildings/roman_forum_republic.py` and live in Saecula Buildings (0.7.0).
+
+| Spot | Looks |
+|---|---|
+| Temple of Castor | `RomanTempleCastorArchaic` 484-118 BC, `RomanTempleCastor` (Metellus) 117-44 |
+| Temple of Concord | `RomanTempleConcordCamillan` 367-122, `RomanTempleConcord` (Opimius) 121-44 |
+| Vesta | `RomanAedesVestaeHut` 700-242, `RomanAedesVestae` 241-44 |
+| Comitium | `RomanComitiumEarly` 600-201, `RomanComitium` (the round steps) 200-44 |
+| Regia | `RomanRegiaArchaic` 600-149, `RomanRegia` 148-44 |
+| Curia | `RomanCuriaHostilia` 600-53 |
+| Rostra | `RomanRostraVetera` 338-45 |
+| Saturn | `RomanTempleSaturn` 497-44 (Ancient Empires' model) |

@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.30.0 (2026-12-12)
+
+- Each Forum spot's looks by period (Gabriel 12-12: "build the forum in the way that you can swap pieces for different ages", "but still reuse it"): one shared layout, and on a spot the model of its time. `MapThing.Looks` (`"looks"`: `[{from, to, model}]`, the shared buildings package's model names), `LookAt(year)`; `Built` and `Gone` read from the file (`BuiltBy(year)`), so a game can ask for the real years while `from` is held for the other. Castor, Concord, Vesta, the Comitium and the Regia each have an older look (the archaic temples, Vesta's thatched hut, the Comitium's open floor, the Regia before 148 BC); the Curia, the Rostra and Saturn one. Saecula Buildings 0.7.0 holds the models. Pure area `forum` checks the looks run from built to gone with no gap.
+
 ## 0.29.0 (2026-12-12)
 
 - The Forum Romanum of 58 BC on the shared Rome map (Gabriel 12-12: "can we add the forum part of the map too?"; `Documentation~/FORUM.md`): 22 dated monuments (Comitium, Curia Hostilia, Rostra, Carcer, Temples of Concord, Saturn, Castor and Vesta, Basilicas Aemilia, Sempronia, Porcia and Opimia, Tabularium, Janus Geminus, Cloacina's shrine, Regia, House of the Vestals, Domus Publica, Fornix Fabianus, Puteal Libonis, Lacus Curtius, Marsyas), the square, and the Forum's streets (the Argiletum down to the square, the Via Sacra past the Regia, the Vici Tuscus and Iugarius, the Clivus Capitolinus). Each carries `built` and `gone`; `from` is held at 200 BC or later until Ancient Empires' hub moves onto the dated Forum (its own stage), so the hub's 210 BC cut is unchanged (`hubroundtrip`).
