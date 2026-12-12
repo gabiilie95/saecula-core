@@ -44,6 +44,8 @@ namespace Ancient.Rts
         };
         static readonly HashSet<string> Files = new HashSet<string>();
         static readonly HashSet<string> Whole = new HashSet<string>();
+        // Is this one of the MoCap set's files (the clip lists of Saecula Core 0.19.0 ask which shipped clips anything can play: Documentation~/CLIPS.md).
+        internal static bool Claims(string name) { Fill(); return name != null && Files.Contains(name); }
         public static bool IsLoop(string clip)
         {
             if (clip == RollClip || System.Array.IndexOf(Deaths, clip) >= 0 || AnimSwaps.IsTransition(clip)) return false;

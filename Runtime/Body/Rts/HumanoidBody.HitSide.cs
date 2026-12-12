@@ -31,7 +31,7 @@ namespace Ancient.Rts
             if (hitSideLoaded) return;
             hitSideLoaded = true;
             LoadClips();
-            foreach (var c in Resources.LoadAll<AnimationClip>(HitSideRules.Folder)) if (c != null && HitSideRules.Is(c.name)) clipsByName[c.name] = c;
+            foreach (var c in ClipLib.All(HitSideRules.Folder)) if (c != null && HitSideRules.Is(c.name)) clipsByName[c.name] = c;
         }
 
         public static bool HitSideBaked(string copy) { HitSideEnsure(); return copy != null && clipsByName.ContainsKey(copy); }

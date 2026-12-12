@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.19.0 (2026-12-12)
+
+- Clip lists (`Documentation~/CLIPS.md`): Saecula Anims 0.2.0 keeps its clips out of `Resources` (every pack went into every build of both games), and each game ships only the clips its own `SaeculaClips.txt` lists. `ClipLib.All` answers in the editor from the package through that list (`ClipLib.EditorFind`, set by the new editor assembly `Saecula.Core.Editor`), in a player from the game's `Resources/SaeculaAnims/ClipLibrary.asset` (`ClipLibrary`, written by `ClipLibraryWriter` before every build: clips only, so the files' meshes, avatars and materials stay out), and otherwise from `Resources` as before. A query the package could answer but the list leaves out is warned about once. `ClipLib.One` replaces a single `Resources.Load<AnimationClip>`.
+- `ANCIENT_CLIP_LIBRARY=0` ignores the list (in the editor every clip of the package answers, to compare). The hit-side clips now load through `ClipLib` too. `MocapSet.Claims` (internal) for the clip-list report.
+- Pure suite area `cliplist` (`ClipListRules`: keys, folders, leave-outs).
+
 ## 0.17.0 (2026-12-12)
 
 - Dialogue checks (`Documentation~/DIALOGUE.md`), a new engine-free assembly `Saecula.Core.Dialogue` (`Runtime/Dialogue/Pure`), on New Vegas' mechanics with this package's own words and look (owner decided 2026-12-12): `TalkGate` on any answer (hidden needs on skills, items, coins, flags, quest stages and standing; a visible check that is a fixed threshold, `[Talk 6]` or `[Talk 4/6]` when short; a fail line; pass and fail effects; once-only; a failed check locked with that person, or open again once the stat has risen), `ITalkWorld` (what a game answers and applies), `TalkRules` (view, take, authoring problems), `TalkMemory` (failed, passed and taken answers per person, saved as plain lines) and `Standing` (regard and fear per faction, with labels).

@@ -1,0 +1,14 @@
+{
+    "name": "Saecula.Core.Editor",
+    "rootNamespace": "",
+    "references": ["Saecula.Core", "Saecula.Core.Body"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
