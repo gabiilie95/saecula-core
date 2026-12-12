@@ -11,7 +11,7 @@ namespace Ancient.Rts
     // Names: <prefix>root, <prefix>frame, <prefix>box, <prefix>image, <prefix>marks, <prefix>north (prefix "minimap." or "bigmap."), bigmap.scrim, bigmap.title.
     public sealed class MapPanel
     {
-        const float Pad = 5f;
+        const float Pad = MapFrame.Pad;
         public readonly bool Big;
         public float Size = 210f;                  // the small map's side, pixels
         public float Top = 64f, Right = 14f;       // where the small map stands (under a compass bar)
@@ -91,16 +91,11 @@ namespace Ancient.Rts
                 title = El.Text("bigmap.title", Title, "ae-title"); title.style.position = Position.Absolute; title.style.left = 0; title.style.right = 0; title.style.unityTextAlign = TextAnchor.MiddleCenter;
                 root.Add(title);
             }
-            frame = El.Panel(p + "frame"); frame.style.position = Position.Absolute; frame.pickingMode = PickingMode.Ignore;
-            frame.style.paddingLeft = frame.style.paddingRight = frame.style.paddingTop = frame.style.paddingBottom = Pad;
+            frame = MapFrame.Build(p, out box, out image);          // (Ancient Empires' minimap frame, shared: MapFrame.cs)
+            frame.pickingMode = PickingMode.Ignore; box.pickingMode = PickingMode.Ignore; box.style.overflow = Overflow.Hidden;
             root.Add(frame);
-            box = El.Box(p + "box"); box.style.flexGrow = 1; box.pickingMode = PickingMode.Ignore; box.style.overflow = Overflow.Hidden;
-            frame.Add(box);
-            image = new Image { name = p + "image", scaleMode = ScaleMode.StretchToFill, pickingMode = PickingMode.Ignore }; El.Fill(image); box.Add(image);
             marks = new MarksEl(this) { name = p + "marks", pickingMode = PickingMode.Ignore }; El.Fill(marks); box.Add(marks);
-            north = El.Text(p + "north", "N", "ae-label"); north.style.position = Position.Absolute; north.style.left = 0; north.style.right = 0; north.style.top = 1; north.style.fontSize = 11;
-            north.style.unityTextAlign = TextAnchor.UpperCenter; north.style.unityFontStyleAndWeight = FontStyle.Bold; north.pickingMode = PickingMode.Ignore;
-            box.Add(north);
+            north = MapFrame.North(box, p); north.pickingMode = PickingMode.Ignore;
             host.Chrome.Add(root);
             built = true;
         }
