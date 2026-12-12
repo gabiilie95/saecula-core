@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.16.0 (2026-12-12)
+
+- The shared day (`Documentation~/DAY.md`), a new assembly `Saecula.Core.Day` (`Runtime/Day`): `ClockRules` (the day's pace, the sun's height, the uneven clock), `HoursLight` (dusk and dawn over a wide band, the moon's fill) and `LightBalance` (the high sun a little lower) moved from Ancient Empires with GUIDs and the `Ancient.Rts` namespace kept (their switches read through `Switches`).
+- New `DayLight` (the sun's path, the light's colour and intensity and the ambient colours: the sums `ClimateDirector.Light` used, same expressions in the same order), `DayClock` (a game's own clock on those rules, for a game with no weather: `Tick`, `Hour`, `Night`, `Text`) and `DayRig.Apply` (a directional light plus trilight ambient from a clock).
+- Pure suite areas `day` and `daylight`.
+
 ## 0.15.0 (2026-12-12)
 
 - The shared survival rules (`Documentation~/SURVIVAL.md`), a new assembly `Saecula.Core.Survival` (`Runtime/Survival`), moved from Ancient Empires with GUIDs, names and the `Ancient.Survival` namespace kept: `SurvivalTuning` (every number), `LeaderNeeds` (fed, rested, wounds, and what they do to stamina, sprint and health) and `GearWear` (the condition of each worn piece, what it gives, saving it).

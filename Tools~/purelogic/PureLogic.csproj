@@ -24,5 +24,7 @@
     <!-- the city crowd's counts -->
     <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/Crowds/**/*.cs" />
     <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/Survival/**/*.cs" />
+    <!-- the day: the clock's rules, the light's night band and balance, and the one-game clock -->
+    <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/Day/ClockRules.cs;$(MSBuildThisFileDirectory)../../Runtime/Day/HoursLight.cs;$(MSBuildThisFileDirectory)../../Runtime/Day/LightBalance.cs;$(MSBuildThisFileDirectory)../../Runtime/Day/DayClock.cs" />
   </ItemGroup>
 </Project>
