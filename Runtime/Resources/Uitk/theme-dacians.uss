@@ -1,0 +1,18 @@
+/* The dacians look as USS variables (colours of UiArt.Dacians.cs, the one source of the palette: keep in step). The textures come from UiSkin, see UitkTheme.cs. */
+:root {
+    --ae-fill: #1C1E21;
+    --ae-fillhi: #2B2D31;
+    --ae-ink: #090A0B;
+    --ae-edge: #C98F3C;
+    --ae-edgehi: #F0BE6A;
+    --ae-edgelo: #7A5420;
+    --ae-field: #7E1612;
+    --ae-fieldhi: #A52219;
+    --ae-accent: #8A8F96;
+    --ae-text: #EEEADC;
+    --ae-dim: #B1AB9C;
+    --ae-title: #F0BE6A;
+    --ae-section: #D8A050;
+    --ae-good: #9BDB93;
+    --ae-warn: #FF7A66;
+}

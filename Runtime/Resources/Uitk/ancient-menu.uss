@@ -1,0 +1,27 @@
+/* The front menu's own classes (menu.* elements); colours come from the people's variables in theme-<people>.uss. */
+.ae-menu-panel { position: absolute; left: 30px; top: 30px; bottom: 30px; width: 380px; padding: 18px 22px; flex-direction: column; }
+.ae-menu-panel--wide { width: 440px; }
+.ae-menu-brand { font-size: 34px; -unity-font-style: bold; color: var(--ae-title); -unity-text-align: middle-left; margin-bottom: 2px; }
+.ae-menu-rule { height: 2px; background-color: var(--ae-edge); margin: 6px 0 12px 0; }
+.ae-menu-card { background-color: var(--ae-fillhi); border-width: 1px; border-color: var(--ae-edgehi); padding: 10px 12px; margin-bottom: 14px; }
+.ae-menu-card__title { font-size: 18px; -unity-font-style: bold; color: var(--ae-title); white-space: normal; }
+.ae-menu-card__detail { font-size: 12px; color: var(--ae-text); white-space: normal; margin: 2px 0 8px 0; }
+.ae-menu-btn { min-height: 46px; font-size: 20px; margin: 0 0 2px 0; }
+.ae-menu-btn--small { min-height: 34px; font-size: 15px; }
+.ae-menu-hint { font-size: 11px; color: var(--ae-dim); margin: 0 0 10px 2px; white-space: normal; }
+.ae-menu-foot { flex-direction: row; }
+.ae-menu-foot > .ae-btn { flex-grow: 1; min-height: 34px; font-size: 15px; }
+.ae-menu-version { position: absolute; right: 12px; bottom: 8px; font-size: 11px; color: var(--ae-dim); }
+.ae-skirm-panel { width: 640px; }
+.ae-skirm-row { flex-wrap: wrap; margin-bottom: 4px; }
+.ae-skirm-opt { min-height: 44px; font-size: 13px; margin-right: 6px; white-space: normal; }
+.ae-skirm-side { position: absolute; right: 30px; top: 30px; bottom: 30px; width: 330px; padding: 16px 18px; flex-direction: column; }
+.ae-skirm-land { align-self: center; margin: 4px 0 14px 0; background-color: var(--ae-ink); border-width: 1px; border-color: var(--ae-edge); }
+.ae-field { margin: 2px 0 4px 0; min-width: 220px; }
+/* the character creator (Rts/Uitk/CharacterCreatorView.cs) */
+.ae-creator-panel { width: 520px; }
+.ae-creator-side { position: absolute; right: 30px; bottom: 30px; width: 340px; padding: 14px 18px; flex-direction: column; }
+.ae-creator-stage { position: absolute; left: 0; top: 0; right: 0; bottom: 0; }
+.ae-swatch { width: 36px; height: 36px; margin: 0 6px 4px 0; border-width: 2px; border-color: rgba(0, 0, 0, 0.45); border-radius: 5px; padding: 0; }
+.ae-swatch--on { border-color: var(--ae-title); border-width: 4px; }
+.ae-creator-pair { flex-grow: 1; margin-right: 6px; }

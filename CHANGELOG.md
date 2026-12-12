@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.7.0 (2026-12-12)
+
+- The shared UI Toolkit kit (`Documentation~/UI.md`), a new assembly `Saecula.Core.UI` (`Runtime/UI`), moved from Ancient Empires with GUIDs and names kept: the host (`UitkHost`: one panel scaled from 1280 x 720, chrome / windows / overlay layers, tooltip, pad driver), the people's look (`UitkTheme` and the style sheets in `Runtime/Resources/Uitk`), windows and their stack (`UitkWindow`, `UitkWindows`), the builders (`El`), changing pages (`UitkPage`), the test helper (`UitkTest`), the map pen (`MapPen`), the per-screen switches (`UitkSwitch`) and the second-monitor fixes (`UitkDisplaySync`, `UitkPointerBridge` with their engine-free rules).
+- `UitkHooks`: what the kit asks of its game (interface size, a cinematic hiding the chrome, a dock the tooltip stays above, the pointer, the left button, the pad, the painted frames, the event system's input module). Unset, the kit works alone with plain defaults.
+- `TalkPlate`: a conversation plate for either game (speaker, words, numbered answers or one button to go on, Skip), drawn like Ancient Empires' story talk; the game keeps the conversation and its keys.
+
 ## 0.6.1 (2026-12-11)
 
 - `SpineLean.Step` takes the landing's stagger and sums its bow in one expression, as Ancient Empires' controller did: in Unity's Mono a bow rounded first differed in the last bit (the game's `onfootcontrols` check caught it; the pure suite cannot, plain dotnet keeps floats as floats).

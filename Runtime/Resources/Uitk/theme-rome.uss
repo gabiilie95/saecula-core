@@ -1,0 +1,18 @@
+/* The rome look as USS variables (colours of UiArt.Rome.cs, the one source of the palette: keep in step). The textures come from UiSkin, see UitkTheme.cs. */
+:root {
+    --ae-fill: #201C1D;
+    --ae-fillhi: #2D2829;
+    --ae-ink: #0B0707;
+    --ae-edge: #C9A04A;
+    --ae-edgehi: #F3DA8C;
+    --ae-edgelo: #7B5B22;
+    --ae-field: #8E1915;
+    --ae-fieldhi: #B3281E;
+    --ae-accent: #E9E0C8;
+    --ae-text: #F1EBDC;
+    --ae-dim: #B8AE98;
+    --ae-title: #F6DC8E;
+    --ae-section: #E0B35A;
+    --ae-good: #93E093;
+    --ae-warn: #FF7A6A;
+}

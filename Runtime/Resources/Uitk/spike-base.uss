@@ -1,0 +1,4 @@
+/* UI Toolkit spike (docs/plans/ui-toolkit-migration.md, section 7): proves a .uss in Resources loads and applies. Tokens only, no art. */
+#spike\.title { -unity-font-style: bold; }
+#spike\.status { opacity: 0.85; }
+Label:focus { border-left-width: 2px; border-right-width: 2px; border-top-width: 2px; border-bottom-width: 2px; border-color: rgb(240, 200, 90); }

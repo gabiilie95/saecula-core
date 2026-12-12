@@ -1,0 +1,18 @@
+/* The celts look as USS variables (colours of UiArt.Celts.cs, the one source of the palette: keep in step). The textures come from UiSkin, see UitkTheme.cs. */
+:root {
+    --ae-fill: #0C2415;
+    --ae-fillhi: #17361F;
+    --ae-ink: #050C08;
+    --ae-edge: #C08A3E;
+    --ae-edgehi: #EBC070;
+    --ae-edgelo: #6E4A1C;
+    --ae-field: #2E7048;
+    --ae-fieldhi: #409A5E;
+    --ae-accent: #56B59A;
+    --ae-text: #EEF0DC;
+    --ae-dim: #A9B79B;
+    --ae-title: #F0C777;
+    --ae-section: #D9A95A;
+    --ae-good: #9BE69B;
+    --ae-warn: #FF8470;
+}

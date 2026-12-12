@@ -1,0 +1,18 @@
+/* The carthage look as USS variables (colours of UiArt.Carthage.cs, the one source of the palette: keep in step). The textures come from UiSkin, see UitkTheme.cs. */
+:root {
+    --ae-fill: #14112B;
+    --ae-fillhi: #201B42;
+    --ae-ink: #070612;
+    --ae-edge: #DDB04A;
+    --ae-edgehi: #FFE08A;
+    --ae-edgelo: #8A6420;
+    --ae-field: #4B2D86;
+    --ae-fieldhi: #6E48B8;
+    --ae-accent: #2F62D6;
+    --ae-text: #F3EDDD;
+    --ae-dim: #B7B0C6;
+    --ae-title: #FFDE8A;
+    --ae-section: #E8B85C;
+    --ae-good: #9BE6B0;
+    --ae-warn: #FF8A78;
+}

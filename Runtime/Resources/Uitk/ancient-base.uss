@@ -1,0 +1,35 @@
+/* The base look of every UI Toolkit screen: layout, type, states. Colours are the variables of theme-<people>.uss; painted frames are put on by UitkTheme. */
+.ae-root { color: var(--ae-text); font-size: 13px; }
+.ae-panel { background-color: var(--ae-fill); border-width: 0; padding: 10px 12px; }
+.ae-title { color: var(--ae-title); font-size: 16px; -unity-font-style: bold; -unity-text-align: middle-center; margin-bottom: 4px; }
+.ae-section { color: var(--ae-section); font-size: 13px; -unity-font-style: bold; margin-top: 6px; margin-bottom: 2px; }
+.ae-label { color: var(--ae-text); }
+.ae-dim { color: var(--ae-dim); font-size: 12px; }
+.ae-good { color: var(--ae-good); }
+.ae-warn { color: var(--ae-warn); }
+.ae-row { flex-direction: row; align-items: center; }
+.ae-btn { color: var(--ae-text); min-height: 26px; min-width: 64px; margin: 0 4px 4px 0; padding: 2px 8px; border-width: 0; background-color: var(--ae-fillhi); -unity-text-align: middle-center; font-size: 12px; }
+.ae-btn:focus { border-width: 2px; border-color: var(--ae-edgehi); }
+.ae-btn--off { color: var(--ae-dim); }
+.ae-btn--on { color: var(--ae-title); }
+.ae-chip { min-height: 22px; padding: 0 10px; margin-right: 4px; border-radius: 11px; background-color: var(--ae-fillhi); color: var(--ae-dim); -unity-text-align: middle-center; font-size: 12px; border-width: 0; }
+.ae-chip--on { background-color: var(--ae-field); color: var(--ae-text); }
+.ae-slot { width: 44px; height: 44px; margin: 0 4px 4px 0; background-color: var(--ae-ink); }
+.ae-slot:focus { border-width: 2px; border-color: var(--ae-edgehi); }
+.ae-slot--dim { opacity: 0.35; }
+.ae-slot--fresh { border-width: 2px; border-color: var(--ae-title); }
+.ae-bar { height: 8px; background-color: var(--ae-ink); }
+.ae-bar__fill { height: 100%; background-color: var(--ae-good); }
+.ae-tip { background-color: var(--ae-fillhi); border-width: 1px; border-color: var(--ae-edge); padding: 4px 8px 6px 8px; max-width: 300px; white-space: normal; color: var(--ae-text); font-size: 12px; }
+.ae-scrim { background-color: rgba(0, 0, 0, 0.45); }
+.ae-close { position: absolute; right: 6px; top: 6px; width: 22px; height: 22px; min-width: 22px; min-height: 22px; padding: 0; margin: 0; }
+.ae-slot--ok { border-width: 3px; border-color: rgb(90, 250, 128); }
+.ae-slot--no { border-width: 3px; border-color: rgb(242, 77, 56); }
+.ae-slot--refuse { opacity: 0.55; }
+.ae-slot--carried { opacity: 0.3; }
+.ae-star { position: absolute; right: 1px; top: -2px; font-size: 14px; color: var(--ae-dim); -unity-text-align: upper-right; }
+.ae-star--on { color: rgb(255, 210, 63); }
+.ae-count { position: absolute; right: 3px; top: 1px; font-size: 13px; -unity-font-style: bold; color: white; -unity-text-align: upper-right; }
+.ae-slotname { position: absolute; left: 2px; right: 2px; bottom: 2px; font-size: 9px; -unity-text-align: lower-center; color: rgb(247, 240, 220); white-space: normal; overflow: hidden; max-height: 22px; }
+.ae-icon { position: absolute; left: 6px; top: 4px; right: 6px; bottom: 6px; }
+.gear-hint { color: var(--ae-dim); font-size: 11px; margin-top: 4px; }
