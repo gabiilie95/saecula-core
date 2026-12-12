@@ -24,3 +24,9 @@ Gabriel, 2026-12-12: "Let's share whatever we can from UI as well". Ancient Empi
 ## Not here
 
 The screens themselves (gear, tech tree, market, journal, key help, minimap...) read Ancient Empires' data, and the glyph icons need its icon atlas: they stay in the game. A screen moves here when it stands on its own (as `TalkPlate` does).
+
+## On-foot HUD and map (0.26.0)
+
+- `FootHudView` (moved from Ancient Empires with `HudCalmRules`, `Runtime/UI/Pure`): the calm on-foot HUD's plates (status, pack, sheathe, keys, the army chip) and the advisor box (NEXT). The game fills `FootHudData` each frame; `calm` false shows every group at full strength. `AdvisorHead` is the box's heading.
+- `MapRaster.Paint(cut, region, px, extra)` paints a region of the shared Rome map (streets, buildings, open ground, a game's laid plots) into a `MapPicture`; `MapPanel.ToTexture` makes its texture once. `MapPanel(false)` is the small map (a square of `Span` metres around the walker, upper right, under the compass), `MapPanel(true)` the big one (the whole region, a scrim, a title). `Tick(picture, texture, at, yaw)` each frame, `Hide()` when not wanted; `Marks` paints the game's own marks with `MapPen`.
+- Ancient Empires' own minimap (`Rts/Uitk/MinimapView`, fog, layers, the overview's clicks) is not on `MapPanel` yet: that is the next step, with the runner's pictures.
