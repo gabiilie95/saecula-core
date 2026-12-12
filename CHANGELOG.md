@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.14.0 (2026-12-12)
+
+- The city crowd's rules (`Documentation~/CROWDS.md`), a new assembly `Saecula.Core.Crowds` (`Runtime/Crowds`): `CityCrowdRules` moved from Ancient Empires with its GUID and `Ancient.Rts` namespace kept (how many idling townspeople a city shows by population, hour, weather, contentment and winter; places, slots, weights, animation levels, who stands in a place). The drawing (`CityCrowds*.cs`) stays in Ancient Empires: it is built on its structures, teams and baked figures. Pure suite area `crowds`.
+
 ## 0.13.0 (2026-12-12)
 
 - Carrying (`Documentation~/ITEMS.md`, "Carrying"): container items (`ItemKind.Container`, `ItemDef.carryPlace` / `carryCells`) for purses, belt pouches, shoulder bags and packs. `CarryRule` counts one purse, two pouches, one shoulder bag and one pack, the roomiest of each. When a game sets `Inventory.Limited`, the bag gets a `Capacity` (base cells plus the containers), and `CanTake` / `TryAdd` refuse what doesn't fit. Off by default, so nothing changes until a game turns it on.

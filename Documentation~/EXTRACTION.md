@@ -9,7 +9,7 @@ Each step is one job: move the system here, switch Ancient Empires to it (its ow
 | 2c | **Pad reader and action map moved 2026-12-12 (0.10.0, `Documentation~/INPUT.md`).** | `Combat/PadInput.cs` | Over `IPadSource`: classic Input Manager or the new Input System. |
 | 3 | Characters (started 0.3.0: `KitPack`, `KitMeshes`): bodies, hair, townsfolk variety, tunics, Roman kit, character creator | Quaternius bodies, townsfolk and kit code, UITK creator | |
 | 3b | **Stealth rules moved 2026-12-12 (0.12.0, `Documentation~/STEALTH.md`)**: the meter, levels, noise and guard moods; the Spy class and the watcher world stay in each game | `Rts/Stealth.cs`, `Rts/Stealth.Distract.cs` (numbers) | |
-| 4 | Crowds | `Rts/CityCrowds*.cs`, `CityCrowdRules.cs` | |
+| 4 | Crowds (**rules moved 2026-12-12, 0.14.0, `Documentation~/CROWDS.md`; the drawing waits for a structure/team seam**) | `Rts/CityCrowds*.cs`, `CityCrowdRules.cs` | |
 | 5 | **Started 2026-12-12 (0.9.0, `Documentation~/BUILDINGS.md`): 22 Roman city models and 18 rooms are in the art package `com.saecula.buildings`, the reader and loader in `Runtime/Buildings`; the Blender scripts are still in Ancient Empires.** Roman city art and its Blender build scripts | `Art`, `tools/blender`, `MedKit` | Licences per piece in `THIRD_PARTY.md`. |
 | 6 | Hours lighting, atmosphere, fire and smoke | lighting code, `PackFx` | URP versions of the shaders. |
 | 7 | Saves with the save guard, accounts, launcher and release tools | `Saves`, `Accounts`, `tools/launcher`, `server` | |

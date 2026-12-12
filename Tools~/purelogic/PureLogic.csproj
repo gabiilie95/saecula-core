@@ -21,5 +21,7 @@
     <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/Items/**/*.cs;$(MSBuildThisFileDirectory)../../Runtime/Skills/**/*.cs;$(MSBuildThisFileDirectory)../../Runtime/Body/Data/Enums.cs" />
     <!-- the Spy's rules of being seen -->
     <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/Stealth/**/*.cs" />
+    <!-- the city crowd's counts -->
+    <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/Crowds/**/*.cs" />
   </ItemGroup>
 </Project>

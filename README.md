@@ -39,6 +39,7 @@ See `Documentation~/EXTRACTION.md`.
 - `Runtime/Input` (assembly `Saecula.Core.Input`): the pad reader and the action map over `IPadSource` (classic Input Manager by default, the new Input System through a game's own source) (`Documentation~/INPUT.md`).
 - `Runtime/Audio` (assembly `Saecula.Core.Audio`): the sound helpers (shuffler, rate limiter, music sums, camera sound sums) and the footsteps with their hooks (`Documentation~/AUDIO.md`).
 - `Runtime/Stealth` (assembly `Saecula.Core.Stealth`): the Spy's rules of being seen: detection meter, levels, noise, the guard's moods, the eye helper (`Documentation~/STEALTH.md`).
+- `Runtime/Crowds` (assembly `Saecula.Core.Crowds`): the city crowd's counts and places (`Documentation~/CROWDS.md`).
 - `Runtime/Settings/Pure`: `Switches`, `CoreWatch`, `CoreMarks`, the services shared code asks its game for.
 
 - `Runtime/Voice`: spoken lines' clips by key, and talking mouths on bodies with no face rig (`Documentation~/VOICES.md`).
