@@ -19,8 +19,11 @@ namespace Ancient.Rts
         public static int Shown;                      // (the tests read it)
         public static int Highlighted => sel;
 
-        // Shows one line. `choices` empty: one button `goLabel` calling `onGo`. `onSkip` null: no Skip button.
-        public static void Show(string who, string text, IList<string> choices, Action<int> onChoose, string goLabel, Action onGo, Action onSkip = null)
+        static readonly List<bool> live = new List<bool>();
+
+        // Shows one line. `choices` empty: one button `goLabel` calling `onGo`. `onSkip` null: no Skip button. `enabled` (0.17.0, optional): false greys
+        // that answer (a failed or unmet dialogue check, Saecula.Core.Dialogue): shown, never highlighted or taken.
+        public static void Show(string who, string text, IList<string> choices, Action<int> onChoose, string goLabel, Action onGo, Action onSkip = null, IList<bool> enabled = null)
         {
             var host = UitkHost.Instance ?? UitkHost.Ensure(UitkTheme.Faction);
             if (plate != null && gen != UitkHost.Generation) plate = null;          // (a new host: the old plate went with its tree)
@@ -40,7 +43,7 @@ namespace Ancient.Rts
             plate.style.display = DisplayStyle.Flex; plate.BringToFront();
             Lift(host);
 
-            body.Clear(); buttons.Clear(); acts.Clear(); goAct = null; sel = 0;
+            body.Clear(); buttons.Clear(); acts.Clear(); live.Clear(); goAct = null; sel = 0;
             body.Add(El.Title("talk.who", who ?? ""));
             var t = El.Text("talk.text", text ?? "");
             t.style.whiteSpace = WhiteSpace.Normal; t.style.fontSize = 15; t.style.marginBottom = 10; t.style.marginTop = 4;
@@ -50,8 +53,10 @@ namespace Ancient.Rts
             {
                 int index = k;
                 Action act = () => onChoose?.Invoke(index);
+                bool on = enabled == null || k >= enabled.Count || enabled[k];
                 var b = El.Btn("talk.choice." + k, (k + 1) + ".  " + choices[k], act);
-                Wrap(b); body.Add(b); buttons.Add(b); acts.Add(act);
+                Wrap(b); body.Add(b); buttons.Add(b); acts.Add(act); live.Add(on);
+                if (!on) { b.SetEnabled(false); b.style.opacity = 0.55f; }
             }
             var row = El.Row("talk.row"); row.style.justifyContent = Justify.SpaceBetween; row.style.marginTop = 6;
             if (n == 0)
@@ -63,6 +68,7 @@ namespace Ancient.Rts
             else row.Add(El.Dim("talk.hint", "Choose an answer."));
             if (onSkip != null) row.Add(El.Btn("talk.skip", "Skip", onSkip));
             body.Add(row);
+            sel = Math.Max(0, live.IndexOf(true));
             Highlight();
         }
 
@@ -71,16 +77,23 @@ namespace Ancient.Rts
             if (!IsUp) return;
             plate.style.display = DisplayStyle.None;
             UitkHost.PadWanted = Math.Max(0, UitkHost.PadWanted - 1);
-            buttons.Clear(); acts.Clear(); goAct = null;
+            buttons.Clear(); acts.Clear(); live.Clear(); goAct = null;
         }
 
         // The keyboard or the pad: move the highlight among the answers (+1 down, -1 up), take the highlighted answer (or go on), take answer `k` (0-based).
-        public static void Move(int d) { if (buttons.Count == 0) return; sel = ((sel + d) % buttons.Count + buttons.Count) % buttons.Count; Highlight(); }
-        public static void Take() { if (buttons.Count > 0) acts[Mathf.Clamp(sel, 0, buttons.Count - 1)](); else goAct?.Invoke(); }
-        public static void Take(int k) { if (k >= 0 && k < acts.Count) acts[k](); }
+        public static void Move(int d)
+        {
+            if (buttons.Count == 0 || !live.Contains(true)) return;
+            int n = buttons.Count;
+            do sel = ((sel + d) % n + n) % n; while (!live[sel]);
+            Highlight();
+        }
+        public static void Take() { if (buttons.Count > 0) Take(Mathf.Clamp(sel, 0, buttons.Count - 1)); else goAct?.Invoke(); }
+        public static void Take(int k) { if (k >= 0 && k < acts.Count && live[k]) acts[k](); }
+        public static bool Enabled(int k) => k >= 0 && k < live.Count && live[k];
         public static int Choices => buttons.Count;
 
-        public static void Forget() { plate = null; body = null; buttons.Clear(); acts.Clear(); goAct = null; }
+        public static void Forget() { plate = null; body = null; buttons.Clear(); acts.Clear(); live.Clear(); goAct = null; }
 
         static void Highlight() { for (int i = 0; i < buttons.Count; i++) El.SetOn(buttons[i], i == sel); }
 

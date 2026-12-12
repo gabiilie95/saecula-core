@@ -42,6 +42,7 @@ See `Documentation~/EXTRACTION.md`.
 - `Runtime/Crowds` (assembly `Saecula.Core.Crowds`): the city crowd's counts and places (`Documentation~/CROWDS.md`).
 - `Runtime/Survival` (assembly `Saecula.Core.Survival`): the leader's needs (fed, rested, wounds) and the gear's wear (`Documentation~/SURVIVAL.md`).
 - `Runtime/Day` (assembly `Saecula.Core.Day`): the day's clock rules, the sun's path and the light by hour, and a clock and light rig for a game with no weather (`Documentation~/DAY.md`).
+- `Runtime/Dialogue` (assembly `Saecula.Core.Dialogue`, no engine): gated answers and visible skill checks in conversations, failed-check locks, regard and fear per faction (`Documentation~/DIALOGUE.md`).
 - `Runtime/Settings/Pure`: `Switches`, `CoreWatch`, `CoreMarks`, the services shared code asks its game for.
 
 - `Runtime/Voice`: spoken lines' clips by key, and talking mouths on bodies with no face rig (`Documentation~/VOICES.md`).

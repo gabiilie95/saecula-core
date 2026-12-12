@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.17.0 (2026-12-12)
+
+- Dialogue checks (`Documentation~/DIALOGUE.md`), a new engine-free assembly `Saecula.Core.Dialogue` (`Runtime/Dialogue/Pure`), on New Vegas' mechanics with this package's own words and look (owner decided 2026-12-12): `TalkGate` on any answer (hidden needs on skills, items, coins, flags, quest stages and standing; a visible check that is a fixed threshold, `[Talk 6]` or `[Talk 4/6]` when short; a fail line; pass and fail effects; once-only; a failed check locked with that person, or open again once the stat has risen), `ITalkWorld` (what a game answers and applies), `TalkRules` (view, take, authoring problems), `TalkMemory` (failed, passed and taken answers per person, saved as plain lines) and `Standing` (regard and fear per faction, with labels).
+- `TalkPlate.Show` takes an optional `enabled` list: a greyed answer (a failed or unmet check) is shown but never highlighted or taken; `TalkPlate.Enabled(k)`.
+- Pure suite areas `dialogue` and `standing`.
+
 ## 0.16.0 (2026-12-12)
 
 - The shared day (`Documentation~/DAY.md`), a new assembly `Saecula.Core.Day` (`Runtime/Day`): `ClockRules` (the day's pace, the sun's height, the uneven clock), `HoursLight` (dusk and dawn over a wide band, the moon's fill) and `LightBalance` (the high sun a little lower) moved from Ancient Empires with GUIDs and the `Ancient.Rts` namespace kept (their switches read through `Switches`).
