@@ -44,8 +44,19 @@ namespace Saecula.Core.Map
         public double MinX, MaxX, MinZ, MaxZ;
         public int Year;
         public Dictionary<string, object> Src;        // anything the game that owns the region keeps with it (the hub's start, title, era)
+        // A region may be the union of several rectangles ("parts", each [minX, maxX, minZ, maxZ]; 0.29.0): the Forum and the Subura are walked as one
+        // place, but the Velia and the Carinae between them on the bounding box are not built. Bounds are then the parts' bounding box. Empty: one rectangle.
+        public readonly List<double[]> Parts = new List<double[]>();
 
-        public bool Contains(double x, double z) => x >= MinX && x <= MaxX && z >= MinZ && z <= MaxZ;
+        public bool InBox(double x, double z) => x >= MinX && x <= MaxX && z >= MinZ && z <= MaxZ;
+
+        public bool Contains(double x, double z)
+        {
+            if (!InBox(x, z)) return false;
+            if (Parts.Count == 0) return true;
+            foreach (var p in Parts) if (x >= p[0] && x <= p[1] && z >= p[2] && z <= p[3]) return true;
+            return false;
+        }
     }
 
     public static class MapYears
@@ -96,7 +107,14 @@ namespace Saecula.Core.Map
                 var d = (Dictionary<string, object>)o;
                 var b = MiniJson.Nums(d, "bounds");
                 if (b.Length != 4) throw new FormatException("RomeMap: region " + MiniJson.Text(d, "id") + " needs bounds [minX, maxX, minZ, maxZ]");
-                m.Regions.Add(new MapRegion { Id = MiniJson.Text(d, "id"), Name = MiniJson.Text(d, "name"), MinX = b[0], MaxX = b[1], MinZ = b[2], MaxZ = b[3], Year = (int)MiniJson.Num(d, "year"), Src = MiniJson.Obj(d, "src") });
+                var r = new MapRegion { Id = MiniJson.Text(d, "id"), Name = MiniJson.Text(d, "name"), MinX = b[0], MaxX = b[1], MinZ = b[2], MaxZ = b[3], Year = (int)MiniJson.Num(d, "year"), Src = MiniJson.Obj(d, "src") };
+                foreach (var po in MiniJson.List(d, "parts"))
+                {
+                    var pl = po as List<object>;
+                    if (pl == null || pl.Count != 4) throw new FormatException("RomeMap: region " + r.Id + " has a part that is not [minX, maxX, minZ, maxZ]");
+                    r.Parts.Add(new[] { Convert.ToDouble(pl[0]), Convert.ToDouble(pl[1]), Convert.ToDouble(pl[2]), Convert.ToDouble(pl[3]) });
+                }
+                m.Regions.Add(r);
             }
             return m;
         }

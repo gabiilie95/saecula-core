@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.29.0 (2026-12-12)
+
+- The Forum Romanum of 58 BC on the shared Rome map (Gabriel 12-12: "can we add the forum part of the map too?"; `Documentation~/FORUM.md`): 22 dated monuments (Comitium, Curia Hostilia, Rostra, Carcer, Temples of Concord, Saturn, Castor and Vesta, Basilicas Aemilia, Sempronia, Porcia and Opimia, Tabularium, Janus Geminus, Cloacina's shrine, Regia, House of the Vestals, Domus Publica, Fornix Fabianus, Puteal Libonis, Lacus Curtius, Marsyas), the square, and the Forum's streets (the Argiletum down to the square, the Via Sacra past the Regia, the Vici Tuscus and Iugarius, the Clivus Capitolinus). Each carries `built` and `gone`; `from` is held at 200 BC or later until Ancient Empires' hub moves onto the dated Forum (its own stage), so the hub's 210 BC cut is unchanged (`hubroundtrip`).
+- Regions made of parts: `MapRegion.Parts` (`"parts"` in the file, each `[minX, maxX, minZ, maxZ]`), `Contains` reads them, `InBox` is the bounding box. New region `subura-forum` (58 BC): the Forum and the Subura with the Esquiline fields as one walked place, joined where the Argiletum climbs out of the Forum. `RegionOutline.Edges`: the outer edge of a region as straight pieces with their outward normals, never the seam between parts (for walls that keep a player on built ground). Pure areas `forum`, `regionoutline`.
+
 ## 0.28.0 (2026-12-12)
 
 - Combat feel, part one (Gabriel 12-12 "Combat feel first"; `Documentation~/CONTROLS.md`, "Fighting (0.28.0)"): `ComboChain`, `LeaderPunch` and `Grace` moved from Ancient Empires into `Runtime/Controls/Fight` and `BlowPhase` and the blow clips' windows (`BlowClips`, from its `BodyVisuals`) into `Runtime/Body/Combat` (names, namespaces and the moved files' GUIDs kept). New: `OnFootFighter` behind `IOnFootFighter`, a walker's fists, light chain, heavy blow, guard and roll on Ancient Empires' rules and numbers (Subura's walker uses it; Ancient Empires' leader keeps its own controller for now). Pure suite area `fight`.

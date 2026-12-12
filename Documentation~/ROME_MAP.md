@@ -27,6 +27,7 @@ Gabriel, 2026-12-10: build the Subura's city map and use a part of it as Ancient
 | `hub-capena` | 210 BC | The hub plus the road to the Porta Capena on the real valley (x to 600, z to -340) |
 | `subura-slice` | 58 BC | Subura's vertical slice block (250 x 196 m on the Clivus Suburanus, the crossroads square, the popina) |
 | `subura` | 58 BC | The whole Subura: Argiletum, Clivus Suburanus to the Porta Esquilina, Vicus Patricius to the Porta Viminalis |
+| `subura-forum` | 58 BC | The Forum of 58 BC, the Argiletum, the Subura and the Esquiline fields as one walked place (two parts, 0.29.0; `Documentation~/FORUM.md`) |
 | `palatine`, `velabrum`, `forum-boarium`, `docks`, `circus` | 58 BC | Planned only |
 
 ## Ancient Empires' side (an Ancient Empires job, through its runner)
