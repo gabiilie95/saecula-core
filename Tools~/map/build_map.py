@@ -265,7 +265,7 @@ monument("forum-puteal", "puteal", "Puteal Libonis", 46, 94, 0, 2, 2, 1, -149, -
 # in the square
 monument("forum-lacus-curtius", "lacus", "Lacus Curtius", -20, 85, 0, 8, 6, 0.6, -600, -44,
          "the paved spot of the old pool where Curtius rode into the chasm: ATTESTED; the slab and its kerb about 9 x 6 m (Sulla's paving)")
-monument("forum-marsyas", "statue", "Statue of Marsyas, and the fig, olive and vine", -32, 96, 0, 3, 3, 3, -300, -44,
+monument("forum-marsyas", "statue", "Statue of Marsyas, and the fig, olive and vine", -32, 96, 0, 7, 7, 3, -300, -44,
          "the satyr's statue, the free cities' sign, beside the sacred fig, olive and vine in the middle of the Forum: ATTESTED (Pliny NH 15.78; the Plutei of Trajan show them)")
 
 # The Forum and the Subura walked as one place (Gabriel 2026-12-12, "walk straight in"): the Forum part and the Subura with the Esquiline fields, joined along
