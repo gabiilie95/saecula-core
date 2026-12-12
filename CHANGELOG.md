@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 (2026-12-12)
+
+- The shared sound helpers (`Documentation~/AUDIO.md`), a new assembly `Saecula.Core.Audio` (`Runtime/Audio`), moved from Ancient Empires with GUIDs, names and the `Ancient.Core` namespace kept: `Shuffler`, `RateLimiter` and `MusicMath` (`AudioPackLogic`), `PackKind` / `PackKinds` (`AudioPackKinds`), `CameraSoundRules`, and the footsteps, `Footfalls`.
+- `Footfalls` keeps Ancient Empires' sums in the same order; its rules with no engine are `FootfallRules` (`StepGround`, the heel test, the cone, the eight shared places, the ground choice). The game's side is `FootfallHooks`: `Voice` plays the heard heel, `Ground`, `OnIce`, `Heel` (the leader's nod, sound off) and `Load` (his weight). Unset, the footsteps are silent.
+- Pure suite area `audio`.
+
 ## 0.8.0 (2026-12-12)
 
 - The shared items (`Documentation~/ITEMS.md`), a new assembly `Saecula.Core.Items` (`Runtime/Items`), moved from Ancient Empires with GUIDs and names kept: the item row (`ItemDef`) and the price (`CostBundle`), the bag and what is worn (`Inventory`, its item bar, `ItemBag`), giving a piece by key (`ItemGrant`), the effect rows and their book (`ItemEffect`, `ItemUse`, `ItemTuning`, `EffectBook`) and the barter sum (`ShopBarter`).

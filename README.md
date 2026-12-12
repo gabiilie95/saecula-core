@@ -35,6 +35,7 @@ See `Documentation~/EXTRACTION.md`.
 - `Runtime/UI` (assembly `Saecula.Core.UI`) and `Runtime/Resources/Uitk`: the UI Toolkit kit (host, theme and style sheets, windows, builders, conversation plate) and `UitkHooks`, what a game answers (`Documentation~/UI.md`).
 - `Runtime/Items` (assembly `Saecula.Core.Items`): the bag, what is worn, the item bar, item effects, barter, and `ItemCatalog`, where a game hands over its items (`Documentation~/ITEMS.md`).
 - `Runtime/Skills` (assembly `Saecula.Core.Skills`): skills learned by doing over a per-game table: curve, perks, training, ledger (`Documentation~/SKILLS.md`).
+- `Runtime/Audio` (assembly `Saecula.Core.Audio`): the sound helpers (shuffler, rate limiter, music sums, camera sound sums) and the footsteps with their hooks (`Documentation~/AUDIO.md`).
 - `Runtime/Settings/Pure`: `Switches`, `CoreWatch`, `CoreMarks`, the services shared code asks its game for.
 
 - `Runtime/Voice`: spoken lines' clips by key, and talking mouths on bodies with no face rig (`Documentation~/VOICES.md`).
