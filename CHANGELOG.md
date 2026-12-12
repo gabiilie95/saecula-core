@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0 (2026-12-12)
+
+- The shared survival rules (`Documentation~/SURVIVAL.md`), a new assembly `Saecula.Core.Survival` (`Runtime/Survival`), moved from Ancient Empires with GUIDs, names and the `Ancient.Survival` namespace kept: `SurvivalTuning` (every number), `LeaderNeeds` (fed, rested, wounds, and what they do to stamina, sprint and health) and `GearWear` (the condition of each worn piece, what it gives, saving it).
+- `ISurvivalBinding`: what a game hooks the needs up to (Ancient Empires: its director's binding to the founder's body). The smith's sums moved too (`ToolsFor`, `ToolsNeeded`, `Mend`); who pays stays the game's. `GearWear` finds saved spare pieces through `ItemCatalog`.
+- Pure suite areas `survival` and `gearwear`.
+
 ## 0.13.0 (2026-12-12)
 
 - Carrying (`Documentation~/ITEMS.md`, "Carrying"): container items (`ItemKind.Container`, `ItemDef.carryPlace` / `carryCells`) for purses, belt pouches, shoulder bags and packs. `CarryRule` counts one purse, two pouches, one shoulder bag and one pack, the roomiest of each. When a game sets `Inventory.Limited`, the bag gets a `Capacity` (base cells plus the containers), and `CanTake` / `TryAdd` refuse what doesn't fit. Off by default, so nothing changes until a game turns it on.

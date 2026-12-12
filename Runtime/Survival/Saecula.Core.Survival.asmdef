@@ -1,0 +1,14 @@
+{
+    "name": "Saecula.Core.Survival",
+    "rootNamespace": "",
+    "references": ["Saecula.Core", "Saecula.Core.Body", "Saecula.Core.Items"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
