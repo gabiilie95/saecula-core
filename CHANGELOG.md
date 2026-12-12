@@ -1,8 +1,12 @@
 # Changelog
 
-## 0.23.0 (2026-12-12)
+## 0.24.0 (2026-12-12)
 
 - Jigsaw bag with drag and drop and weight (`Documentation~/ITEMS.md`, "The jigsaw bag"): `BagGrid` (UI Toolkit, `Runtime/UI`, game-free; hooks `OnClick`, `OnMoved`, `Label`, `Icon`, `Tip`; R/Space/wheel turns a piece, right button or Shift splits one off), `BagLayout` (regions for the body and each carried container, first-fit placement with turning, `Sync` over the unchanged cell list), `ItemShape` (`ItemDef.shapeW/shapeH/weight`, defaults by kind and slot), `BagWeight` (limit, load, walking-speed factor), `BagGridRules` (plain linear grid). `Saecula.Core.UI` now references `Saecula.Core.Items`. Pure areas `baggrid`, `jigsaw`; no save format change.
+
+## 0.23.0 (2026-12-12)
+
+- The rest of the on-foot locomotion is shared (Gabriel 12-12: "share full locomotion system between the 2"; `Documentation~/CONTROLS.md`, "Locomotion"): the crouch and the eight-way sneak, the vault, the short and long climb, the step up a kerb and the controlled drop, the jump's clips (the MoCap set's takeoff, air and landing, else the plain Mixamo jump), the landing weight by the drop and the hill underfoot. Moved from Ancient Empires with names, namespaces and GUIDs kept where a file moved whole: `Traverse/TraversalRules.cs` (`Ancient.Rts`), `Traverse/CrouchTap.cs` (`Ancient.Combat`); new from its partials, same casts and sums in the same order: `Rules/LandDrop.cs`, `World/LedgeProbe.cs`, `World/TraverseMove.cs`, `World/CrouchState.cs`, `World/JumpClips.cs`, `World/SlopeMeter.cs`, the world hooks `World/OnFootWorld.cs`, and `World/OnFootTraverser.cs`, the whole of it for a walker driven by `OnFootMotor` (Subura). `OnFootMotor.paceMult` (1 by default). `Saecula.Core.Controls` now references `Saecula.Core.Stealth` (the crouch's sight numbers). Pure suite area `traverse`; `Runtime/Controls/World` is engine code and left out of the pure suite.
 
 ## 0.22.0 (2026-12-12)
 

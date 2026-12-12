@@ -31,7 +31,7 @@ Moved from Ancient Empires on 2026-12-12 with GUIDs, names and namespaces kept (
   - `CanTake` / `TryAdd` refuse what doesn't fit. `Add` always adds, so a story reward is never lost; past the limit the bag is `Over`.
 - Each game supplies its own containers, true to each people and age. Examples: the Roman crumena (purse) and loculus (the legionary's leather satchel); the sarcina on its furca from the Marian reforms onward; the Greek pera (shoulder bag); Celtic and Dacian belt pouches with bronze fittings; the medieval purse, scrip and knapsack.
 
-## The jigsaw bag (0.23.0)
+## The jigsaw bag (0.24.0)
 
 Pieces have a shape and a weight, and the bag is rectangular regions you fit them into (as in Resident Evil's case). `Runtime/UI/BagGrid.cs` draws and moves it on the UI Toolkit kit (both games); the rules are plain C# with pure areas `baggrid` and `jigsaw`.
 

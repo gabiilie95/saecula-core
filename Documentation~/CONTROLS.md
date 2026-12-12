@@ -20,6 +20,27 @@ The paces (`LeaderPaces`), the melee timing (`MeleeFeel`, `SprintEase`, `BlowTem
 - **Ancient Empires**: `CommanderController` keeps its `Update` (blows, guard, mount, ladders, swimming, the wire) and holds one of each part; its keyboard source (`LocalFounderInput`) still reads its own `GameInput`. Moving the parts changed no number: its pure area `onfootcontrols` runs the old sums against the shared ones on random inputs.
 - **Subura**: the player is an `OnFootMotor` fed by an `IOnFootInput` that reads the Input System; the motor's legs and lean go to the shared body (`HumanoidBody.legsFollow`, `leanForward`, `leanSide`).
 
+## Locomotion (0.23.0)
+
+Gabriel, 2026-12-12: "I see crouching and vaulting are still not in, can we share full locomotion system between the 2?" The rest of the leader's movement on foot moved here, so both games crouch, climb, vault and jump alike by construction.
+
+| File | What | Came from |
+|---|---|---|
+| `Traverse/TraversalRules.cs` | which ledge is vaulted, climbed (1 m / 2 m clip) or refused; the carried path; the crouch's pace, camera drop and sight numbers | Ancient Empires `Rts/TraversalRules.cs` (GUID kept) |
+| `Traverse/CrouchTap.cs` | Ctrl as a tap (Ancient Empires' Ctrl is also a modifier) | Ancient Empires `Combat/CrouchTap.cs` (GUID kept) |
+| `Rules/LandDrop.cs` | the landing by the drop's height: soft, hard (0.25 s), stumble (0.6 s) | `CommanderController.LandWeight` |
+| `World/OnFootWorld.cs` | the game's world for the casts: terrain height, water, bridge decks, who is a person (all optional) | new |
+| `World/LedgeProbe.cs` | the casts: a ledge or a wall ahead (vault, climb, refusal), a kerb to step up, an edge to drop off | `CommanderController.Traversal` + `.AnimSwaps` |
+| `World/TraverseMove.cs` | the move under way: clip (the pack's vault where it has one), seconds, the body carried along the path | the same |
+| `World/CrouchState.cs` | the crouch: down and up clips, the idle crouch, the creep, the eight sneak loops | the same |
+| `World/JumpClips.cs` | the jump's clips: MoCap set's takeoff / air / landing by gait and foot, else the plain Mixamo jump | `CommanderController.MocapJump`, `BodyVisuals.PlayJump` |
+| `World/SlopeMeter.cs` | the hill underfoot (lean, stride, pace) | `CommanderController.Slope` |
+| `World/OnFootTraverser.cs` | all of the above for a walker on `OnFootMotor` and a CharacterController (Subura): `Tick` before the motor, `JumpBegin`/`JumpTick`, `NoteGround`/`Landed`, `Late` | new, from the parts |
+
+- **Ancient Empires** keeps its partials (the key, the guard and blows folded away, the prompt, the sound, its camera) and calls the parts; nothing changed in its numbers. It sets `OnFootWorld`'s hooks in `Core/CoreHostRts.cs`.
+- **Subura**'s walker (`Player/TempWalker.cs`) holds one `OnFootTraverser`; `SUBURA_SHARED_TRAVERSAL=0` turns it off.
+- Still in Ancient Empires: ladders and swimming (stage 2 of `docs/plans/shared-onfoot.md` there), the roll, the mount.
+
 ## Not here yet
 
 The blow machine (light, heavy, guard, roll, combo, hit pause) is still in `CommanderController`: it is tied to Ancient Empires' `Combatant`, `Health` and items. It moves when Subura gets fighting, behind a `IOnFootFighter` contract like `OnFootHost`.

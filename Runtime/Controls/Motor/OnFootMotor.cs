@@ -16,6 +16,7 @@ namespace Saecula.Core.Controls
         public float sprintSpeed = LeaderPaces.On ? LeaderPaces.Burst : LeaderPaces.OldSprint;
         public float gearSpeedMult = 1f;
         public bool walking;                                      // the walk key's state (toggled by FounderButtons.Walk)
+        public float paceMult = 1f;                               // the game's other slowings this frame (OnFootTraverser.PaceMult: a crouch's creep, a hill); 1 for none
 
         public Vector3 Velocity;                                  // flat, metres a second
         public float Yaw;                                         // the way he faces, degrees
@@ -65,6 +66,7 @@ namespace Saecula.Core.Controls
             if (!i.typing && i.Pressed(FounderButtons.Walk)) walking = !walking;
             Vector3 dir = busy || i.typing ? Vector3.zero : WishDir(i.move, i.lookYaw);
             float speed = AskedPace(dir, i, dt, mocap, mocapRun, mocapBuildUp);
+            if (paceMult != 1f) speed *= paceMult;
 
             if (LeaderInertia.On)
             {

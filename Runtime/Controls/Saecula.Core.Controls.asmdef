@@ -1,7 +1,7 @@
 {
     "name": "Saecula.Core.Controls",
     "rootNamespace": "",
-    "references": ["Saecula.Core", "Saecula.Core.Body"],
+    "references": ["Saecula.Core", "Saecula.Core.Body", "Saecula.Core.Stealth"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
