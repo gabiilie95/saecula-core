@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.9.0 (2026-12-12)
+
+- Shared buildings (`Documentation~/BUILDINGS.md`), a new assembly `Saecula.Core.Buildings` (`Runtime/Buildings`). The art itself lives in its own package, `com.saecula.buildings` (repo `saecula-buildings`, Gabriel's choice, like the clips): 22 Roman city models and 18 hand-made rooms moved from Ancient Empires with their GUIDs.
+  - `BuildingManifest` and `InteriorSidecar` read a model's manifest and an interior's sidecar without the engine (bounds, door, solids; rooms, doorways, collision boxes, lights, the places people use).
+  - `MeshCut` opens a doorway through a model's closed wall (the same sums as Ancient Empires' doorway cut, on plain arrays).
+  - `BuildingLibrary` (the list in the art package's `Resources/SaeculaBuildings/Library.asset`) and `BuildingPiece.Build`: one call stands a building in a game's world with its atlas on the game's own lit material, colliders, and its room with lamps. Ancient Empires keeps its own loader; Subura uses this one.
+- Pure suite area `buildings` (the tavern's manifest and room as fixtures).
+
 ## 0.8.0 (2026-12-12)
 
 - The shared items (`Documentation~/ITEMS.md`), a new assembly `Saecula.Core.Items` (`Runtime/Items`), moved from Ancient Empires with GUIDs and names kept: the item row (`ItemDef`) and the price (`CostBundle`), the bag and what is worn (`Inventory`, its item bar, `ItemBag`), giving a piece by key (`ItemGrant`), the effect rows and their book (`ItemEffect`, `ItemUse`, `ItemTuning`, `EffectBook`) and the barter sum (`ShopBarter`).

@@ -1,0 +1,257 @@
+{
+ "age": "ancient",
+ "atlas": {
+  "asked": 512,
+  "bytes": 3408835,
+  "file": "RomanTavern_atlas.png",
+  "sha1": "f65a1121b3b7da917286d4fb2782e30f38b8c059",
+  "size": 2048,
+  "surface_m2": 808.0,
+  "texels_per_m": 44.93
+ },
+ "bake_ids": [
+  "brick",
+  "bronze",
+  "dark",
+  "door",
+  "earth",
+  "eaves",
+  "leaf",
+  "oak",
+  "ochre",
+  "paving",
+  "red",
+  "soffit_x",
+  "stucco",
+  "terracotta",
+  "tile_x",
+  "tile_y",
+  "timber",
+  "travertine",
+  "tufa"
+ ],
+ "body_footprint": [
+  9.05,
+  10.6
+ ],
+ "bounds": {
+  "centre": [
+   0.075,
+   3.9378,
+   0.8913
+  ],
+  "max": [
+   4.6,
+   7.8757,
+   6.7825
+  ],
+  "min": [
+   -4.45,
+   0.0,
+   -5.0
+  ],
+  "size": [
+   9.05,
+   7.88,
+   11.78
+  ]
+ },
+ "door": {
+  "floor": 0.0,
+  "height": 2.6,
+  "position": [
+   -2.2,
+   0.0,
+   5.0
+  ],
+  "width": 1.9
+ },
+ "fbx": "RomanTavern.fbx",
+ "footprint": [
+  9.05,
+  11.78
+ ],
+ "generator": {
+  "args": [],
+  "blender": "5.2.5 LTS",
+  "code_hash": "c4d3be95656198fb",
+  "files": [
+   "tools/blender/buildings/bld_fid5.py",
+   "tools/blender/buildings/bld_fid6.py",
+   "tools/blender/buildings/bld_lib.py",
+   "tools/blender/buildings/bld_ops.py",
+   "tools/blender/buildings/bld_profile.py",
+   "tools/blender/buildings/interior_lib.py",
+   "tools/blender/buildings/kit_work.py",
+   "tools/blender/buildings/parts.py",
+   "tools/blender/buildings/roman_tavern.py",
+   "tools/blender/buildings/tex_scans.py"
+  ],
+  "mode": "legacy",
+  "profile": "rome",
+  "profile_hash": "5c26b29b68e688f1",
+  "script": "tools/blender/buildings/roman_tavern.py"
+ },
+ "geometry_hash": "a9d7bf3dad8a0b16",
+ "interior": false,
+ "key": "RomanTavern",
+ "manifest": 1,
+ "markers": [
+  {
+   "name": "DoorMarker",
+   "position": [
+    -2.2,
+    0.0,
+    5.0
+   ],
+   "props": {
+    "door_height": 2.6,
+    "door_width": 1.9,
+    "floor_height": 0.0,
+    "front": "Blender +Y = Unity +Z"
+   },
+   "size": [
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  {
+   "name": "RoomBox",
+   "position": [
+    0.0,
+    1.72,
+    2.0
+   ],
+   "props": {
+    "size_x": 7.2,
+    "size_y": 5.2,
+    "size_z": 3.2,
+    "unity_size_x": 7.2,
+    "unity_size_y": 3.2,
+    "unity_size_z": 5.2
+   },
+   "size": [
+    7.2,
+    3.2,
+    5.2
+   ]
+  },
+  {
+   "name": "Solid_House",
+   "position": [
+    0.0,
+    3.27,
+    2.0
+   ],
+   "props": {
+    "unity_size_x": 8.0,
+    "unity_size_y": 6.3,
+    "unity_size_z": 6.0
+   },
+   "size": [
+    8.0,
+    6.3,
+    6.0
+   ]
+  }
+ ],
+ "parts": {
+  "Body": {
+   "max": [
+    4.6,
+    7.7557,
+    5.6
+   ],
+   "min": [
+    -4.45,
+    0.0,
+    -5.0
+   ],
+   "triangles": 130
+  },
+  "Details": {
+   "max": [
+    4.6,
+    7.7557,
+    6.7082
+   ],
+   "min": [
+    -4.45,
+    0.0,
+    -5.0
+   ],
+   "triangles": 1899
+  },
+  "Roof": {
+   "max": [
+    4.57,
+    7.8757,
+    6.7825
+   ],
+   "min": [
+    -4.45,
+    0.12,
+    -4.85
+   ],
+   "triangles": 3584
+  }
+ },
+ "people": "rome",
+ "scan_roles": {
+  "brick": "Bricks101",
+  "door": "medieval_wood",
+  "earth": "dry_mud_field_001",
+  "oak": "rough_wood",
+  "ochre": "Plaster001",
+  "paving": "Plaster001",
+  "red": "Plaster001",
+  "soffit_x": "weathered_planks",
+  "stucco": "Plaster001",
+  "terracotta": "Plaster001",
+  "tile_x": "roof_09",
+  "tile_y": "roof_09",
+  "timber": "medieval_wood",
+  "travertine": "Plaster001",
+  "tufa": "Rock030"
+ },
+ "table": {
+  "centre": [
+   -0.08,
+   -0.89
+  ],
+  "flip": true,
+  "plot": [
+   9.1,
+   7.9,
+   11.8
+  ],
+  "room": {
+   "d": 5.2,
+   "doorH": 2.6,
+   "doorW": 1.9,
+   "doorX": -2.28,
+   "doorZ": 4.11,
+   "floor": 0.12,
+   "h": 3.2,
+   "marker": "DoorMarker",
+   "w": 7.2,
+   "x": -0.08,
+   "z": 1.11
+  },
+  "solids": [
+   {
+    "name": "House",
+    "values": [
+     -0.08,
+     1.11,
+     8.0,
+     6.0,
+     6.42
+    ]
+   }
+  ]
+ },
+ "tier": null,
+ "triangles": 5613
+}

@@ -1,0 +1,1079 @@
+{
+ "building": "RomanTavern",
+ "exterior": "RomanTavern.fbx",
+ "interior": "romantavern_interior.fbx",
+ "atlas": "romantavern_interior_atlas.png",
+ "triangles": 2277,
+ "people": "Rome",
+ "frame": "Unity after import: origin = the exterior's origin (the footprint centre on the ground), +Z the street, +Y up, metres; if the importer mirrors X, mirror these x values the same way (check: the Hearth object's position below)",
+ "floor_y": 0.15,
+ "wall_thickness": {
+  "outer": 0.4,
+  "inner": 0.25
+ },
+ "hide_for_camera": [
+  "Ceiling"
+ ],
+ "hide_for_plan": [
+  "Ceiling",
+  "Beams"
+ ],
+ "rooms": [
+  {
+   "name": "Popina",
+   "min": [
+    -3.6,
+    0.15,
+    1.575
+   ],
+   "max": [
+    3.6,
+    3.3,
+    4.6
+   ],
+   "note": "the popina: the keeper behind the street counter, the hearth, a table and benches, jars; the tablet of the band's dead on the west wall"
+  },
+  {
+   "name": "Lodging",
+   "min": [
+    -3.6,
+    0.15,
+    -0.6
+   ],
+   "max": [
+    3.6,
+    3.3,
+    1.575
+   ],
+   "note": "the lodging room: three bunks of two along the back wall, the shields and the chest; where a band of hired men sleeps"
+  }
+ ],
+ "doorways": [
+  {
+   "name": "Door_Street",
+   "centre": [
+    -2.2,
+    1.45,
+    4.8
+   ],
+   "size": [
+    1.9,
+    2.6,
+    0.4
+   ],
+   "run": "x",
+   "rooms": [
+    "street",
+    "Popina"
+   ],
+   "exterior": true,
+   "note": "the exterior draws its timber leaf 1.9 x 2.6 in this opening (no collision); the exterior is cut for it"
+  },
+  {
+   "name": "Door_Lodging",
+   "centre": [
+    2.9,
+    1.35,
+    1.45
+   ],
+   "size": [
+    1.3,
+    2.4,
+    0.25
+   ],
+   "run": "x",
+   "rooms": [
+    "Popina",
+    "Lodging"
+   ],
+   "exterior": false,
+   "note": "the lodging room's doorway behind the bar: a curtain, no leaf"
+  }
+ ],
+ "windows": [
+  {
+   "name": "Bar_Street",
+   "centre": [
+    1.9,
+    2.095,
+    4.8
+   ],
+   "size": [
+    2.8,
+    2.05,
+    0.4
+   ],
+   "run": "x",
+   "rooms": []
+  },
+  {
+   "name": "Bar_Side",
+   "centre": [
+    3.8,
+    2.095,
+    3.3
+   ],
+   "size": [
+    0.4,
+    2.05,
+    2.4
+   ],
+   "run": "z",
+   "rooms": []
+  }
+ ],
+ "niches": [],
+ "wall_colliders": [
+  {
+   "centre": [
+    -3.575,
+    1.725,
+    4.8
+   ],
+   "size": [
+    0.85,
+    3.15,
+    0.4
+   ]
+  },
+  {
+   "centre": [
+    -0.375,
+    1.725,
+    4.8
+   ],
+   "size": [
+    1.75,
+    3.15,
+    0.4
+   ]
+  },
+  {
+   "centre": [
+    3.65,
+    1.725,
+    4.8
+   ],
+   "size": [
+    0.7,
+    3.15,
+    0.4
+   ]
+  },
+  {
+   "centre": [
+    -2.2,
+    3.025,
+    4.8
+   ],
+   "size": [
+    1.9,
+    0.55,
+    0.4
+   ]
+  },
+  {
+   "centre": [
+    1.9,
+    3.21,
+    4.8
+   ],
+   "size": [
+    2.8,
+    0.18,
+    0.4
+   ]
+  },
+  {
+   "centre": [
+    1.9,
+    0.61,
+    4.8
+   ],
+   "size": [
+    2.8,
+    0.92,
+    0.4
+   ]
+  },
+  {
+   "centre": [
+    0.0,
+    1.725,
+    -0.8
+   ],
+   "size": [
+    8.0,
+    3.15,
+    0.4
+   ]
+  },
+  {
+   "centre": [
+    -3.8,
+    1.725,
+    2.0
+   ],
+   "size": [
+    0.4,
+    3.15,
+    5.2
+   ]
+  },
+  {
+   "centre": [
+    3.8,
+    1.725,
+    0.75
+   ],
+   "size": [
+    0.4,
+    3.15,
+    2.7
+   ]
+  },
+  {
+   "centre": [
+    3.8,
+    1.725,
+    4.55
+   ],
+   "size": [
+    0.4,
+    3.15,
+    0.1
+   ]
+  },
+  {
+   "centre": [
+    3.8,
+    3.21,
+    3.3
+   ],
+   "size": [
+    0.4,
+    0.18,
+    2.4
+   ]
+  },
+  {
+   "centre": [
+    3.8,
+    0.61,
+    3.3
+   ],
+   "size": [
+    0.4,
+    0.92,
+    2.4
+   ]
+  },
+  {
+   "centre": [
+    -0.675,
+    1.725,
+    1.45
+   ],
+   "size": [
+    5.85,
+    3.15,
+    0.25
+   ]
+  },
+  {
+   "centre": [
+    3.575,
+    1.725,
+    1.45
+   ],
+   "size": [
+    0.05,
+    3.15,
+    0.25
+   ]
+  },
+  {
+   "centre": [
+    2.9,
+    2.925,
+    1.45
+   ],
+   "size": [
+    1.3,
+    0.75,
+    0.25
+   ]
+  }
+ ],
+ "stairs": [],
+ "shells": [
+  {
+   "name": "Walls",
+   "triangles": 110
+  },
+  {
+   "name": "Floor",
+   "triangles": 6
+  },
+  {
+   "name": "Ceiling",
+   "triangles": 2
+  },
+  {
+   "name": "Beams",
+   "triangles": 60
+  }
+ ],
+ "objects": [
+  {
+   "name": "Bar",
+   "kind": "spot",
+   "pos": [
+    1.9,
+    0.15,
+    4.6
+   ],
+   "yaw": 0.0,
+   "triangles": 0,
+   "colliders": []
+  },
+  {
+   "name": "Hearth",
+   "kind": "hearth",
+   "pos": [
+    0.1,
+    0.15,
+    1.95
+   ],
+   "yaw": 180.0,
+   "triangles": 224,
+   "colliders": [
+    {
+     "centre": [
+      0.1,
+      0.675,
+      1.95
+     ],
+     "size": [
+      1.3,
+      1.05,
+      0.75
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Table",
+   "kind": "table",
+   "pos": [
+    -1.9,
+    0.15,
+    1.935
+   ],
+   "yaw": 180.0,
+   "triangles": 44,
+   "colliders": [
+    {
+     "centre": [
+      -1.9,
+      0.525,
+      1.935
+     ],
+     "size": [
+      1.6,
+      0.75,
+      0.7
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bench",
+   "kind": "bench",
+   "pos": [
+    -1.9,
+    0.15,
+    2.625
+   ],
+   "yaw": 0.0,
+   "triangles": 28,
+   "colliders": [
+    {
+     "centre": [
+      -1.9,
+      0.375,
+      2.625
+     ],
+     "size": [
+      1.6,
+      0.45,
+      0.34
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Lamp_Table",
+   "kind": "oil_lamp",
+   "pos": [
+    -1.5,
+    0.9,
+    1.875
+   ],
+   "yaw": 0.0,
+   "triangles": 42,
+   "colliders": []
+  },
+  {
+   "name": "Rack",
+   "kind": "amphora_row",
+   "pos": [
+    1.48,
+    0.15,
+    1.775
+   ],
+   "yaw": 180.0,
+   "triangles": 111,
+   "colliders": [
+    {
+     "centre": [
+      1.48,
+      0.625,
+      1.775
+     ],
+     "size": [
+      1.26,
+      0.95,
+      0.4
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Dolium",
+   "kind": "dolium",
+   "pos": [
+    3.2,
+    0.15,
+    4.2
+   ],
+   "yaw": 0.0,
+   "triangles": 76,
+   "colliders": [
+    {
+     "centre": [
+      3.2,
+      0.65,
+      4.2
+     ],
+     "size": [
+      0.68,
+      1.0,
+      0.68
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Memorial",
+   "kind": "spot",
+   "pos": [
+    -3.2,
+    0.15,
+    2.6
+   ],
+   "yaw": -90.0,
+   "triangles": 0,
+   "colliders": []
+  },
+  {
+   "name": "Candelabrum",
+   "kind": "candelabrum",
+   "pos": [
+    0.0,
+    0.15,
+    4.4
+   ],
+   "yaw": 0.0,
+   "triangles": 84,
+   "colliders": [
+    {
+     "centre": [
+      0.0,
+      0.9,
+      4.4
+     ],
+     "size": [
+      0.3,
+      1.5,
+      0.3
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Hams",
+   "kind": "carnarium",
+   "pos": [
+    -1.9,
+    0.15,
+    1.695
+   ],
+   "yaw": 180.0,
+   "triangles": 574,
+   "colliders": []
+  },
+  {
+   "name": "Board_Cups",
+   "kind": "wall_board",
+   "pos": [
+    1.48,
+    1.9,
+    1.575
+   ],
+   "yaw": 180.0,
+   "triangles": 118,
+   "colliders": []
+  },
+  {
+   "name": "Stool",
+   "kind": "stool",
+   "pos": [
+    -3.05,
+    0.15,
+    2.025
+   ],
+   "yaw": 0.0,
+   "triangles": 28,
+   "colliders": [
+    {
+     "centre": [
+      -3.05,
+      0.375,
+      2.025
+     ],
+     "size": [
+      0.42,
+      0.45,
+      0.42
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Baskets",
+   "kind": "basket_row",
+   "pos": [
+    -3.3,
+    0.15,
+    3.75
+   ],
+   "yaw": 90.0,
+   "triangles": 56,
+   "colliders": [
+    {
+     "centre": [
+      -3.3,
+      0.4,
+      3.75
+     ],
+     "size": [
+      0.52,
+      0.5,
+      1.12
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Amphora_Hearth",
+   "kind": "amphora",
+   "pos": [
+    -0.82,
+    0.15,
+    1.825
+   ],
+   "yaw": 0.0,
+   "triangles": 44,
+   "colliders": [
+    {
+     "centre": [
+      -0.82,
+      0.625,
+      1.825
+     ],
+     "size": [
+      0.34,
+      0.95,
+      0.34
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bunk_1",
+   "kind": "bunk",
+   "pos": [
+    -2.65,
+    0.15,
+    -0.13
+   ],
+   "yaw": 0.0,
+   "triangles": 178,
+   "colliders": [
+    {
+     "centre": [
+      -2.65,
+      1.025,
+      -0.13
+     ],
+     "size": [
+      1.85,
+      1.75,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bunk_2",
+   "kind": "bunk",
+   "pos": [
+    -0.75,
+    0.15,
+    -0.13
+   ],
+   "yaw": 0.0,
+   "triangles": 178,
+   "colliders": [
+    {
+     "centre": [
+      -0.75,
+      1.025,
+      -0.13
+     ],
+     "size": [
+      1.85,
+      1.75,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Bunk_3",
+   "kind": "bunk",
+   "pos": [
+    1.15,
+    0.15,
+    -0.13
+   ],
+   "yaw": 0.0,
+   "triangles": 178,
+   "colliders": [
+    {
+     "centre": [
+      1.15,
+      1.025,
+      -0.13
+     ],
+     "size": [
+      1.85,
+      1.75,
+      0.9
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Scuta",
+   "kind": "shield_rack",
+   "pos": [
+    -3.4,
+    0.15,
+    0.82
+   ],
+   "yaw": 90.0,
+   "triangles": 32,
+   "colliders": [
+    {
+     "centre": [
+      -3.4,
+      0.75,
+      0.82
+     ],
+     "size": [
+      0.4,
+      1.2,
+      0.75
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Chest",
+   "kind": "chest",
+   "pos": [
+    2.9,
+    0.15,
+    -0.3
+   ],
+   "yaw": 180.0,
+   "triangles": 36,
+   "colliders": [
+    {
+     "centre": [
+      2.9,
+      0.45,
+      -0.3
+     ],
+     "size": [
+      0.9,
+      0.6,
+      0.55
+     ]
+    }
+   ]
+  },
+  {
+   "name": "Band",
+   "kind": "spot",
+   "pos": [
+    -0.7,
+    0.15,
+    0.8
+   ],
+   "yaw": 180.0,
+   "triangles": 0,
+   "colliders": []
+  },
+  {
+   "name": "Bracket_Lodging",
+   "kind": "bracket",
+   "pos": [
+    3.6,
+    1.75,
+    0.75
+   ],
+   "yaw": -90.0,
+   "triangles": 26,
+   "colliders": []
+  },
+  {
+   "name": "Lamp_Lodging",
+   "kind": "oil_lamp",
+   "pos": [
+    3.51,
+    1.78,
+    0.75
+   ],
+   "yaw": 180.0,
+   "triangles": 42,
+   "colliders": []
+  }
+ ],
+ "spawns": [
+  {
+   "name": "Work_Bar",
+   "kind": "Work",
+   "object": "Bar",
+   "pos": [
+    1.9,
+    0.15,
+    3.8
+   ],
+   "yaw": 0.0,
+   "facing": [
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "name": "Work_Hearth",
+   "kind": "Work",
+   "object": "Hearth",
+   "pos": [
+    0.1,
+    0.15,
+    2.775
+   ],
+   "yaw": 180.0,
+   "facing": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "Seat_Bench",
+   "kind": "Seat",
+   "object": "Bench",
+   "pos": [
+    -2.3,
+    0.6,
+    2.625
+   ],
+   "yaw": 180.0,
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "Seat_Bench",
+   "kind": "Seat",
+   "object": "Bench",
+   "pos": [
+    -1.5,
+    0.6,
+    2.625
+   ],
+   "yaw": 180.0,
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "Post_Memorial",
+   "kind": "Post",
+   "object": "Memorial",
+   "pos": [
+    -3.2,
+    0.15,
+    2.6
+   ],
+   "yaw": 270.0,
+   "facing": [
+    1.0,
+    0.0,
+    -0.0
+   ]
+  },
+  {
+   "name": "Seat_Stool",
+   "kind": "Seat",
+   "object": "Stool",
+   "pos": [
+    -3.05,
+    0.6,
+    2.025
+   ],
+   "yaw": 180.0,
+   "facing": [
+    0.0,
+    0.0,
+    -1.0
+   ]
+  },
+  {
+   "name": "Post_Band",
+   "kind": "Post",
+   "object": "Band",
+   "pos": [
+    -0.7,
+    0.15,
+    0.8
+   ],
+   "yaw": 180.0,
+   "facing": [
+    -0.0,
+    0.0,
+    -1.0
+   ]
+  }
+ ],
+ "lights": [
+  {
+   "name": "Light_Door",
+   "kind": "daylight",
+   "pos": [
+    -2.2,
+    2.15,
+    3.9
+   ],
+   "colour": [
+    0.85,
+    0.92,
+    1.0
+   ],
+   "range": 9.0,
+   "intensity": 1.0,
+   "flicker": false
+  },
+  {
+   "name": "Light_Hearth",
+   "kind": "hearth",
+   "pos": [
+    0.1,
+    1.4,
+    1.95
+   ],
+   "colour": [
+    1.0,
+    0.55,
+    0.25
+   ],
+   "range": 6.0,
+   "intensity": 1.2,
+   "flicker": true
+  },
+  {
+   "name": "Light_Lamp_Table",
+   "kind": "oil_lamp",
+   "pos": [
+    -1.42,
+    1.02,
+    1.875
+   ],
+   "colour": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "range": 4.0,
+   "intensity": 0.8,
+   "flicker": true
+  },
+  {
+   "name": "Light_Candelabrum",
+   "kind": "candelabrum",
+   "pos": [
+    0.0,
+    1.7,
+    4.4
+   ],
+   "colour": [
+    1.0,
+    0.74,
+    0.45
+   ],
+   "range": 5.0,
+   "intensity": 1.1,
+   "flicker": true
+  },
+  {
+   "name": "Light_Lamp_Lodging",
+   "kind": "oil_lamp",
+   "pos": [
+    3.43,
+    1.9,
+    0.75
+   ],
+   "colour": [
+    1.0,
+    0.72,
+    0.42
+   ],
+   "range": 4.0,
+   "intensity": 1.2,
+   "flicker": true
+  },
+  {
+   "name": "Light_Vent_Lodging",
+   "kind": "daylight",
+   "pos": [
+    0.0,
+    2.65,
+    -0.1
+   ],
+   "colour": [
+    0.85,
+    0.92,
+    1.0
+   ],
+   "range": 9.0,
+   "intensity": 0.7,
+   "flicker": false
+  }
+ ],
+ "nogo": [
+  {
+   "centre": [
+    0.1,
+    1.15,
+    1.95
+   ],
+   "size": [
+    1.3,
+    2.0,
+    0.75
+   ]
+  }
+ ],
+ "exterior_openings": [
+  {
+   "name": "Door_Street",
+   "centre": [
+    -2.2,
+    1.45,
+    5.0
+   ],
+   "size": [
+    1.9,
+    0.4,
+    2.6
+   ],
+   "floor_y": 0.15,
+   "what": "the house door beside the bar, in the +Z wall (the exterior's timber leaf 1.9 x 2.6 on a closed wall): cut the exterior for it from floor_y - 0.02 up; the centre is the wall's outer face"
+  }
+ ],
+ "check": {
+  "object": "Hearth",
+  "unity_pos": [
+   0.1,
+   0.15,
+   1.95
+  ]
+ },
+ "windows_note": "Bar_Street and Bar_Side are the corner bar's two openings over the exterior's counters (0.95 m): open above the sill, not ways in",
+ "posts": "Post_Memorial and Post_Band are the capital's two Career posts in this room (Rts/MenuBackdrop.CapitalRooms.cs); Work_Bar is the keeper's",
+ "age": "Ancient",
+ "door": {
+  "width": 1.9,
+  "height": 2.6,
+  "exact": false
+ },
+ "hands": 2,
+ "evidence": "an inn that feeds and lodges (caupona), its counter open to the street: Pompeii, ATTESTED the kind; the hearth and the benches: ATTESTED the kind; bunks of two and this plan: RECONSTRUCTED",
+ "row": "{ \"RomanTavern\", new Room { x = -0.08f, z = 1.11f, w = 7.20f, d = 5.20f, h = 3.15f, floor = 0.15f, wall = 0.40f, doorX = -2.28f, doorZ = 4.11f, doorW = 1.9f, doorH = 2.6f,  } },",
+ "row_json": {
+  "x": -0.08,
+  "z": 1.11,
+  "w": 7.2,
+  "d": 5.2,
+  "h": 3.15,
+  "floor": 0.15,
+  "wall": 0.4,
+  "doorX": -2.28,
+  "doorZ": 4.11,
+  "doorW": 1.9,
+  "doorH": 2.6
+ },
+ "work_places": 2,
+ "reach": [
+  {
+   "name": "Work_Bar",
+   "stand": null,
+   "reach": true,
+   "straight": null,
+   "apart": 2.07,
+   "ok": true,
+   "facing": true
+  },
+  {
+   "name": "Work_Hearth",
+   "stand": null,
+   "reach": true,
+   "straight": null,
+   "apart": 2.07,
+   "ok": true,
+   "facing": true
+  }
+ ],
+ "audit_problems": 0,
+ "atlas_size": 1024
+}
