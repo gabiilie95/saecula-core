@@ -1,9 +1,13 @@
 # Changelog
 
+## 0.22.0 (2026-12-12)
+
+- Two threads' work merged (both had claimed 0.21.0): the compass bar below, plus the Esquiline fields on the shared Rome map (`Tools~/map/build_map.py`, region `subura-esquiline`): the slice's block, the Clivus Suburanus to the Porta Esquilina, and the playable ground outside the Servian wall in 58 BC: the Agger and its fossa, the Via Labicana and the Via Praenestina with their tombs (31, generated, deterministic), the puticuli (the paupers' common graves, shortened), the grove of Venus Libitina, the Campus Esquilinus, an inn at the gate, the aqueducts' arcade, market gardens, a farm, a lime kiln and a milestone at the end of each road. Nothing of Ancient Empires' hub changes. Pure suite area `esquiline`.
+- `CompassKind.Gate` (new, value 3; Settlement is now 4 and Find 5): the way out of a region (a city gate, a road post), shown from 1.2 km, letter ">", own tint. Ancient Empires does not use it.
+
 ## 0.21.0 (2026-12-12)
 
-- The compass strip (`Documentation~/COMPASS.md`), a new assembly `Saecula.Core.Compass` (`Runtime/Compass`): `CompassRules` (engine-free: bearings, the strip's offsets, range and fade by kind, the order and thinning of marks, the middle mark's reading, cardinals) and `CompassView` (the UI Toolkit strip fed with plain marks, a heading and a top offset). New against Ancient Empires' copy: the `Gate` kind and a mark `id`. Pure suite area `compass`.
-- The shared Rome map gets the Esquiline fields (`Tools~/map/build_map.py`, region `subura-esquiline`): the slice's block, the Clivus Suburanus to the Porta Esquilina, and the playable ground outside the Servian wall in 58 BC: the Agger and its fossa, the Via Labicana and the Via Praenestina with their tombs (generated, deterministic), the puticuli (the paupers' common graves, shortened), the grove of Venus Libitina, the Campus Esquilinus, an inn at the gate, the aqueducts' arcade, market gardens, a farm, a lime kiln and a milestone at the end of each road. Nothing of Ancient Empires' hub changes (`hub-capena` holds none of it). Pure suite area `esquiline`.
+- The compass bar (`Documentation~/COMPASS.md`), a new assembly `Saecula.Core.Compass` (`Runtime/Compass`): `CompassRules` (bearings, offsets, ranges, fade, which marks show, the reading) moved from Ancient Empires with names and namespace `Ancient.Rts` kept, and `CompassStrip` (its UI Toolkit view made game-free: the game fills the marks and says the heading). Pure suite area `compass`.
 
 ## 0.19.0 (2026-12-12)
 

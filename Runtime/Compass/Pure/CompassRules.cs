@@ -1,30 +1,37 @@
 using System;
-using System.Collections.Generic;
 using System.Globalization;
+using System.Collections.Generic;
 
-namespace Saecula.Core.Compass
+namespace Ancient.Rts
 {
-    // THE COMPASS BAR'S RULES for either game (moved and widened from Ancient Empires' Rts/CompassRules.cs, owner 2026-11-30: "a compass top center of screen with POIs for more rpg style navigation";
-    // Gabriel 2026-12-12: Subura needs it too). Where a bearing stands on the strip, which marks are drawn and in what order, how far each kind is shown and how a mark fades with the distance.
-    // No engine in it: a game hands over plain marks, CompassView draws them. Bearings: 0 is north (+z), 90 east (+x), clockwise, the same as a camera's yaw.
-    // New next to Ancient Empires' copy: the Gate kind (the way out of a region: a city gate, a road post) and Id on a mark, so a game can tell which mark is read out.
-    public enum CompassKind { Quest = 0, Giver = 1, Place = 2, Gate = 3, Settlement = 4, Find = 5 }
+    // Moved from Ancient Empires into Saecula Core 0.21.0 with names and namespace kept. The compass bar's rules (owner, 2026-11-30: "third person should always have a compass top center of screen with POIs for more rpg style navigation"): where a bearing stands on the strip, which marks are drawn
+    // and in what order, how far each kind is shown, and how a mark fades with the distance. No engine in it: the sources (each game's own) hand over plain marks, CompassStrip (Runtime/Compass) draws them.
+    // Bearings are the game's own: 0 is north (+z), 90 east (+x), clockwise, the same as a camera's yaw.
+    public enum CompassKind { Quest = 0, Giver = 1, Place = 2, Gate = 3, Settlement = 4, Find = 5 }          // (Gate, 0.22.0: the way out of a region, a city gate or a road post)
 
     public struct CompassMark
     {
         public CompassKind kind;
         public string name;
-        public string id;                      // optional: what the game calls it (a Focus result is looked up by it)
-        public float bearing, metres;          // the mark's bearing from the viewer, degrees (0..360), and the flat distance
+        public float bearing, metres;          // the mark's bearing from the leader, degrees (0..360), and the flat distance
     }
 
     public static class CompassRules
     {
         public const float HalfView = 90f;          // the strip shows 180 degrees: the view's heading in the middle, a quarter turn at each end
         public const int MaxMarks = 12;
-        public const float MinGap = 5f;             // two marks nearer than this in bearing would sit on each other: the more important one is kept
-        public const float FocusDegrees = 6f;       // a mark this close to the middle is read out under the strip
+        public const float MinGap = 5f;          // two marks nearer than this in bearing would sit on each other: the more important one is kept
+        public const float FocusDegrees = 6f;          // a mark this close to the middle is read out under the strip
         public static readonly string[] Cardinals = { "N", "NE", "E", "SE", "S", "SW", "W", "NW" };
+
+        // A mark from the leader's spot to a place, dropped when it is out of its kind's range or nearer than 3 m (standing on it).
+        public static bool Add(List<CompassMark> into, CompassKind k, string name, float fromX, float fromZ, float toX, float toZ)
+        {
+            float metres = Flat(fromX, fromZ, toX, toZ);
+            if (metres > RangeOf(k) || metres < 3f) return false;
+            into.Add(new CompassMark { kind = k, name = name, metres = metres, bearing = Bearing(fromX, fromZ, toX, toZ) });
+            return true;
+        }
 
         // The bearing of `to` seen from `from` (flat), degrees 0..360, 0 north.
         public static float Bearing(float fromX, float fromZ, float toX, float toZ)
@@ -54,7 +61,7 @@ namespace Saecula.Core.Compass
             return Math.Abs(d) > HalfView ? float.NaN : d / HalfView;
         }
 
-        // How far a kind is shown (metres): the quest, the gates and the settlements far, a find only when it is near.
+        // How far a kind is shown (metres): the quest and the settlements far, a find only when it is near.
         public static float RangeOf(CompassKind k)
         {
             switch (k)
@@ -77,8 +84,7 @@ namespace Saecula.Core.Compass
             return 1f - 0.55f * (metres - r * 0.35f) / (r * 0.65f);
         }
 
-        // Which marks the strip draws: those in range and in view, the followed quest first, then by kind, then near before far; at most MaxMarks.
-        // Returns a new list in draw order (the one for the middle last, so it is on top).
+        // Which marks the strip draws: those in range and in view, the followed quest first, then by kind, then near before far; at most MaxMarks. Returns a new list in draw order (the one for the middle last, so it is on top).
         public static List<CompassMark> Visible(List<CompassMark> all, float heading)
         {
             var list = new List<CompassMark>(MaxMarks);
@@ -129,20 +135,13 @@ namespace Saecula.Core.Compass
                 case CompassKind.Quest: return "!";
                 case CompassKind.Giver: return "?";
                 case CompassKind.Gate: return ">";
+                case CompassKind.Place: return "";
+                case CompassKind.Settlement: return "";
                 default: return "";
             }
         }
 
-        // The compass is drawn when its switch is on and the viewer is on foot and nothing covers the world (a menu, a conversation, a cinematic).
-        public static bool Shown(bool on, bool onFoot, bool covered) => on && onFoot && !covered;
-
-        // Adds a mark from where the viewer stands, or none when it is out of its kind's range or on top of the viewer (under 3 m).
-        public static bool Add(List<CompassMark> into, CompassKind k, string name, string id, float fromX, float fromZ, float toX, float toZ)
-        {
-            float metres = Flat(fromX, fromZ, toX, toZ);
-            if (metres > RangeOf(k) || metres < 3f) return false;
-            into.Add(new CompassMark { kind = k, name = name, id = id, metres = metres, bearing = Bearing(fromX, fromZ, toX, toZ) });
-            return true;
-        }
+        // The compass is drawn when its switch is on and the leader is on foot (a match on foot, or the capital's walk); never in the overview, never with a finished mission's hub hiding the match.
+        public static bool Shown(bool on, bool onFoot, bool hubOpen, bool matchShowing) => on && onFoot && (hubOpen || matchShowing);
     }
 }

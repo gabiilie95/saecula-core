@@ -1,32 +1,36 @@
+using System;
 using System.Collections.Generic;
-using Ancient.Rts;
 using UnityEngine;
 using UnityEngine.UIElements;
 
-namespace Saecula.Core.Compass
+namespace Ancient.Rts
 {
-    // THE COMPASS STRIP for either game (drawn as Ancient Empires' CompassView, which stays there until that game moves onto this one): a strip at the top centre of the screen showing the half circle in front
-    // of the viewer, the cardinals and every fifteen degrees ticked, and the marks the game hands in as small diamonds at their bearings; the mark in the middle is read out under the strip.
-    // The game calls Tick each frame the viewer is on foot (its position's marks in `marks`, its heading, the strip's distance from the top) and Hide() otherwise. The rules: CompassRules.
-    // Element names: compass.root, compass.strip, compass.tick.<i>, compass.mark.<i>, compass.read. One pool of elements, made once; a frame only moves them.
-    public sealed class CompassView
+    // THE COMPASS BAR for either game (Ancient Empires' CompassView made game-free, Saecula Core 0.21.0): a strip at the top centre of the screen showing the half-circle in front of the view, with the
+    // cardinals and every fifteen degrees ticked, and the game's marks (CompassMark: followed quest "!", givers "?", places, settlements, finds) as small diamonds at their bearings. The mark in the middle is
+    // read out under the strip. The game owns where the marks come from (it fills a list, ten times a second is plenty) and when the strip shows; this draws. Rules: CompassRules (Runtime/Compass/Pure).
+    // Element names: compass.root, compass.strip, compass.tick.<i>, compass.mark.<i>, compass.read. One pool of elements, made once; a frame moves them and allocates nothing.
+    public sealed class CompassStrip
     {
-        public static readonly CompassView Shared = new CompassView();
+        public static readonly CompassStrip Shared = new CompassStrip();
+
+        // What a game answers. Heading: the view's yaw in degrees, 0 north (+z), clockwise; unset = the main camera's yaw. Faction: the look of the strip (unset = what the host already wears).
+        public static Func<float> Heading;
+        public static Func<Data.FactionId> Look;
+
         const float W = 400f, H = 30f, MarkW = 60f;
         const int Ticks = 24;          // every 15 degrees round
         VisualElement root, strip;
+        int gen = -1;
         readonly Label[] tickLabels = new Label[Ticks];
         readonly VisualElement[] marks = new VisualElement[CompassRules.MaxMarks];
         readonly VisualElement[] diamonds = new VisualElement[CompassRules.MaxMarks];
         readonly Label[] letters = new Label[CompassRules.MaxMarks];
         Label read;
         bool built;
-        int gen = -1;
         List<CompassMark> shown = new List<CompassMark>(CompassRules.MaxMarks);
-        public bool IsShown => built && root.style.display != DisplayStyle.None;
+        public bool IsShown => built && root.parent != null && root.style.display != DisplayStyle.None;
         public int ShownCount => shown.Count;
-        public string Reading { get; private set; } = "";          // the text read out under the strip now ("" when none)
-        public string FocusId { get; private set; } = "";          // the Id of the mark in the middle, if the game gave one
+        public string Reading => built && read.style.display != DisplayStyle.None ? read.text : "";
 
         static readonly Color[] Tint =
         {
@@ -35,7 +39,7 @@ namespace Saecula.Core.Compass
 
         void Build()
         {
-            var host = UitkHost.Instance ?? UitkHost.Ensure(UitkTheme.Faction);
+            var host = UitkHost.Instance ?? UitkHost.Ensure(Look != null ? Look() : UitkTheme.Faction);
             gen = UitkHost.Generation;
             root = El.Box("compass.root"); root.style.position = Position.Absolute; root.style.left = 0; root.style.right = 0; root.style.alignItems = Align.Center; root.pickingMode = PickingMode.Ignore;
             strip = El.Panel("compass.strip"); strip.pickingMode = PickingMode.Ignore;
@@ -62,13 +66,13 @@ namespace Saecula.Core.Compass
             built = true;
         }
 
-        /// <summary>Draw the strip for a viewer facing `heading` (degrees, 0 north, clockwise: a camera's yaw) with these marks (made by CompassRules.Add from the viewer's position). `top` is the strip's distance from the screen's top.</summary>
-        public void Tick(List<CompassMark> all, float heading, float top)
+        // Each frame the strip is wanted: `all` the game's marks (any order, any range: the rules choose), `top` the strip's distance from the screen's top in panel pixels. Hidden: Hide().
+        public void Tick(List<CompassMark> all, float top)
         {
             if (built && gen != UitkHost.Generation) built = false;          // (a new host: the old strip went with its tree)
             if (!built) Build();
             root.style.display = DisplayStyle.Flex; root.style.top = top;
-            Refresh(all, heading);
+            Refresh(all, CurrentHeading());
         }
 
         void Refresh(List<CompassMark> all, float heading)
@@ -85,7 +89,7 @@ namespace Saecula.Core.Compass
                 l.style.color = i == 0 ? new Color(0.95f, 0.45f, 0.35f) : new Color(0.9f, 0.86f, 0.74f, card ? 1f : 0.45f);
             }
             shown = CompassRules.Visible(all, heading);
-            int f = CompassRules.Focus(shown, heading);          // (only the mark in the middle carries its distance, read out under the strip; the rest would clump)
+            int near = CompassRules.Focus(shown, heading);          // (only the mark in the middle carries its distance, read out under the strip; the rest would clump)
             for (int i = 0; i < marks.Length; i++)
             {
                 if (i >= shown.Count) { marks[i].style.display = DisplayStyle.None; continue; }
@@ -94,10 +98,16 @@ namespace Saecula.Core.Compass
                 diamonds[i].style.backgroundColor = Tint[(int)m.kind];
                 letters[i].text = CompassRules.Letter(m.kind);
             }
-            if (f >= 0) { Reading = CompassRules.Reading(shown[f]); FocusId = shown[f].id ?? ""; read.text = Reading; read.style.display = DisplayStyle.Flex; }
-            else { Reading = ""; FocusId = ""; read.style.display = DisplayStyle.None; }
+            if (near >= 0) { read.text = CompassRules.Reading(shown[near]); read.style.display = DisplayStyle.Flex; } else read.style.display = DisplayStyle.None;
         }
 
-        public void Hide() { if (built && gen == UitkHost.Generation) root.style.display = DisplayStyle.None; }
+        public static float CurrentHeading()
+        {
+            if (Heading != null) return Heading();
+            var cam = Camera.main;
+            return cam != null ? cam.transform.eulerAngles.y : 0f;
+        }
+
+        public void Hide() { if (built && root.parent != null) root.style.display = DisplayStyle.None; }
     }
 }
