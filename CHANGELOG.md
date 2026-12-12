@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.23.0 (2026-12-12)
+
+- The rest of the on-foot locomotion is shared (Gabriel 12-12: "share full locomotion system between the 2"; `Documentation~/CONTROLS.md`, "Locomotion"): the crouch and the eight-way sneak, the vault, the short and long climb, the step up a kerb and the controlled drop, the jump's clips (the MoCap set's takeoff, air and landing, else the plain Mixamo jump), the landing weight by the drop and the hill underfoot. Moved from Ancient Empires with names, namespaces and GUIDs kept where a file moved whole: `Traverse/TraversalRules.cs` (`Ancient.Rts`), `Traverse/CrouchTap.cs` (`Ancient.Combat`); new from its partials, same casts and sums in the same order: `Rules/LandDrop.cs`, `World/LedgeProbe.cs`, `World/TraverseMove.cs`, `World/CrouchState.cs`, `World/JumpClips.cs`, `World/SlopeMeter.cs`, the world hooks `World/OnFootWorld.cs`, and `World/OnFootTraverser.cs`, the whole of it for a walker driven by `OnFootMotor` (Subura). `OnFootMotor.paceMult` (1 by default). `Saecula.Core.Controls` now references `Saecula.Core.Stealth` (the crouch's sight numbers). Pure suite area `traverse`; `Runtime/Controls/World` is engine code and left out of the pure suite.
+
 ## 0.22.0 (2026-12-12)
 
 - Two threads' work merged (both had claimed 0.21.0): the compass bar below, plus the Esquiline fields on the shared Rome map (`Tools~/map/build_map.py`, region `subura-esquiline`): the slice's block, the Clivus Suburanus to the Porta Esquilina, and the playable ground outside the Servian wall in 58 BC: the Agger and its fossa, the Via Labicana and the Via Praenestina with their tombs (31, generated, deterministic), the puticuli (the paupers' common graves, shortened), the grove of Venus Libitina, the Campus Esquilinus, an inn at the gate, the aqueducts' arcade, market gardens, a farm, a lime kiln and a milestone at the end of each road. Nothing of Ancient Empires' hub changes. Pure suite area `esquiline`.
