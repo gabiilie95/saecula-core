@@ -1,7 +1,7 @@
 {
     "name": "Saecula.Core.UI",
     "rootNamespace": "",
-    "references": ["Saecula.Core", "Saecula.Core.Body"],
+    "references": ["Saecula.Core", "Saecula.Core.Body", "Saecula.Core.Items"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

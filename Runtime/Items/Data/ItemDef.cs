@@ -56,6 +56,10 @@ namespace Ancient.Data
         public ItemEffect[] effects = NoEffects;          // what it does, as rows (Items/LeaderEffects reads them); gear that is only worn has none yet
         static readonly ItemEffect[] NoEffects = new ItemEffect[0];
 
+        // The jigsaw bag (Items/Bag/BagLayout.cs): the shape the piece takes in the grid (cells wide x tall; 0: the default of its kind and slot, ItemShape.Of) and what it weighs in kilograms (0: the default, ItemShape.WeightOf).
+        public int shapeW, shapeH;
+        public float weight;
+
         // A container (kind Container): where it is carried and how many cells of the bag it gives (Items/Bag/CarryRule.cs).
         public CarryPlace carryPlace;
         public int carryCells;
