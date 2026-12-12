@@ -19,6 +19,8 @@ namespace Saecula.Core.Buildings
         public float LampScale = 1f;            // on every lamp's brightness (the sidecars' numbers suit the Built-in pipeline's capped falloff: a URP game passes about 0.3)
         public float LampReach = 1f;            // on every lamp's range
         public bool Windows = true;             // the room's windows are cut through the model's wall too (not where the model's openings are real)
+        public Material Glow;                   // an unlit material for the windows lit at night (the manifest's `windows`); null: none are made
+        public int GlowShare = 38;              // of a hundred open windows, how many have a lamp behind them
         public bool ShellShadows = true;        // the shell shades its room from the sun: its faces cast shadows from both sides, the room's own meshes cast none
         public bool Occlusion = true;           // the broad occlusion map, when the base material's shader has one (`_OcclusionMap`)
         public int Layer = 0;
@@ -32,6 +34,22 @@ namespace Saecula.Core.Buildings
         public InteriorSidecar Sidecar;         // null when no room was built
         public bool DoorCut;                    // the model's wall was opened at its doorways
         public int WindowsCut;                  // and at this many of the room's windows
+        public MeshRenderer Glow;               // the windows lit at night, one mesh; off until SetGlow turns it up
+        public int GlowWindows;
+        static readonly int BaseColor = Shader.PropertyToID("_BaseColor"), PlainColor = Shader.PropertyToID("_Color");
+        MaterialPropertyBlock block;
+        /// <summary>The lit windows' brightness, 0 (day: not drawn) to 1 (night), in a lamp's colour.</summary>
+        public void SetGlow(float k, Color colour)
+        {
+            if (Glow == null) return;
+            bool on = k > 0.02f;
+            if (Glow.enabled != on) Glow.enabled = on;
+            if (!on) return;
+            if (block == null) block = new MaterialPropertyBlock();
+            var c = new Color(colour.r * k, colour.g * k, colour.b * k, 1f);
+            block.SetColor(BaseColor, c); block.SetColor(PlainColor, c);
+            Glow.SetPropertyBlock(block);
+        }
         public Bounds LocalBounds;
         public readonly List<Light> Lamps = new List<Light>();
 
@@ -109,6 +127,34 @@ namespace Saecula.Core.Buildings
             {
                 b.Sidecar = side;
                 BuildInterior(b, item, side, o);
+            }
+
+            // ---- the windows lit at night: a pane just proud of the dark at the back of the reveal, for a fixed share of the open windows
+            if (o.Glow != null && b.Manifest != null && b.Manifest.Windows.Count > 0)
+            {
+                var vs = new List<Vector3>(); var tr = new List<int>();
+                foreach (var w in b.Manifest.Windows)
+                {
+                    if (w.W < 0.2f || w.H < 0.2f || w.Lot >= o.GlowShare) continue;
+                    Vector3 n = new Vector3(w.OutX, 0f, w.OutZ), t = new Vector3(w.OutZ, 0f, -w.OutX), c = new Vector3(w.X, w.Y, w.Z) + n * 0.006f;
+                    float hw = w.W * 0.5f - 0.01f, hh = w.H * 0.5f - 0.01f;
+                    int at = vs.Count;
+                    vs.Add(c - t * hw - Vector3.up * hh); vs.Add(c + t * hw - Vector3.up * hh); vs.Add(c + t * hw + Vector3.up * hh); vs.Add(c - t * hw + Vector3.up * hh);
+                    tr.Add(at); tr.Add(at + 1); tr.Add(at + 2); tr.Add(at); tr.Add(at + 2); tr.Add(at + 3);          // (both windings: seen whatever the material culls)
+                    tr.Add(at); tr.Add(at + 2); tr.Add(at + 1); tr.Add(at); tr.Add(at + 3); tr.Add(at + 2);
+                    b.GlowWindows++;
+                }
+                if (b.GlowWindows > 0)
+                {
+                    var mesh = new Mesh { name = id + " window glow" };
+                    mesh.SetVertices(vs); mesh.SetTriangles(tr, 0); mesh.RecalculateBounds();
+                    var go = Child(b.Root, "Window glow", o.Layer);
+                    go.AddComponent<MeshFilter>().sharedMesh = mesh;
+                    b.Glow = go.AddComponent<MeshRenderer>();
+                    b.Glow.sharedMaterial = o.Glow;
+                    b.Glow.shadowCastingMode = UnityEngine.Rendering.ShadowCastingMode.Off; b.Glow.receiveShadows = false;
+                    b.Glow.enabled = false;
+                }
             }
 
             // ---- collision: the manifest's solids (a solid that holds the room is left out when the room stands: its walls collide instead)

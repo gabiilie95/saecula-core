@@ -32,6 +32,9 @@ namespace Saecula.Core.Buildings
         public bool Interior;                           // the model carries its own rooms (floors, inner walls, furniture) in the same FBX
         public int Triangles;
         public readonly List<NamedBox> Solids = new List<NamedBox>();
+        /// <summary>The model's windows (manifest `windows`, written by the bake since 2026-12-12; empty for an older manifest): the middle
+        /// of the part that shows the room's dark, at the back of its reveal, in the manifest's frame.</summary>
+        public readonly List<ManifestWindow> Windows = new List<ManifestWindow>();
 
         public static BuildingManifest Parse(string json)
         {
@@ -63,8 +66,25 @@ namespace Saecula.Core.Buildings
                     if (name == "RoomBox") { m.HasRoom = true; m.Room = box; }
                     else if (name.StartsWith("Solid_", StringComparison.Ordinal)) m.Solids.Add(new NamedBox { Name = name.Substring(6), Box = box });
                 }
+            if (o.TryGetValue("windows", out var wobj) && wobj is List<object> wins)
+                foreach (var it in wins)
+                {
+                    if (!(it is Dictionary<string, object> k)) continue;
+                    var at = J.Arr(k, "at"); var n = J.Arr(k, "out");
+                    float w = (float)J.Num(k, "w"), h = (float)J.Num(k, "h");
+                    if (at == null || n == null || at.Length < 3 || n.Length < 2) continue;
+                    m.Windows.Add(new ManifestWindow { X = at[0], Y = at[1], Z = at[2], OutX = n[0], OutZ = n[1], W = w, H = h, Whole = (float)J.Num(k, "whole", w) });
+                }
             return m;
         }
+    }
+
+    /// <summary>A window of a model: W is the open part's width (0 when both leaves are shut), Whole the opening's.</summary>
+    public sealed class ManifestWindow
+    {
+        public float X, Y, Z, OutX, OutZ, W, H, Whole;
+        /// <summary>A fixed number 0..99 from the window's place: which windows have a lamp behind them at night.</summary>
+        public int Lot => (int)(Math.Abs(X * 37.1f + Y * 91.7f + Z * 53.3f) * 10f) % 100;
     }
 
     /// <summary>Small readers over MiniJson's dictionaries.</summary>

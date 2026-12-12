@@ -68,6 +68,20 @@ namespace Saecula.PureChecks
             Check.That(onWall, "a window's cut is the window's own width and height, from just over its sill");
         }
 
+        [Area("buildings")]
+        static void WindowRecords()
+        {
+            var m = BuildingManifest.Parse("{\"key\":\"T\",\"windows\":[{\"at\":[1.5,4.0,5.6],\"out\":[0.0,1.0],\"w\":0.4,\"h\":1.1,\"whole\":0.8,\"depth\":0.22},{\"at\":[-6.0,7.0,1.0],\"out\":[-1.0,0.0],\"w\":0.0,\"h\":1.1,\"whole\":0.8}],\"markers\":[]}");
+            Check.That(m.Windows.Count == 2, "the manifest's windows are read");
+            if (m.Windows.Count == 2)
+            {
+                Check.That(Near(m.Windows[0].X, 1.5f) && Near(m.Windows[0].Y, 4f) && Near(m.Windows[0].OutZ, 1f) && Near(m.Windows[0].W, 0.4f) && Near(m.Windows[0].Whole, 0.8f), "a half-shut window: its open part and its whole width");
+                Check.That(Near(m.Windows[1].W, 0f) && Near(m.Windows[1].OutX, -1f), "a shut window has no open part");
+                Check.That(m.Windows[0].Lot >= 0 && m.Windows[0].Lot < 100 && m.Windows[0].Lot == m.Windows[0].Lot, "a window's lot is a fixed number under a hundred");
+            }
+            Check.That(BuildingManifest.Parse("{\"key\":\"T\",\"markers\":[]}").Windows.Count == 0, "an older manifest has no windows");
+        }
+
         static MeshCut.Vert V(float x, float y, float z, float u, float v) => new MeshCut.Vert { Px = x, Py = y, Pz = z, Nz = 1, U = u, V = v };
 
         [Area("buildings")]
