@@ -12,3 +12,5 @@ Each step is one job: move the system here, switch Ancient Empires to it (its ow
 | 5 | Roman city art and its Blender build scripts | `Art`, `tools/blender`, `MedKit` | Licences per piece in `THIRD_PARTY.md`. |
 | 6 | Hours lighting, atmosphere, fire and smoke | lighting code, `PackFx` | URP versions of the shaders. |
 | 7 | Saves with the save guard, accounts, launcher and release tools | `Saves`, `Accounts`, `tools/launcher`, `server` | |
+
+Sound helpers and footsteps (audit step 2): moved 2026-12-12 as 0.11.0 (`Documentation~/AUDIO.md`): the pure parts and `Footfalls` through hooks; the pack, `Sfx` and music wait for a shared cue table.

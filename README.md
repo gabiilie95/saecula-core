@@ -36,6 +36,7 @@ See `Documentation~/EXTRACTION.md`.
 - `Runtime/Items` (assembly `Saecula.Core.Items`): the bag, what is worn, the item bar, item effects, barter, and `ItemCatalog`, where a game hands over its items (`Documentation~/ITEMS.md`).
 - `Runtime/Skills` (assembly `Saecula.Core.Skills`): skills learned by doing over a per-game table: curve, perks, training, ledger (`Documentation~/SKILLS.md`).
 - `Runtime/Input` (assembly `Saecula.Core.Input`): the pad reader and the action map over `IPadSource` (classic Input Manager by default, the new Input System through a game's own source) (`Documentation~/INPUT.md`).
+- `Runtime/Audio` (assembly `Saecula.Core.Audio`): the sound helpers (shuffler, rate limiter, music sums, camera sound sums) and the footsteps with their hooks (`Documentation~/AUDIO.md`).
 - `Runtime/Settings/Pure`: `Switches`, `CoreWatch`, `CoreMarks`, the services shared code asks its game for.
 
 - `Runtime/Voice`: spoken lines' clips by key, and talking mouths on bodies with no face rig (`Documentation~/VOICES.md`).

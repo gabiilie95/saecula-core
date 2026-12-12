@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.11.0 (2026-12-12)
+
+- The shared sound helpers (`Documentation~/AUDIO.md`), a new assembly `Saecula.Core.Audio` (`Runtime/Audio`), moved from Ancient Empires with GUIDs, names and the `Ancient.Core` namespace kept: `Shuffler`, `RateLimiter` and `MusicMath` (`AudioPackLogic`), `PackKind` / `PackKinds` (`AudioPackKinds`), `CameraSoundRules`, and the footsteps, `Footfalls`.
+- `Footfalls` keeps Ancient Empires' sums in the same order; its rules with no engine are `FootfallRules` (`StepGround`, the heel test, the cone, the eight shared places, the ground choice). The game's side is `FootfallHooks`: `Voice` plays the heard heel, `Ground`, `OnIce`, `Heel` (the leader's nod, sound off) and `Load` (his weight). Unset, the footsteps are silent.
+- Pure suite area `audio`.
+
 ## 0.10.0 (2026-12-12)
 
 - The shared pad reader and action map (`Documentation~/INPUT.md`), a new assembly `Saecula.Core.Input` (`Runtime/Input`), moved from Ancient Empires with GUIDs and names kept (`Ancient.Combat.PadInput`, `GameInput`): the radial dead zone, the trigger rest calibration and the stuck-trigger guard, the d-pad edges, the face and shoulder buttons, the "last device used" rule, Options > Controller (Auto / On / Off), and the action map (attack, guard, jump, roll, sprint, interact, place and so on).
