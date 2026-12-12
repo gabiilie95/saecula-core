@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.28.0 (2026-12-12)
+
+- Combat feel, part one (Gabriel 12-12 "Combat feel first"; `Documentation~/CONTROLS.md`, "Fighting (0.28.0)"): `ComboChain`, `LeaderPunch` and `Grace` moved from Ancient Empires into `Runtime/Controls/Fight` and `BlowPhase` and the blow clips' windows (`BlowClips`, from its `BodyVisuals`) into `Runtime/Body/Combat` (names, namespaces and the moved files' GUIDs kept). New: `OnFootFighter` behind `IOnFootFighter`, a walker's fists, light chain, heavy blow, guard and roll on Ancient Empires' rules and numbers (Subura's walker uses it; Ancient Empires' leader keeps its own controller for now). Pure suite area `fight`.
+
 ## 0.27.0 (2026-12-12)
 
 - `MapFrame` (`Runtime/UI`): the map's frame, box, picture and N, built as Ancient Empires' minimap built them (moved from its `MinimapView`, same names and styles); `MapPanel` now builds on it, so both games' maps share one frame.
