@@ -52,6 +52,6 @@ Its own loader, table and room code are unchanged; the moved files keep their GU
 - `BuildOptions.ShellShadows` (on): where a room stands, the shell's faces cast shadows from both sides and the room's own meshes cast none, so the sun (when the game's sun casts shadows) reaches the room only through its real openings.
 - `BuildOptions.Windows` (on): the room's `windows` rows are cut through the shell like its doorways (`InteriorSidecar.WindowCuts`, the wall's thickness only), unless the manifest says the model's openings are real (`game.room.real`). `BuiltBuilding.WindowsCut` counts them.
 
-## 0.19.0: windows lit at night
+## 0.20.0: windows lit at night
 
 The bake writes a model's windows into its manifest (`windows`: Ancient Empires `tools/blender/buildings/bld_fid5.py` records every window it sets in; `BuildingManifest.Windows`). With `BuildOptions.Glow` (an unlit material the game ships: never `Shader.Find` in a player) `BuildingPiece.Build` makes one mesh of panes at the back of the reveals for `GlowShare` of a hundred open windows, off by default; the game calls `BuiltBuilding.SetGlow(k, colour)` with its night (0 day, 1 night).
