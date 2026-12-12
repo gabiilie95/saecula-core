@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.15.0 (2026-12-12)
+
+- The shared survival rules (`Documentation~/SURVIVAL.md`), a new assembly `Saecula.Core.Survival` (`Runtime/Survival`), moved from Ancient Empires with GUIDs, names and the `Ancient.Survival` namespace kept: `SurvivalTuning` (every number), `LeaderNeeds` (fed, rested, wounds, and what they do to stamina, sprint and health) and `GearWear` (the condition of each worn piece, what it gives, saving it).
+- `ISurvivalBinding`: what a game hooks the needs up to (Ancient Empires: its director's binding to the founder's body). The smith's sums moved too (`ToolsFor`, `ToolsNeeded`, `Mend`); who pays stays the game's. `GearWear` finds saved spare pieces through `ItemCatalog`.
+- Pure suite areas `survival` and `gearwear`.
+
 ## 0.14.0 (2026-12-12)
 
 - The city crowd's rules (`Documentation~/CROWDS.md`), a new assembly `Saecula.Core.Crowds` (`Runtime/Crowds`): `CityCrowdRules` moved from Ancient Empires with its GUID and `Ancient.Rts` namespace kept (how many idling townspeople a city shows by population, hour, weather, contentment and winter; places, slots, weights, animation levels, who stands in a place). The drawing (`CityCrowds*.cs`) stays in Ancient Empires: it is built on its structures, teams and baked figures. Pure suite area `crowds`.

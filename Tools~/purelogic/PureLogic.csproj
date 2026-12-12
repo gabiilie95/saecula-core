@@ -23,5 +23,6 @@
     <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/Stealth/**/*.cs" />
     <!-- the city crowd's counts -->
     <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/Crowds/**/*.cs" />
+    <Compile Include="$(MSBuildThisFileDirectory)../../Runtime/Survival/**/*.cs" />
   </ItemGroup>
 </Project>
