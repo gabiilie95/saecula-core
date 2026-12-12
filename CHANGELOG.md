@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.0 (2026-12-12)
+
+- The compass bar (`Documentation~/COMPASS.md`), a new assembly `Saecula.Core.Compass` (`Runtime/Compass`): `CompassRules` (bearings, offsets, ranges, fade, which marks show, the reading) moved from Ancient Empires with names and the `Ancient.Rts` namespace kept, plus `CompassRules.Add`; new `CompassStrip`, Ancient Empires' strip made game-free (the game fills a list of `CompassMark`s and calls `Tick`; `Heading` and `Look` hooks).
+- Pure suite area `compass`.
+
 ## 0.19.0 (2026-12-12)
 
 - Clip lists (`Documentation~/CLIPS.md`): Saecula Anims 0.2.0 keeps its clips out of `Resources` (every pack went into every build of both games), and each game ships only the clips its own `SaeculaClips.txt` lists. `ClipLib.All` answers in the editor from the package through that list (`ClipLib.EditorFind`, set by the new editor assembly `Saecula.Core.Editor`), in a player from the game's `Resources/SaeculaAnims/ClipLibrary.asset` (`ClipLibrary`, written by `ClipLibraryWriter` before every build: clips only, so the files' meshes, avatars and materials stay out), and otherwise from `Resources` as before. A query the package could answer but the list leaves out is warned about once. `ClipLib.One` replaces a single `Resources.Load<AnimationClip>`.
