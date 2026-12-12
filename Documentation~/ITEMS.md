@@ -22,7 +22,7 @@ Moved from Ancient Empires on 2026-12-12 with GUIDs, names and namespaces kept (
 - Ancient Empires: the item table (`GameDatabase.Items*`, `NamedItems`), what effects do to the leader's body (`LeaderEffects`), item text (`ItemText`), shop stock, places and tuning (`ShopStock`, `ShopTuning`, `ShopCatalog`, `Shops`), and the windows.
 - Subura: its own rows, looting and the stolen-goods mark, which use these types.
 
-## Carrying (0.10.0)
+## Carrying (0.13.0)
 
 - `ItemKind.Container` items have a `carryPlace` (`Purse`, `Belt`, `Shoulder`, `Back`) and `carryCells`. A container does not stack.
 - `CarryRule` decides which containers count: one purse, two belt pouches, one shoulder bag and one pack, taking the roomiest of each from the bag. A carried container takes no cell. A spare one takes a cell like anything else.

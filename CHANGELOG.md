@@ -1,9 +1,28 @@
 # Changelog
 
-## 0.10.0 (2026-12-12)
+## 0.13.0 (2026-12-12)
 
 - Carrying (`Documentation~/ITEMS.md`, "Carrying"): container items (`ItemKind.Container`, `ItemDef.carryPlace` / `carryCells`) for purses, belt pouches, shoulder bags and packs. `CarryRule` counts one purse, two pouches, one shoulder bag and one pack, the roomiest of each. When a game sets `Inventory.Limited`, the bag gets a `Capacity` (base cells plus the containers), and `CanTake` / `TryAdd` refuse what doesn't fit. Off by default, so nothing changes until a game turns it on.
-- Pure suite area `carry`.
+- Pure suite area `carry`. (Numbered after the input, sound and stealth modules, 0.10.0 to 0.12.0, which came in by merge.)
+
+## 0.12.0 (2026-12-12)
+
+- The shared stealth rules (`Documentation~/STEALTH.md`), a new assembly `Saecula.Core.Stealth` (`Runtime/Stealth`), moved from Ancient Empires with GUIDs and names kept (`Ancient.Rts`): the detection meter and levels (`Stealth`, `StealthTable`, `Sense`, `StealthOrder`, the enums) and the watcher's memory with the guard's moods (`WatcherBrain`). The crouch numbers join `StealthTable` (Ancient Empires' `TraversalRules` aliases them).
+- `StealthDistract`: the stone's and the whistle's numbers and `Landing` (the keys stay in the game).
+- `StealthEye` and `StealthHooks` (`Saecula.Core.Sight`): a `Sense` from positions, the game's wall test and hour asked through hooks; for Subura's guards.
+- Pure suite areas `stealth` (the moved checks) and `stealtheye`.
+
+## 0.11.0 (2026-12-12)
+
+- The shared sound helpers (`Documentation~/AUDIO.md`), a new assembly `Saecula.Core.Audio` (`Runtime/Audio`), moved from Ancient Empires with GUIDs, names and the `Ancient.Core` namespace kept: `Shuffler`, `RateLimiter` and `MusicMath` (`AudioPackLogic`), `PackKind` / `PackKinds` (`AudioPackKinds`), `CameraSoundRules`, and the footsteps, `Footfalls`.
+- `Footfalls` keeps Ancient Empires' sums in the same order; its rules with no engine are `FootfallRules` (`StepGround`, the heel test, the cone, the eight shared places, the ground choice). The game's side is `FootfallHooks`: `Voice` plays the heard heel, `Ground`, `OnIce`, `Heel` (the leader's nod, sound off) and `Load` (his weight). Unset, the footsteps are silent.
+- Pure suite area `audio`.
+
+## 0.10.0 (2026-12-12)
+
+- The shared pad reader and action map (`Documentation~/INPUT.md`), a new assembly `Saecula.Core.Input` (`Runtime/Input`), moved from Ancient Empires with GUIDs and names kept (`Ancient.Combat.PadInput`, `GameInput`): the radial dead zone, the trigger rest calibration and the stuck-trigger guard, the d-pad edges, the face and shoulder buttons, the "last device used" rule, Options > Controller (Auto / On / Off), and the action map (attack, guard, jump, roll, sprint, interact, place and so on).
+- `IPadSource`: where the raw state comes from. `LegacyPadSource` (the default, the classic Input Manager: each call is the `UnityEngine.Input` call it replaced, so Ancient Empires reads the same) or a game's own, for the new Input System package (Subura). `PadSource.Now` swaps it.
+- `PadHooks`: what the reader asks its game (a menu steered by the pad, the army's ring holding the D-pad, the corrected pointer, the PlayerPrefs key of the controller option).
 
 ## 0.9.0 (2026-12-12)
 
@@ -12,6 +31,7 @@
   - `MeshCut` opens a doorway through a model's closed wall (the same sums as Ancient Empires' doorway cut, on plain arrays).
   - `BuildingLibrary` (the list in the art package's `Resources/SaeculaBuildings/Library.asset`) and `BuildingPiece.Build`: one call stands a building in a game's world with its atlas on the game's own lit material, colliders, and its room with lamps. Ancient Empires keeps its own loader; Subura uses this one.
 - Pure suite area `buildings` (the tavern's manifest and room as fixtures).
+
 
 ## 0.8.0 (2026-12-12)
 
