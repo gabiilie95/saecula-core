@@ -23,7 +23,7 @@ namespace Ancient.Items
         // Most pieces of `item` that fit in one cell: gear never stacks (1 whatever its row says), a consumable its row's maxStack, a stand-in for an unknown item a good many.
         public static int StackLimit(ItemDef item)
         {
-            if (item == null || item.IsGear) return GearStack;
+            if (item == null || item.IsGear || item.kind == ItemKind.Container) return GearStack;          // (a container is one object, like gear)
             if (item.maxStack > 0) return item.maxStack;
             return item.kind == ItemKind.Consumable ? ConsumableStack : UnknownStack;
         }

@@ -56,7 +56,12 @@ namespace Ancient.Data
         public ItemEffect[] effects = NoEffects;          // what it does, as rows (Items/LeaderEffects reads them); gear that is only worn has none yet
         static readonly ItemEffect[] NoEffects = new ItemEffect[0];
 
+        // A container (kind Container): where it is carried and how many cells of the bag it gives (Items/Bag/CarryRule.cs).
+        public CarryPlace carryPlace;
+        public int carryCells;
+
         public bool IsGear => kind == ItemKind.Gear;
+        public bool IsContainer => kind == ItemKind.Container && carryPlace != CarryPlace.None && carryCells > 0;
         public bool IsUnknown => kind == ItemKind.Unknown;
         public bool unknownWorn;            // Unknown only: the file had it worn (it is written back among the worn pieces, not the bag's)
 

@@ -11,8 +11,11 @@ namespace Ancient.Data
     public enum EquipSlot { Weapon, Shield, Helmet, Armor, Boots, Charm }
 
     // What an item is. Gear is worn in its slot; a Consumable is used up (a stack in the bag, docs/ITEMS_AND_SHOPS.md); Unknown stands in the bag for a key this build does not have (it is kept, shown as a grey '?', and written back
-    // as it was, so a leader file that passes between two machines on two builds loses nothing).
-    public enum ItemKind : byte { Gear = 0, Consumable = 1, Unknown = 2 }
+    // as it was, so a leader file that passes between two machines on two builds loses nothing). A Container (a purse, a pouch, a satchel, a pack) gives the bag more cells while it is carried (Items/Bag/Inventory.Carry.cs).
+    public enum ItemKind : byte { Gear = 0, Consumable = 1, Unknown = 2, Container = 3 }
+
+    // Where a container is carried, and so how many of its kind count at once (Items/Bag/CarryRule.cs): one purse, two belt pouches, one bag on the shoulder, one pack on the back.
+    public enum CarryPlace : byte { None = 0, Purse = 1, Belt = 2, Shoulder = 3, Back = 4 }
 
     // Where an item can come from. The forge (the armoury tab) and the ruins' caches draw only from the pieces that say so; a Shop piece is bought and never leaks into either.
     [System.Flags] public enum ItemSource : byte { Forge = 1, Cache = 2, Shop = 4, Named = 8 }

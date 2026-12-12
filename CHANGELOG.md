@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.10.0 (2026-12-12)
+
+- Carrying (`Documentation~/ITEMS.md`, "Carrying"): container items (`ItemKind.Container`, `ItemDef.carryPlace` / `carryCells`) for purses, belt pouches, shoulder bags and packs. `CarryRule` counts one purse, two pouches, one shoulder bag and one pack, the roomiest of each. When a game sets `Inventory.Limited`, the bag gets a `Capacity` (base cells plus the containers), and `CanTake` / `TryAdd` refuse what doesn't fit. Off by default, so nothing changes until a game turns it on.
+- Pure suite area `carry`.
+
 ## 0.9.0 (2026-12-12)
 
 - Shared buildings (`Documentation~/BUILDINGS.md`), a new assembly `Saecula.Core.Buildings` (`Runtime/Buildings`). The art itself lives in its own package, `com.saecula.buildings` (repo `saecula-buildings`, Gabriel's choice, like the clips): 22 Roman city models and 18 hand-made rooms moved from Ancient Empires with their GUIDs.

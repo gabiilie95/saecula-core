@@ -21,3 +21,12 @@ Moved from Ancient Empires on 2026-12-12 with GUIDs, names and namespaces kept (
 
 - Ancient Empires: the item table (`GameDatabase.Items*`, `NamedItems`), what effects do to the leader's body (`LeaderEffects`), item text (`ItemText`), shop stock, places and tuning (`ShopStock`, `ShopTuning`, `ShopCatalog`, `Shops`), and the windows.
 - Subura: its own rows, looting and the stolen-goods mark, which use these types.
+
+## Carrying (0.10.0)
+
+- `ItemKind.Container` items have a `carryPlace` (`Purse`, `Belt`, `Shoulder`, `Back`) and `carryCells`. A container does not stack.
+- `CarryRule` decides which containers count: one purse, two belt pouches, one shoulder bag and one pack, taking the roomiest of each from the bag. A carried container takes no cell. A spare one takes a cell like anything else.
+- `Inventory.Limited` (off by default, so behaviour is unchanged) turns the limit on. Then:
+  - `Capacity` is `BaseCells` (default 12) plus the carried containers' cells.
+  - `CanTake` / `TryAdd` refuse what doesn't fit. `Add` always adds, so a story reward is never lost; past the limit the bag is `Over`.
+- Each game supplies its own containers, true to each people and age. Examples: the Roman crumena (purse) and loculus (the legionary's leather satchel); the sarcina on its furca from the Marian reforms onward; the Greek pera (shoulder bag); Celtic and Dacian belt pouches with bronze fittings; the medieval purse, scrip and knapsack.
