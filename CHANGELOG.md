@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.25.0 (2026-12-12)
+
+- Use and the on-foot prompt are shared (Gabriel 12-12: "share most of the on foot things between the games"; `Documentation~/CONTROLS.md`, "Use and the prompt"): `Interactable` moved from Ancient Empires (`Runtime/Interact`, assembly `Saecula.Core`; name, namespace `Ancient.Core` and GUID kept, so placed components survive) with a new `Interactable.Line(near, key)`; `UsePrompt` (`Runtime/UI`, game-free, element `use.prompt`): the one prompt line low in the middle of the screen for both games.
+
 ## 0.24.0 (2026-12-12)
 
 - Jigsaw bag with drag and drop and weight (`Documentation~/ITEMS.md`, "The jigsaw bag"): `BagGrid` (UI Toolkit, `Runtime/UI`, game-free; hooks `OnClick`, `OnMoved`, `Label`, `Icon`, `Tip`; R/Space/wheel turns a piece, right button or Shift splits one off), `BagLayout` (regions for the body and each carried container, first-fit placement with turning, `Sync` over the unchanged cell list), `ItemShape` (`ItemDef.shapeW/shapeH/weight`, defaults by kind and slot), `BagWeight` (limit, load, walking-speed factor), `BagGridRules` (plain linear grid). `Saecula.Core.UI` now references `Saecula.Core.Items`. Pure areas `baggrid`, `jigsaw`; no save format change.

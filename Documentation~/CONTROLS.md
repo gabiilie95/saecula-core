@@ -48,3 +48,9 @@ The blow machine (light, heavy, guard, roll, combo, hit pause) is still in `Comm
 ## Checks
 
 `Tools~/purelogic/run.sh controls` (paces, burst, walk key, skid, turn, cut, legs, landing, lean, cancel rules). `Saecula.Core.Controls` also compiles alone against Unity's DLLs with `Saecula.Core` and `Saecula.Core.Body`.
+
+## Use and the prompt (0.25.0)
+
+- `Ancient.Core.Interactable` (`Runtime/Interact`, assembly `Saecula.Core`): a spot the walker uses with his use key (a door, a ladder, a store, a man to talk to). Moved whole from Ancient Empires (GUID kept). `Nearest(from)` is the nearest within its own radius; `Create(parent, at, prompt, radius, onUse)` makes one; `Line(near, key)` is the prompt line ("E: talk to Opimia").
+- `Ancient.Rts.UsePrompt` (`Runtime/UI`): the line low in the middle of the screen. The game calls `Show(text)` each frame with the use line, or the traversal hint (`OnFootTraverser.Prompt`, "Space: vault over") when nothing is near; null hides it.
+- Ancient Empires: its controller still picks the line (F or X, the ladder's hint) and draws it in its own HUD until its foot HUD moves (stage 5). Subura: talkers are Interactables (`SUBURA_SHARED_USE`), the line goes to `UsePrompt`.

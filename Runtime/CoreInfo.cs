@@ -3,6 +3,6 @@ namespace Saecula.Core
 {
     public static class CoreInfo
     {
-        public const string Version = "0.24.0";
+        public const string Version = "0.25.0";
     }
 }
