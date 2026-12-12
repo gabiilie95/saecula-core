@@ -1,7 +1,7 @@
 {
     "name": "Saecula.Core.Compass",
     "rootNamespace": "",
-    "references": ["Saecula.Core", "Saecula.Core.UI"],
+    "references": ["Saecula.Core", "Saecula.Core.Body", "Saecula.Core.UI"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
