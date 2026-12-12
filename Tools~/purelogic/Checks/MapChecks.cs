@@ -43,7 +43,7 @@ namespace Saecula.PureChecks
         {
             var m = Map();
             Check.That(m.Streets.Count > 40 && m.Things.Count > 300, "the map loads its streets and things");
-            foreach (var id in new[] { "hub-republic", "hub-capena", "subura", "subura-slice", "palatine", "velabrum", "forum-boarium", "docks", "circus" })
+            foreach (var id in new[] { "hub-republic", "hub-capena", "subura", "subura-slice", "subura-esquiline", "palatine", "velabrum", "forum-boarium", "docks", "circus" })
                 Check.That(m.Region(id) != null, "region " + id);
             Check.That(m.Things.Select(t => t.Id).Distinct().Count() == m.Things.Count, "thing ids are unique");
             Check.That(m.Streets.Select(t => t.Id).Distinct().Count() == m.Streets.Count, "street ids are unique");
@@ -64,6 +64,28 @@ namespace Saecula.PureChecks
             // The Subura climbs from the Forum toward the Esquiline.
             Check.That(m.GroundAt(20, 330) < m.GroundAt(270, 330) && m.GroundAt(270, 330) < m.GroundAt(470, 420), "the Clivus Suburanus climbs east");
             Check.That(Math.Abs(m.GroundAt(270, 330) - m.GroundAt(20, 330) - 8) < 0.5, "the slice's street climbs about 8 m");
+        }
+
+        [Area("esquiline")]
+        static void EsquilineFields()
+        {
+            var m = Map();
+            var cut = m.Cut("subura-esquiline");
+            Check.That(cut.Things.Any(t => t.Id == "porta-esquilina") && cut.Streets.Any(s => s.Id == "clivus-suburanus") && cut.Things.Any(t => t.Id == "popina-crossroads"), "the cut holds the slice's block, the Clivus and the gate");
+            Check.That(cut.Streets.Any(s => s.Id == "via-labicana") && cut.Streets.Any(s => s.Id == "via-praenestina"), "both roads leave by the gate");
+            Check.That(cut.Things.Count(t => t.Kind.Contains("tomb") || t.Kind == "columbarium" || t.Kind == "tumulus") > 20, "the roads are lined with tombs");
+            Check.That(cut.Things.Any(t => t.Kind == "graveyard") && cut.Things.Any(t => t.Kind == "agger") && cut.Things.Any(t => t.Kind == "campus") && cut.Things.Count(t => t.Kind == "milestone") == 2, "graveyard, rampart, execution ground and two milestones");
+            var lab = cut.Streets.First(s => s.Id == "via-labicana"); var pra = cut.Streets.First(s => s.Id == "via-praenestina");
+            // no tomb or building stands on a road
+            foreach (var t in cut.Things.Where(t => t.W > 0 && t.D > 0 && t.District == "esquiline" && (t.Kind.Contains("tomb") || t.Kind == "columbarium" || t.Kind == "tumulus" || t.Kind == "inn")))
+            {
+                var r = new Geo.Rect(t.X, t.Z, t.W, t.D, t.Yaw);
+                foreach (var s in new[] { lab, pra })
+                    for (int i = 0; i + 1 < s.Points; i++)
+                        Check.That(!Geo.Overlap(r, Geo.Segment(s.Xz[2 * i], s.Xz[2 * i + 1], s.Xz[2 * i + 2], s.Xz[2 * i + 3], s.Width)), t.Id + " stands on " + s.Id);
+            }
+            Check.That(cut.Things.Where(t => t.Kind == "milestone").All(t => cut.Region("subura-esquiline") == null || m.Region("subura-esquiline").Contains(t.X, t.Z)), "milestones inside the region");
+            Check.That(cut.GroundAt(836, 337) > cut.GroundAt(470, 420) && !m.Cut("hub-capena").Things.Any(t => t.District == "esquiline"), "the fields rise outward and stay out of the hub's cut");
         }
 
         [Area("hubroundtrip")]

@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.21.0 (2026-12-12)
+
+- The compass strip (`Documentation~/COMPASS.md`), a new assembly `Saecula.Core.Compass` (`Runtime/Compass`): `CompassRules` (engine-free: bearings, the strip's offsets, range and fade by kind, the order and thinning of marks, the middle mark's reading, cardinals) and `CompassView` (the UI Toolkit strip fed with plain marks, a heading and a top offset). New against Ancient Empires' copy: the `Gate` kind and a mark `id`. Pure suite area `compass`.
+- The shared Rome map gets the Esquiline fields (`Tools~/map/build_map.py`, region `subura-esquiline`): the slice's block, the Clivus Suburanus to the Porta Esquilina, and the playable ground outside the Servian wall in 58 BC: the Agger and its fossa, the Via Labicana and the Via Praenestina with their tombs (generated, deterministic), the puticuli (the paupers' common graves, shortened), the grove of Venus Libitina, the Campus Esquilinus, an inn at the gate, the aqueducts' arcade, market gardens, a farm, a lime kiln and a milestone at the end of each road. Nothing of Ancient Empires' hub changes (`hub-capena` holds none of it). Pure suite area `esquiline`.
+
 ## 0.19.0 (2026-12-12)
 
 - Clip lists (`Documentation~/CLIPS.md`): Saecula Anims 0.2.0 keeps its clips out of `Resources` (every pack went into every build of both games), and each game ships only the clips its own `SaeculaClips.txt` lists. `ClipLib.All` answers in the editor from the package through that list (`ClipLib.EditorFind`, set by the new editor assembly `Saecula.Core.Editor`), in a player from the game's `Resources/SaeculaAnims/ClipLibrary.asset` (`ClipLibrary`, written by `ClipLibraryWriter` before every build: clips only, so the files' meshes, avatars and materials stay out), and otherwise from `Resources` as before. A query the package could answer but the list leaves out is warned about once. `ClipLib.One` replaces a single `Resources.Load<AnimationClip>`.

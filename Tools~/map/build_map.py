@@ -91,6 +91,75 @@ thing("porta-viminalis", "landmark", "gateway", "Porta Viminalis", "subura", -80
 region("subura-slice", "Subura: the slice's block", [20, 270, 232, 428], -58)
 region("subura", "Subura", [-170, 480, 226, 620], -58)
 
+# 2b. Outside the Porta Esquilina: the Esquiline fields (Gabriel 2026-12-12: the city has a small playable area outside its walls) -------------
+# Where the Servian wall is an earthen rampart, the Agger, with a ditch (fossa) before it. Outside the gate in 58 BC lies the old paupers' burial
+# ground (the puticuli, the common pits; Maecenas' gardens come only about 35 BC), the grove of Venus Libitina where funerals were registered, the
+# Campus Esquilinus where slaves were put to death, tombs along the two roads that leave by this gate (Via Labicana, and the Praenestine road),
+# market gardens, and the aqueducts' arcades. Positions are compressed like the rest of the Subura (the cemetery is shorter than the 1000 x 300
+# feet Horace gives); the order of things along the roads is the point. Tombs are generated, deterministic.
+import random
+rng = random.Random(58)
+street("via-labicana", "Via Labicana", "esquiline", [470, 420, 560, 408, 660, 385, 760, 360, 840, 335], [24, 25, 26.5, 28, 29.5], width=7)
+street("via-praenestina", "Via Praenestina", "esquiline", [500, 428, 590, 462, 690, 500, 800, 535, 860, 555], [24.5, 26, 28, 30, 31], width=6)
+thing("agger-south", "landmark", "agger", "Servian Agger (south of the gate)", "esquiline", 466, 365, 0, 28, 100, 9,
+      "the wall here is an earthen rampart about 10 m high and 30 m thick: ATTESTED (Livy, Strabo); the length stood in is compressed", years=(-500, -44))
+thing("agger-north", "landmark", "agger", "Servian Agger (north of the gate)", "esquiline", 466, 505, 0, 28, 160, 9,
+      "the same rampart running north to the Porta Viminalis side", years=(-500, -44))
+thing("fossa-south", "landmark", "fossa", "Fossa before the Agger", "esquiline", 485, 365, 0, 9, 100, 0.12, "the ditch in front of the rampart: ATTESTED (Dionysius)", years=(-500, -44))
+thing("fossa-north", "landmark", "fossa", "Fossa before the Agger", "esquiline", 485, 505, 0, 9, 160, 0.12, "", years=(-500, -44))
+thing("puticuli", "landmark", "graveyard", "The puticuli (common graves)", "esquiline", 640, 440, 0, 170, 56, 0.2,
+      "the pits where paupers and slaves were thrown, walled off with boundary stones: ATTESTED (Varro, Horace Sat. 1.8); shortened", years=(-300, -35))
+for i, (cx, cz) in enumerate(((555, 412), (725, 412), (555, 468), (725, 468))):
+    thing("puticuli-cippus-%d" % i, "landmark", "cippus", "Boundary stone of the puticuli", "esquiline", cx, cz, 0, 1.2, 1.2, 2.2, "ATTESTED type (Horace: a stone marks its front and depth)", years=(-300, -35))
+for i in range(12):
+    thing("puticulus-%d" % i, "landmark", "pit", "A common pit", "esquiline", 575 + (i % 6) * 26, 428 + (i // 6) * 26, 0, 6, 6, 0.1, "", years=(-300, -35))
+thing("libitina-temple", "landmark", "temple", "Shrine of Venus Libitina", "esquiline", 590, 340, 90, 7, 10, 6,
+      "ATTESTED: in her grove the deaths were registered and the funeral goods were bought; the shrine's form is assumed", years=(-300, -44))
+thing("libitina-grove", "landmark", "grove", "Grove of Libitina (the undertakers)", "esquiline", 590, 340, 0, 44, 40, 8, "ATTESTED (Dionysius); size assumed", years=(-300, -44))
+thing("campus-esquilinus", "landmark", "campus", "Campus Esquilinus (the place of punishments)", "esquiline", 570, 520, 0, 70, 56, 0.1,
+      "ATTESTED: slaves were executed outside the Esquiline gate", years=(-300, -44))
+for i in range(4):
+    thing("gibbet-%d" % i, "landmark", "gibbet", "A gibbet", "esquiline", 545 + i * 16, 540, 0, 0.4, 0.4, 3.6, "", years=(-300, -44))
+thing("caupona-esquilina", "plot", "inn", "Inn at the Esquiline gate (caupona)", "esquiline", 525, 382, 340, 18, 22, 7,
+      "a roadside inn with a stable yard for travellers who come late and cannot enter by night; invented", years=(-100, -44), storeys=2)
+thing("aqueduct-arcade", "landmark", "aqueduct", "Arcade of the aqueducts (Marcia, Tepula)", "esquiline", 630, 530, 70.9, 3.6, 275, 11,
+      "the arcades bring the Marcia (144 BC) and Tepula (125 BC) over the Esquiline: ATTESTED; course assumed", years=(-144, -44))
+for i, (cx, cz, w, d) in enumerate(((680, 322, 44, 34), (735, 318, 44, 38), (690, 280, 40, 30), (745, 276, 44, 32))):
+    thing("hortus-%d" % i, "landmark", "field", "Market garden (hortus)", "esquiline", cx, cz, 0, w, d, 0.1, "", years=(-300, -44))
+thing("farm-esquiline", "landmark", "farm", "A farmstead", "esquiline", 790, 312, 15, 16, 12, 5, "invented", years=(-300, -44))
+thing("kiln", "landmark", "kiln", "A lime kiln", "esquiline", 640, 300, 0, 5, 5, 4, "", years=(-300, -44))
+thing("milestone-labicana", "landmark", "milestone", "Milestone: Via Labicana", "esquiline", 836, 337, 20, 0.8, 0.8, 2.4,
+      "where the playable fields end and the road leaves for the far regions", years=(-300, -44))
+thing("milestone-praenestina", "landmark", "milestone", "Milestone: Via Praenestina", "esquiline", 855, 551, 15, 0.8, 0.8, 2.4, "", years=(-300, -44))
+# tombs along the roads, on both sides, a few metres off the pavement; varied kinds and sizes
+def road_pts(xz, step):
+    pts = []
+    for k in range(0, len(xz) // 2 - 1):
+        ax, az, bx, bz = xz[2*k], xz[2*k+1], xz[2*k+2], xz[2*k+3]
+        import math
+        L = math.hypot(bx-ax, bz-az); n = max(1, int(L // step))
+        for j in range(n):
+            t = j / n; pts.append((ax + (bx-ax)*t, az + (bz-az)*t, math.degrees(math.atan2(bx-ax, bz-az))))
+    return pts
+import math
+tid = 0
+for road, xz, off in (("labicana", [470, 420, 560, 408, 660, 385, 760, 360, 840, 335], 11), ("praenestina", [500, 428, 590, 462, 690, 500, 800, 535, 860, 555], 10)):
+    for (px, pz, yaw) in road_pts(xz, 21):
+        if px < 520 or (640 - 90 < px < 640 + 90 and 405 < pz < 475): continue
+        for side in (-1, 1):
+            if rng.random() < 0.28: continue
+            o = off + rng.random() * 4
+            nx, nz = math.cos(math.radians(yaw)), -math.sin(math.radians(yaw))
+            x, z = px + side * nx * o, pz + side * nz * o
+            kind = rng.choice(["tomb", "tomb", "tomb", "altar-tomb", "columbarium", "tumulus"])
+            w, d, h = {"tomb": (4.5, 4.5, 4.5), "altar-tomb": (2.4, 2.4, 3.2), "columbarium": (9, 7, 5.5), "tumulus": (10, 10, 2.6)}[kind]
+            w += rng.random() * 1.5; d += rng.random() * 1.5
+            tid += 1
+            thing("tomb-%d" % tid, "landmark", kind, "A tomb on the Via " + road.capitalize(), "esquiline", round(x, 1), round(z, 1), round(yaw + 90 * (1 if side > 0 else -1) - 90, 1), round(w, 1), round(d, 1), round(h, 1),
+                  "ATTESTED type: the roads out of Rome were lined with tombs, freedmen's and collegia's among them; invented", years=(-300, -44))
+thing("cypress-avenue-note", "landmark", "grove", "Cypresses by the tombs", "esquiline", 700, 405, 0, 6, 6, 10, "", years=(-300, -44))
+region("subura-esquiline", "Subura and the Esquiline fields (the slice's block, the Clivus to the gate, and the playable ground outside)", [20, 870, 232, 600], -58)
+
 # 3. The Forum to the Porta Capena (the hub's new cut) ----------------------------------------------------------------------
 # Owner decided 2026-12-10 ("Real valley, shortened"): the road lies on Rome's REAL ground as Ancient Empires' hub has it
 # (Resources/Ground/rome, tools/terrain): out of the Forum's east end, over the Velia's northern shoulder (the line of least grade, at most

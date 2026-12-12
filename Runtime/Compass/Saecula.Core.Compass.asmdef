@@ -1,0 +1,14 @@
+{
+    "name": "Saecula.Core.Compass",
+    "rootNamespace": "",
+    "references": ["Saecula.Core", "Saecula.Core.UI"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
